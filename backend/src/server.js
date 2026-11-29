@@ -18,14 +18,23 @@ import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const openapiPath = path.resolve(__dirname, '../swagger/openapi.json');
-const openapiDocument = JSON.parse(fs.readFileSync(openapiPath, 'utf8'));
+let openapiDocument = null;
+try {
+  openapiDocument = JSON.parse(fs.readFileSync(openapiPath, 'utf8'));
+} catch {
+  openapiDocument = { openapi: '3.0.0', info: { title: "SON'AA API", version: '1.0.0' }, paths: {} };
+}
 
 const app = express();
 const PORT = Number(process.env.PORT || 5000);
+const rawCorsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173';
+const corsOrigin = rawCorsOrigin.includes(',')
+  ? rawCorsOrigin.split(',').map((o) => o.trim()).filter(Boolean)
+  : rawCorsOrigin;
 
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+    origin: corsOrigin,
     credentials: true,
   })
 );
@@ -53,7 +62,11 @@ app.use('/api/admin', adminRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-app.listen(PORT, () => {
-  console.log(`SON'AA Backend running at http://localhost:${PORT}`);
-  console.log(`Swagger API Docs available at http://localhost:${PORT}/api-docs`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`SON'AA Backend running at http://localhost:${PORT}`);
+    console.log(`Swagger API Docs available at http://localhost:${PORT}/api-docs`);
+  });
+}
+
+export default app;
