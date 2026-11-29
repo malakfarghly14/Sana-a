@@ -1,0 +1,577 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SON'AA | صُنعة Marketplace API",
+    "version": "1.0.0",
+    "description": "التوثيق الكامل لواجهات برمجة التطبيقات (REST API) لمنصة صُنعة للحرف اليدوية — يشمل: المصادقة، تخزين الصور بالقاعدة، الكتالوج، السلة، الكوبونات المحدودة، الطلبات، بوابة البائع، بوابة المندوب، الإشعارات، ولوحة الأدمن و Head Admin."
+  },
+  "servers": [
+    { "url": "http://localhost:5000", "description": "خادم التطوير المحلي" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean", "example": false },
+          "message": { "type": "string", "example": "رسالة توضيحية للخطأ" }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "required": ["email", "password"],
+        "properties": {
+          "email": { "type": "string", "example": "admin@sonaa.eg" },
+          "password": { "type": "string", "example": "123456" }
+        }
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "required": ["name", "email", "phone", "password"],
+        "properties": {
+          "name": { "type": "string", "example": "حسن النوبي" },
+          "email": { "type": "string", "example": "hassan@aswan.eg" },
+          "phone": { "type": "string", "example": "01033445566" },
+          "password": { "type": "string", "example": "secret123" },
+          "role": { "type": "string", "enum": ["customer", "seller", "courier"], "example": "seller" },
+          "city": { "type": "string", "example": "أسوان" },
+          "storeName": { "type": "string", "example": "خوص أسوان" },
+          "specialty": { "type": "string", "example": "الخوص والمكرمية" },
+          "logoFileId": { "type": "string", "example": "med_1732891200_a1b2" },
+          "vehicleType": { "type": "string", "example": "دراجة نارية" },
+          "nationalId": { "type": "string", "example": "29908150104567" },
+          "avatarFileId": { "type": "string" },
+          "vehicleImageFileId": { "type": "string" },
+          "nationalIdFileId": { "type": "string" }
+        }
+      },
+      "CouponCreateRequest": {
+        "type": "object",
+        "required": ["code", "discountLabel"],
+        "properties": {
+          "code": { "type": "string", "example": "EID25" },
+          "discountLabel": { "type": "string", "example": "٢٥٪ خصم" },
+          "discountType": { "type": "string", "enum": ["percentage", "fixed"], "example": "percentage" },
+          "discountValue": { "type": "number", "example": 25 },
+          "maxUses": { "type": "integer", "nullable": true, "example": 50 }
+        }
+      },
+      "OrderCreateRequest": {
+        "type": "object",
+        "required": ["shippingAddress"],
+        "properties": {
+          "shippingAddress": { "type": "string", "example": "شارع ٩، المعادي، القاهرة" },
+          "customerPhone": { "type": "string", "example": "01012345678" },
+          "paymentMethod": { "type": "string", "enum": ["cash_on_delivery", "card", "wallet", "instapay"], "example": "cash_on_delivery" },
+          "couponCode": { "type": "string", "example": "SONAA10" }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "tags": ["System"],
+        "summary": "فحص جاهزية الخادم",
+        "responses": {
+          "200": {
+            "description": "الخادم يعمل بشكل سليم",
+            "content": { "application/json": { "example": { "success": true, "status": "ok" } } }
+          }
+        }
+      }
+    },
+    "/api/media/upload": {
+      "post": {
+        "tags": ["Media"],
+        "summary": "رفع صورة وتخزينها ثنائياً (BYTEA) داخل قاعدة البيانات",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": { "file": { "type": "string", "format": "binary" } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "تم حفظ الصورة في جدول media_files",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "data": { "id": "med_1732891200_a1b2", "fileName": "vase.jpg", "mimeType": "image/jpeg", "fileSizeBytes": 42180, "url": "/api/media/med_1732891200_a1b2" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/media/{id}": {
+      "get": {
+        "tags": ["Media"],
+        "summary": "جلب وعرض الصورة من قاعدة البيانات مباشرة",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "ملف الصورة الثنائي" },
+          "404": { "description": "الصورة غير موجودة" }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "تسجيل حساب جديد (عميل / ورشة / مندوب)",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RegisterRequest" } } } },
+        "responses": {
+          "201": { "description": "تم إنشاء الحساب أو إرسال طلب المراجعة" },
+          "409": { "description": "البريد مسجل مسبقاً" }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "تسجيل الدخول والحصول على JWT Token",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LoginRequest" } } } },
+        "responses": {
+          "200": {
+            "description": "تم تسجيل الدخول بنجاح",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "data": {
+                    "user": { "id": "usr_5", "name": "إدارة صُنعة", "email": "admin@sonaa.eg", "role": "admin", "adminLevel": "head" },
+                    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "بيانات الدخول غير صحيحة" }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": ["Auth"],
+        "summary": "جلب بيانات المستخدم الحالي",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "بيانات المستخدم" } }
+      }
+    },
+    "/api/auth/profile": {
+      "patch": {
+        "tags": ["Auth"],
+        "summary": "تعديل بيانات الحساب الشخصي وكلمة المرور",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": { "name": "إدارة صُنعة", "phone": "01000000001", "roleLabel": "Head Admin" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "تم التحديث بنجاح" } }
+      }
+    },
+    "/api/categories": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "جلب جميع الفئات الحرفية",
+        "responses": { "200": { "description": "قائمة الفئات" } }
+      }
+    },
+    "/api/products": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "عرض المنتجات مع البحث والفلترة",
+        "parameters": [
+          { "name": "category", "in": "query", "schema": { "type": "string" } },
+          { "name": "sellerId", "in": "query", "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          { "name": "minPrice", "in": "query", "schema": { "type": "number" } },
+          { "name": "maxPrice", "in": "query", "schema": { "type": "number" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 12 } }
+        ],
+        "responses": { "200": { "description": "قائمة المنتجات" } }
+      }
+    },
+    "/api/products/{id}": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "تفاصيل منتج مع صوره ومراجعاته",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "تفاصيل المنتج" } }
+      }
+    },
+    "/api/products/{id}/reviews": {
+      "post": {
+        "tags": ["Catalog"],
+        "summary": "إضافة تقييم ومراجعة على منتج",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "content": { "application/json": { "example": { "rating": 5, "comment": "جودة ممتازة وتغليف رائع" } } }
+        },
+        "responses": { "201": { "description": "تم حفظ التقييم" } }
+      }
+    },
+    "/api/sellers": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "قائمة الورش والحرفيين المعتمدين",
+        "responses": { "200": { "description": "قائمة الورش" } }
+      }
+    },
+    "/api/sellers/{id}": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "ملف ورشة وصور أعمالها",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "تفاصيل الورشة" } }
+      }
+    },
+    "/api/offers": {
+      "get": {
+        "tags": ["Coupons"],
+        "summary": "العروض والكوبونات النشطة المتاحة للعملاء",
+        "responses": { "200": { "description": "قائمة العروض النشطة" } }
+      }
+    },
+    "/api/compare": {
+      "get": { "tags": ["Cart & Wishlist"], "summary": "قائمة مقارنة المنتجات", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "المنتجات المضافة للمقارنة" } } }
+    },
+    "/api/compare/{productId}": {
+      "post": {
+        "tags": ["Cart & Wishlist"],
+        "summary": "إضافة منتج للمقارنة",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "productId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "201": { "description": "تمت الإضافة" } }
+      },
+      "delete": {
+        "tags": ["Cart & Wishlist"],
+        "summary": "حذف منتج من المقارنة",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "productId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "تم الحذف" } }
+      }
+    },
+    "/api/cart": {
+      "get": { "tags": ["Cart & Wishlist"], "summary": "جلب سلة المشتريات", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "محتويات السلة" } } },
+      "post": {
+        "tags": ["Cart & Wishlist"],
+        "summary": "إضافة منتج للسلة",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "content": { "application/json": { "example": { "productId": "prd_1", "quantity": 1 } } } },
+        "responses": { "201": { "description": "تمت الإضافة" } }
+      }
+    },
+    "/api/cart/{productId}": {
+      "patch": {
+        "tags": ["Cart & Wishlist"],
+        "summary": "تحديث كمية منتج بالسلة",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "productId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "example": { "quantity": 2 } } } },
+        "responses": { "200": { "description": "تم التحديث" } }
+      },
+      "delete": {
+        "tags": ["Cart & Wishlist"],
+        "summary": "حذف منتج من السلة",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "productId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "تم الحذف" } }
+      }
+    },
+    "/api/wishlist": {
+      "get": { "tags": ["Cart & Wishlist"], "summary": "جلب المفضلة", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "قائمة المفضلة" } } }
+    },
+    "/api/wishlist/{productId}": {
+      "post": {
+        "tags": ["Cart & Wishlist"],
+        "summary": "إضافة أو إزالة منتج من المفضلة",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "productId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "تم التبديل" } }
+      }
+    },
+    "/api/coupons/validate": {
+      "post": {
+        "tags": ["Coupons"],
+        "summary": "التحقق من صلاحية كود الخصم والحد الأقصى للاستخدام",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "content": { "application/json": { "example": { "code": "SONAA10", "subtotal": 1200 } } } },
+        "responses": { "200": { "description": "الكود صالح مع قيمة الخصم" }, "400": { "description": "الكود منتهي أو غير صالح" } }
+      }
+    },
+    "/api/orders": {
+      "get": { "tags": ["Orders"], "summary": "طلبات العميل الحالي", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "قائمة الطلبات" } } },
+      "post": {
+        "tags": ["Orders"],
+        "summary": "إتمام الشراء وإنشاء طلب جديد",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OrderCreateRequest" } } } },
+        "responses": { "201": { "description": "تم إنشاء الطلب" } }
+      }
+    },
+    "/api/orders/{id}": {
+      "get": {
+        "tags": ["Orders"],
+        "summary": "تفاصيل طلب محدد",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "بيانات الطلب والمنتجات" } }
+      }
+    },
+    "/api/contact": {
+      "post": {
+        "tags": ["System"],
+        "summary": "إرسال رسالة تواصل معنا",
+        "requestBody": { "content": { "application/json": { "example": { "name": "نور", "email": "noor@sonaa.eg", "message": "استفسار حول الشحن" } } } },
+        "responses": { "201": { "description": "تم الإرسال" } }
+      }
+    },
+    "/api/notifications": {
+      "get": { "tags": ["Notifications"], "summary": "جلب إشعارات المستخدم", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "قائمة الإشعارات" } } }
+    },
+    "/api/notifications/{id}/read": {
+      "patch": {
+        "tags": ["Notifications"],
+        "summary": "تحديد إشعار كمقروء",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "تم التحديث" } }
+      }
+    },
+    "/api/notifications/read-all": {
+      "patch": { "tags": ["Notifications"], "summary": "تحديد كل الإشعارات كمقروءة", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "تم التحديث" } } }
+    },
+    "/api/seller/overview": {
+      "get": { "tags": ["Seller Portal"], "summary": "إحصائيات الورشة وأعلى المنتجات", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "بيانات الملخص" } } }
+    },
+    "/api/seller/products": {
+      "get": { "tags": ["Seller Portal"], "summary": "منتجات الورشة", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "قائمة المنتجات" } } },
+      "post": {
+        "tags": ["Seller Portal"],
+        "summary": "إضافة منتج جديد للورشة",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "content": { "application/json": { "example": { "name": "طبق خزف مزخرف", "categoryId": "cat_1", "price": 450, "stock": 10, "imageFileId": "med_pottery" } } } },
+        "responses": { "201": { "description": "تمت إضافة المنتج" } }
+      }
+    },
+    "/api/seller/products/{id}": {
+      "patch": {
+        "tags": ["Seller Portal"],
+        "summary": "تعديل منتج بالورشة",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "تم التحديث" } }
+      },
+      "delete": {
+        "tags": ["Seller Portal"],
+        "summary": "حذف منتج من الورشة",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "تم الحذف" } }
+      }
+    },
+    "/api/seller/orders": {
+      "get": { "tags": ["Seller Portal"], "summary": "الطلبات الواردة للورشة", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "قائمة الطلبات" } } }
+    },
+    "/api/seller/orders/{orderId}/status": {
+      "patch": {
+        "tags": ["Seller Portal"],
+        "summary": "تحديث حالة تجهيز الطلب بالورشة",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "orderId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "example": { "status": "ready_for_pickup" } } } },
+        "responses": { "200": { "description": "تم التحديث" } }
+      }
+    },
+    "/api/seller/customers": {
+      "get": { "tags": ["Seller Portal"], "summary": "عملاء الورشة والأكثر شراءً", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "قائمة العملاء" } } }
+    },
+    "/api/seller/earnings": {
+      "get": { "tags": ["Seller Portal"], "summary": "أرباح وتسويات الورشة", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "السجلات المالية" } } }
+    },
+    "/api/seller/earnings/{settlementId}/pay": {
+      "post": {
+        "tags": ["Seller Portal"],
+        "summary": "سداد وتحصيل نسبة المنصة من الورشة",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "settlementId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "example": { "paymentMethod": "إنستاباي" } } } },
+        "responses": { "200": { "description": "تم تسجيل سداد نسبة المنصة في السجل المالي" } }
+      }
+    },
+    "/api/courier/overview": {
+      "get": { "tags": ["Courier Portal"], "summary": "الشحنة الحالية وطلبات التوصيل المعلقة", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "ملخص المندوب" } } }
+    },
+    "/api/courier/requests": {
+      "get": { "tags": ["Courier Portal"], "summary": "طلبات التوصيل الجديدة", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "قائمة الطلبات" } } }
+    },
+    "/api/courier/requests/{orderId}": {
+      "patch": {
+        "tags": ["Courier Portal"],
+        "summary": "قبول أو رفض طلب توصيل",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "orderId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "example": { "decision": "accepted" } } } },
+        "responses": { "200": { "description": "تم تسجيل القرار" } }
+      }
+    },
+    "/api/courier/shipments": {
+      "get": { "tags": ["Courier Portal"], "summary": "جميع شحنات المندوب", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "قائمة الشحنات" } } }
+    },
+    "/api/courier/shipments/{orderId}/status": {
+      "patch": {
+        "tags": ["Courier Portal"],
+        "summary": "تحديث حالة الشحنة (قيد التوصيل / تم التسليم)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "orderId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "example": { "status": "delivered" } } } },
+        "responses": { "200": { "description": "تم التحديث" } }
+      }
+    },
+    "/api/courier/earnings": {
+      "get": { "tags": ["Courier Portal"], "summary": "أرباح المندوب ونسب المنصة (٥٪)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "السجلات المالية" } } }
+    },
+    "/api/courier/earnings/{settlementId}/pay": {
+      "post": {
+        "tags": ["Courier Portal"],
+        "summary": "سداد وتحصيل نسبة المنصة (٥٪) من المندوب مع إرفاق إيصال التحويل",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "settlementId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "example": { "paymentMethod": "إنستاباي", "receiptFileId": "med_12345" } } } },
+        "responses": { "200": { "description": "تم تسجيل السداد وإشعار الإدارة" } }
+      }
+    },
+    "/api/admin/overview": {
+      "get": { "tags": ["Admin Portal"], "summary": "نظرة عامة وإحصائيات المنصة", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "ملخص الإحصائيات" } } }
+    },
+    "/api/admin/applications": {
+      "get": { "tags": ["Admin Portal"], "summary": "طلبات تسجيل الورش والمندوبين الجديدة", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "الطلبات المعلقة مع الصور والمستندات" } } }
+    },
+    "/api/admin/applications/{type}/{id}": {
+      "patch": {
+        "tags": ["Admin Portal"],
+        "summary": "قبول أو رفض طلب تسجيل",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "type", "in": "path", "required": true, "schema": { "type": "string", "enum": ["seller", "courier"] } },
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": { "content": { "application/json": { "example": { "status": "approved" } } } },
+        "responses": { "200": { "description": "تم تحديث الحالة" } }
+      }
+    },
+    "/api/admin/customers": {
+      "get": { "tags": ["Admin Portal"], "summary": "إدارة العملاء", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "قائمة العملاء" } } }
+    },
+    "/api/admin/customers/{id}/block": {
+      "patch": {
+        "tags": ["Admin Portal"],
+        "summary": "حظر أو فك حظر عميل",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "تم تبديل حالة الحظر" } }
+      }
+    },
+    "/api/admin/sellers": {
+      "get": { "tags": ["Admin Portal"], "summary": "إدارة البائعين والورش", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "قائمة الورش" } } }
+    },
+    "/api/admin/couriers": {
+      "get": { "tags": ["Admin Portal"], "summary": "إدارة المندوبين", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "قائمة المندوبين" } } }
+    },
+    "/api/admin/offers": {
+      "get": { "tags": ["Admin Portal"], "summary": "قائمة أكواد الخصم", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "الأكواد" } } },
+      "post": {
+        "tags": ["Admin Portal"],
+        "summary": "إضافة كود خصم جديد بعدد استخدامات محدد",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CouponCreateRequest" } } } },
+        "responses": { "201": { "description": "تم إنشاء الكوبون" } }
+      }
+    },
+    "/api/admin/earnings": {
+      "get": { "tags": ["Admin Portal"], "summary": "صفحة الأرباح: الأكثر مبيعاً في المنتجات والورش، وسجلات تحصيل نسبة المنصة", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "الأرباح والسجلات الكاملة" } } }
+    },
+    "/api/admin/settlements/sellers/{id}/pay": {
+      "patch": {
+        "tags": ["Admin Portal"],
+        "summary": "تأكيد تحصيل نسبة المنصة من ورشة",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "example": { "paymentMethod": "تحويل بنكي" } } } },
+        "responses": { "200": { "description": "تم تسجيل التحصيل" } }
+      }
+    },
+    "/api/admin/settlements/couriers/{id}/pay": {
+      "patch": {
+        "tags": ["Admin Portal"],
+        "summary": "تأكيد تحصيل نسبة المنصة من مندوب",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "example": { "paymentMethod": "إنستاباي" } } } },
+        "responses": { "200": { "description": "تم تسجيل التحصيل" } }
+      }
+    },
+    "/api/admin/complaints": {
+      "get": { "tags": ["Admin Portal"], "summary": "قائمة الشكاوى", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "الشكاوى" } } }
+    },
+    "/api/admin/broadcasts": {
+      "get": { "tags": ["Admin Portal"], "summary": "سجل الإشعارات المرسلة", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "الإشعارات" } } },
+      "post": {
+        "tags": ["Admin Portal"],
+        "summary": "إرسال إشعار جماعي أو لفئة محددة",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "content": { "application/json": { "example": { "targetAudience": "الجميع", "title": "عروض نهاية الأسبوع", "message": "خصم ٢٠٪ على الفخار" } } } },
+        "responses": { "201": { "description": "تم الإرسال" } }
+      }
+    },
+    "/api/admin/team": {
+      "get": { "tags": ["Head Admin Only"], "summary": "قائمة حسابات الأدمن (للـ Head Admin فقط)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "فريق الأدمن" }, "403": { "description": "مقصور على Head Admin فقط" } } },
+      "post": {
+        "tags": ["Head Admin Only"],
+        "summary": "إضافة أدمن جديد (للـ Head Admin فقط)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "content": { "application/json": { "example": { "name": "كريم سامي", "email": "kareem@sonaa.eg", "phone": "01012345678", "password": "secret123", "roleLabel": "مشرف طلبات" } } } },
+        "responses": { "201": { "description": "تم إنشاء حساب الأدمن" }, "403": { "description": "مقصور على Head Admin فقط" } }
+      }
+    },
+    "/api/admin/team/{id}/toggle": {
+      "patch": {
+        "tags": ["Head Admin Only"],
+        "summary": "تفعيل أو إيقاف أدمن فرعي (للـ Head Admin فقط)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "تم التبديل" } }
+      }
+    },
+    "/api/admin/team/{id}": {
+      "delete": {
+        "tags": ["Head Admin Only"],
+        "summary": "حذف أدمن فرعي (للـ Head Admin فقط)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "تم الحذف" } }
+      }
+    }
+  }
+}

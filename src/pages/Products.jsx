@@ -1,0 +1,200 @@
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { PackageSearch } from 'lucide-react';
+import { getProducts } from '../services/productService.js';
+import { getMainCategories } from '../services/categoryService.js';
+import { ar } from '../content/ar.js';
+import { routes } from '../config/routes.js';
+import { formatNumber } from '../utils/formatPrice.js';
+import { Breadcrumb } from '../components/ui/Breadcrumb.jsx';
+import { ProductCard } from '../components/ui/ProductCard.jsx';
+import { Skeleton } from '../components/ui/Skeleton.jsx';
+import { EmptyState } from '../components/ui/EmptyState.jsx';
+import { Modal } from '../components/ui/Modal.jsx';
+import { Pagination } from '../components/ui/Pagination.jsx';
+import { ProductsFilterSidebar } from '../components/sections/products/ProductsFilterSidebar.jsx';
+import { ProductsToolbar } from '../components/sections/products/ProductsToolbar.jsx';
+
+export function Products() {
+  const [searchParams] = useSearchParams();
+  const query = searchParams.get('q') || '';
+
+  const [categories, setCategories] = useState([]);
+  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [inStockOnly, setInStockOnly] = useState(false);
+  const [sortBy, setSortBy] = useState('popular');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+
+  const pageSize = 6;
+
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getMainCategories().then(setCategories);
+  }, []);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [query, selectedCategories, minPrice, maxPrice, inStockOnly, sortBy]);
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    getProducts({
+      query,
+      categoryIds: selectedCategories,
+      minPrice: minPrice !== '' ? Number(minPrice) : undefined,
+      maxPrice: maxPrice !== '' ? Number(maxPrice) : undefined,
+      inStockOnly,
+      sortBy,
+    })
+      .then((data) => {
+        if (active) setProducts(data);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [query, selectedCategories, minPrice, maxPrice, inStockOnly, sortBy]);
+
+  const toggleCategory = (catId) => {
+    setSelectedCategories((prev) =>
+      prev.includes(catId) ? prev.filter((id) => id !== catId) : [...prev, catId]
+    );
+  };
+
+  const clearAllFilters = () => {
+    setSelectedCategories([]);
+    setMinPrice('');
+    setMaxPrice('');
+    setInStockOnly(false);
+  };
+
+  const activeChips = [
+    ...selectedCategories.map((id) => {
+      const found = categories.find((c) => c.id === id);
+      return { id: `cat_${id}`, type: 'category', value: id, label: found?.name || id };
+    }),
+    ...(inStockOnly
+      ? [{ id: 'stock', type: 'stock', label: ar.pages.products.inStockOnly }]
+      : []),
+  ];
+
+  const handleRemoveChip = (chip) => {
+    if (chip.type === 'category') toggleCategory(chip.value);
+    if (chip.type === 'stock') setInStockOnly(false);
+  };
+
+  const sidebarProps = {
+    categories,
+    selectedCategories,
+    onToggleCategory: toggleCategory,
+    minPrice,
+    maxPrice,
+    onMinPriceChange: setMinPrice,
+    onMaxPriceChange: setMaxPrice,
+    inStockOnly,
+    onToggleInStock: () => setInStockOnly((prev) => !prev),
+    onClearAll: clearAllFilters,
+    inStockCount: products.filter((p) => p.stock > 0).length,
+  };
+
+  return (
+    <div className="container-app py-8 sm:py-12">
+      <Breadcrumb
+        items={[
+          { label: ar.pages.products.breadcrumbHome, to: routes.HOME },
+          { label: ar.pages.products.breadcrumbCurrent },
+        ]}
+      />
+
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div className="inline-flex items-center gap-2 text-xs font-bold text-brand-primary mb-2">
+            <span className="w-6 h-0.5 bg-brand-primary rounded-pill" />
+            <span>{ar.pages.products.eyebrow}</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-dark">
+            {ar.pages.products.title}
+          </h1>
+          <p className="text-sm text-brand-muted mt-1.5">
+            {query
+              ? `${ar.pages.products.subtitle} (${query})`
+              : ar.pages.products.subtitle}
+          </p>
+        </div>
+
+        <span className="text-xs font-bold text-brand-muted shrink-0">
+          {formatNumber(products.length)} {ar.pages.products.countSuffix}
+        </span>
+      </div>
+
+      <ProductsToolbar
+        activeChips={activeChips}
+        onRemoveChip={handleRemoveChip}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
+        onOpenMobileFilter={() => setMobileFilterOpen(true)}
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="hidden lg:block lg:col-span-3">
+          <ProductsFilterSidebar {...sidebarProps} />
+        </div>
+
+        <div className="lg:col-span-9">
+          {loading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              {[1, 2, 3, 4, 5, 6].map((idx) => (
+                <Skeleton key={idx} className="h-80 w-full rounded-lg" />
+              ))}
+            </div>
+          ) : products.length === 0 ? (
+            <EmptyState
+              icon={PackageSearch}
+              title={ar.pages.products.emptyFiltered}
+              subtitle={ar.pages.products.emptyFilteredSub}
+              actionLabel={ar.common.backHome}
+              actionTo={routes.HOME}
+            />
+          ) : (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                {products
+                  .slice((currentPage - 1) * pageSize, currentPage * pageSize)
+                  .map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+              </div>
+
+              <Pagination
+                currentPage={currentPage}
+                totalPages={Math.ceil(products.length / pageSize)}
+                onPageChange={(page) => {
+                  setCurrentPage(page);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            </>
+          )}
+        </div>
+      </div>
+
+      <Modal
+        isOpen={mobileFilterOpen}
+        onClose={() => setMobileFilterOpen(false)}
+        title={ar.pages.products.filterTitle}
+      >
+        <ProductsFilterSidebar {...sidebarProps} />
+      </Modal>
+    </div>
+  );
+}
+
+export default Products;

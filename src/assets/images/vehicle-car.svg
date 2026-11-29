@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#F3EAE0" />
+  <ellipse cx="300" cy="322" rx="225" ry="18" fill="#D9CBBF" />
+  <!-- Car Body -->
+  <path d="M120 230L165 162C174 148 190 140 208 140H365C384 140 402 150 412 166L445 215L478 228C488 232 494 242 494 254V275C494 282 488 288 480 288H120C112 288 106 282 106 275V245C106 237 112 232 120 230Z" fill="#2D6A4F" />
+  <!-- Windows -->
+  <path d="M180 162H280V208H152L180 162Z" fill="#EBF3EE" />
+  <path d="M296 162H362C374 162 385 168 392 178L412 208H296V162Z" fill="#EBF3EE" />
+  <!-- Wheels -->
+  <circle cx="190" cy="288" r="38" fill="#2C241E" />
+  <circle cx="190" cy="288" r="18" fill="#FBF7F2" />
+  <circle cx="415" cy="288" r="38" fill="#2C241E" />
+  <circle cx="415" cy="288" r="18" fill="#FBF7F2" />
+  <!-- Headlight -->
+  <rect x="468" y="238" width="20" height="12" rx="6" fill="#F4A261" />
+</svg>

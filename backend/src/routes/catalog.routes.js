@@ -1,0 +1,188 @@
+import { Router } from 'express';
+import { query } from '../config/db.js';
+import { authenticate, requireRole } from '../middleware/auth.js';
+import { createNotification } from '../utils/notify.js';
+
+const router = Router();
+
+router.get('/categories', async (_req, res, next) => {
+  try {
+    const { rows } = await query(
+      `SELECT id, name, slug, description, image_file_id, product_count, display_order
+       FROM categories
+       WHERE is_active = TRUE
+       ORDER BY display_order ASC`
+    );
+    return res.json({ success: true, data: rows });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.get('/products', async (req, res, next) => {
+  try {
+    const { category, sellerId, search, minPrice, maxPrice, page = 1, limit = 12 } =
+      req.query;
+    const conditions = ["p.status = 'active'", "p.approval_status = 'approved'"];
+    const params = [];
+
+    if (category) {
+      params.push(category);
+      conditions.push(`(c.slug = $${params.length} OR c.id = $${params.length})`);
+    }
+    if (sellerId) {
+      params.push(sellerId);
+      conditions.push(`p.seller_id = $${params.length}`);
+    }
+    if (search) {
+      params.push(`%${search}%`);
+      conditions.push(`(p.name ILIKE $${params.length} OR p.description ILIKE $${params.length})`);
+    }
+    if (minPrice) {
+      params.push(Number(minPrice));
+      conditions.push(`p.price >= $${params.length}`);
+    }
+    if (maxPrice) {
+      params.push(Number(maxPrice));
+      conditions.push(`p.price <= $${params.length}`);
+    }
+
+    const offset = (Math.max(1, Number(page)) - 1) * Number(limit);
+    params.push(Number(limit), offset);
+
+    const { rows } = await query(
+      `SELECT p.*, s.store_name, c.name AS category_name, c.slug AS category_slug,
+              (SELECT image_file_id FROM product_images pi WHERE pi.product_id = p.id ORDER BY is_primary DESC, sort_order ASC LIMIT 1) AS primary_image_file_id
+       FROM products p
+       JOIN sellers s ON s.id = p.seller_id
+       JOIN categories c ON c.id = p.category_id
+       WHERE ${conditions.join(' AND ')}
+       ORDER BY p.created_at DESC
+       LIMIT $${params.length - 1} OFFSET $${params.length}`,
+      params
+    );
+
+    return res.json({ success: true, data: rows });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.get('/products/:id', async (req, res, next) => {
+  try {
+    const { rows } = await query(
+      `SELECT p.*, s.store_name, s.city AS seller_city, c.name AS category_name
+       FROM products p
+       JOIN sellers s ON s.id = p.seller_id
+       JOIN categories c ON c.id = p.category_id
+       WHERE p.id = $1`,
+      [req.params.id]
+    );
+    if (rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'المنتج غير موجود' });
+    }
+
+    const images = await query(
+      'SELECT id, image_file_id, is_primary, sort_order FROM product_images WHERE product_id = $1 ORDER BY sort_order ASC',
+      [req.params.id]
+    );
+    const reviews = await query(
+      `SELECT r.id, r.rating, r.comment, r.created_at, u.name AS user_name
+       FROM reviews r
+       JOIN users u ON u.id = r.user_id
+       WHERE r.product_id = $1
+       ORDER BY r.created_at DESC`,
+      [req.params.id]
+    );
+
+    return res.json({
+      success: true,
+      data: { ...rows[0], images: images.rows, reviews: reviews.rows },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.post('/products/:id/reviews', authenticate, requireRole('customer'), async (req, res, next) => {
+  try {
+    const { rating, comment } = req.body || {};
+    if (!rating || !comment) {
+      return res.status(400).json({ success: false, message: 'التقييم والتعليق مطلوبان' });
+    }
+    const id = `rev_${Date.now()}`;
+    await query(
+      'INSERT INTO reviews (id, user_id, product_id, rating, comment) VALUES ($1, $2, $3, $4, $5)',
+      [id, req.user.id, req.params.id, Number(rating), comment]
+    );
+    const prodRes = await query(
+      `SELECT p.name, s.user_id AS seller_user_id
+       FROM products p JOIN sellers s ON s.id = p.seller_id
+       WHERE p.id = $1`,
+      [req.params.id]
+    );
+    const prod = prodRes.rows[0];
+    if (prod?.seller_user_id) {
+      await createNotification(null, {
+        userId: prod.seller_user_id,
+        portal: 'seller',
+        title: `تقييم جديد (${rating} نجوم) على منتجك`,
+        message: `أضاف عميل تقييماً على "${prod.name}": ${comment}`,
+        type: 'review',
+        linkUrl: '/seller/products',
+      });
+    }
+    return res.status(201).json({ success: true, data: { id, rating, comment } });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.get('/sellers', async (_req, res, next) => {
+  try {
+    const { rows } = await query(
+      `SELECT id, store_name, owner_name, city, specialty, description, logo_file_id, rating, products_count
+       FROM sellers
+       WHERE status = 'approved'
+       ORDER BY total_sales DESC`
+    );
+    return res.json({ success: true, data: rows });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.get('/sellers/:id', async (req, res, next) => {
+  try {
+    const { rows } = await query('SELECT * FROM sellers WHERE id = $1', [req.params.id]);
+    if (rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'الورشة غير موجودة' });
+    }
+    const samples = await query(
+      'SELECT id, image_file_id, caption FROM seller_sample_images WHERE seller_id = $1 ORDER BY sort_order ASC',
+      [req.params.id]
+    );
+    return res.json({
+      success: true,
+      data: { ...rows[0], sampleImages: samples.rows },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.get('/offers', async (_req, res, next) => {
+  try {
+    const { rows } = await query(
+      `SELECT id, code, discount_label, discount_type, discount_value, min_order_amount, usage_count, max_uses
+       FROM offers
+       WHERE active = TRUE AND (max_uses IS NULL OR usage_count < max_uses)
+       ORDER BY created_at DESC`
+    );
+    return res.json({ success: true, data: rows });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+export default router;

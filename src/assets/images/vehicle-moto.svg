@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#FBF7F2" />
+  <ellipse cx="300" cy="330" rx="210" ry="18" fill="#E2D5C8" />
+  <!-- Delivery Box -->
+  <rect x="145" y="130" width="95" height="82" rx="12" fill="#C2593F" />
+  <rect x="160" y="148" width="65" height="14" rx="7" fill="#FBF7F2" opacity="0.85" />
+  <!-- Motorcycle Body -->
+  <path d="M180 230H340L385 185H425L405 260H210L180 230Z" fill="#2C241E" />
+  <path d="M235 205H325L350 235H225L235 205Z" fill="#A94730" />
+  <!-- Handlebar & Headlight -->
+  <path d="M385 185L370 135H395" stroke="#2C241E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="422" cy="175" r="14" fill="#F4A261" />
+  <!-- Wheels -->
+  <circle cx="205" cy="285" r="44" fill="#2C241E" />
+  <circle cx="205" cy="285" r="22" fill="#F3EAE0" />
+  <circle cx="405" cy="285" r="44" fill="#2C241E" />
+  <circle cx="405" cy="285" r="22" fill="#F3EAE0" />
+</svg>

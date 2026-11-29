@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#FBF7F2" />
+  <circle cx="460" cy="110" r="130" fill="#E8B89A" opacity="0.3" />
+  <circle cx="150" cy="340" r="95" fill="#D4A373" opacity="0.2" />
+  <!-- Nubian woven wicker basket -->
+  <ellipse cx="300" cy="335" rx="125" ry="26" fill="#B57B45" opacity="0.25" />
+  <path d="M185 205C185 188 235 175 300 175C365 175 415 188 415 205L385 315C380 332 345 342 300 342C255 342 220 332 215 315L185 205Z" fill="#D49A5A" />
+  <ellipse cx="300" cy="205" rx="115" ry="26" fill="#E8B97E" stroke="#A66A32" stroke-width="4" />
+  <ellipse cx="300" cy="205" rx="92" ry="18" fill="#8C5322" />
+  <!-- Colorful Nubian geometric weave bands -->
+  <path d="M196 240C235 258 365 258 404 240" stroke="#C2593F" stroke-width="10" stroke-linecap="round" />
+  <path d="M206 275C245 292 355 292 394 275" stroke="#2D6A4F" stroke-width="8" stroke-linecap="round" />
+  <path d="M214 305C250 318 350 318 386 305" stroke="#F4A261" stroke-width="6" stroke-linecap="round" />
+  <!-- Lid / woven handle accent -->
+  <path d="M250 185C250 140 350 140 350 185" stroke="#A66A32" stroke-width="8" stroke-linecap="round" fill="none" />
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" fill="none">
+  <rect width="600" height="380" fill="#FBF7F2" />
+  <rect x="70" y="55" width="460" height="270" rx="22" fill="#FFFFFF" stroke="#D9CBBF" stroke-width="4" />
+  <rect x="70" y="55" width="460" height="52" rx="22" fill="#2C241E" />
+  <rect x="70" y="85" width="460" height="22" fill="#2C241E" />
+  <!-- Photo Box -->
+  <rect x="385" y="135" width="110" height="135" rx="12" fill="#F3EAE0" stroke="#D9CBBF" stroke-width="2" />
+  <circle cx="440" cy="182" r="24" fill="#C2593F" opacity="0.8" />
+  <path d="M405 248C410 224 424 214 440 214C456 214 470 224 475 248" fill="#C2593F" opacity="0.8" />
+  <!-- Document Lines -->
+  <rect x="115" y="145" width="220" height="18" rx="9" fill="#E8D8C8" />
+  <rect x="145" y="182" width="190" height="14" rx="7" fill="#F3EAE0" />
+  <rect x="175" y="214" width="160" height="14" rx="7" fill="#F3EAE0" />
+  <rect x="115" y="254" width="140" height="22" rx="11" fill="#2D6A4F" opacity="0.2" />
+  <circle cx="135" cy="265" r="7" fill="#2D6A4F" />
+</svg>
