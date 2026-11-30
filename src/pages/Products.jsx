@@ -7,6 +7,7 @@ import { ar } from '../content/ar.js';
 import { routes } from '../config/routes.js';
 import { formatNumber } from '../utils/formatPrice.js';
 import { Breadcrumb } from '../components/ui/Breadcrumb.jsx';
+import { SectionHeading } from '../components/ui/SectionHeading.jsx';
 import { ProductCard } from '../components/ui/ProductCard.jsx';
 import { ProductCardSkeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
@@ -114,26 +115,22 @@ export function Products() {
         ]}
       />
 
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-        <div>
-          <div className="inline-flex items-center gap-2 text-xs font-bold text-brand-primary mb-2">
-            <span className="w-6 h-0.5 bg-brand-primary rounded-pill animate-line-expand" />
-            <span className="animate-text-rtl">{ar.pages.products.eyebrow}</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-dark animate-text-up delay-75">
-            {ar.pages.products.title}
-          </h1>
-          <p className="text-sm text-brand-muted mt-1.5 animate-text-up delay-150">
-            {query
-              ? `${ar.pages.products.subtitle} (${query})`
-              : ar.pages.products.subtitle}
-          </p>
-        </div>
-
-        <span className="text-xs font-bold text-brand-muted shrink-0 animate-text-up delay-150">
-          {formatNumber(products.length)} {ar.pages.products.countSuffix}
-        </span>
-      </div>
+      <SectionHeading
+        as="h1"
+        eyebrow={ar.pages.products.eyebrow}
+        title={ar.pages.products.title}
+        subtitle={
+          query
+            ? `${ar.pages.products.subtitle} (${query})`
+            : ar.pages.products.subtitle
+        }
+        className="mb-6"
+        rightSlot={
+          <span className="text-xs font-bold text-brand-muted shrink-0 animate-text-up delay-150">
+            {formatNumber(products.length)} {ar.pages.products.countSuffix}
+          </span>
+        }
+      />
 
       <ProductsToolbar
         activeChips={activeChips}

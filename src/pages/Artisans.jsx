@@ -5,6 +5,7 @@ import { routes } from '../config/routes.js';
 import { ar } from '../content/ar.js';
 import { cn } from '../utils/cn.js';
 import { Breadcrumb } from '../components/ui/Breadcrumb.jsx';
+import { SectionHeading } from '../components/ui/SectionHeading.jsx';
 import { Input } from '../components/ui/Input.jsx';
 import { ArtisanCardSkeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
@@ -61,31 +62,25 @@ export function Artisans() {
         ]}
       />
 
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-        <div>
-          <div className="inline-flex items-center gap-2 text-xs font-bold text-brand-primary mb-2">
-            <span className="w-6 h-0.5 bg-brand-primary rounded-pill animate-line-expand" />
-            <span className="animate-text-rtl">{ar.pages.artisans.eyebrow}</span>
+      <SectionHeading
+        as="h1"
+        eyebrow={ar.pages.artisans.eyebrow}
+        title={ar.pages.artisans.title}
+        subtitle={ar.pages.artisans.subtitle}
+        className="lg:flex-row lg:items-end gap-6"
+        rightSlot={
+          <div className="w-full lg:w-72 shrink-0 animate-text-up delay-150">
+            <Input
+              type="search"
+              shape="pill"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={ar.pages.artisans.searchPlaceholder}
+              rightIcon={<Search className="w-4 h-4" />}
+            />
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-dark animate-text-up delay-75">
-            {ar.pages.artisans.title}
-          </h1>
-          <p className="text-sm sm:text-base text-brand-muted mt-1.5 max-w-2xl animate-text-up delay-150">
-            {ar.pages.artisans.subtitle}
-          </p>
-        </div>
-
-        <div className="w-full lg:w-72 shrink-0 animate-text-up delay-150">
-          <Input
-            type="search"
-            shape="pill"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={ar.pages.artisans.searchPlaceholder}
-            rightIcon={<Search className="w-4 h-4" />}
-          />
-        </div>
-      </div>
+        }
+      />
 
       {/* Governorate filter pills */}
       <div className="flex flex-wrap items-center gap-2 mb-8">
