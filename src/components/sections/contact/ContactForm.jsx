@@ -4,6 +4,7 @@ import { ar } from '../../../content/ar.js';
 import { Card } from '../../ui/Card.jsx';
 import { Input } from '../../ui/Input.jsx';
 import { Button } from '../../ui/Button.jsx';
+import { Select } from '../../ui/Select.jsx';
 import { submitContactMessage } from '../../../services/contactService.js';
 
 export function ContactForm() {
@@ -60,7 +61,7 @@ export function ContactForm() {
   }
 
   return (
-    <Card className="p-6 sm:p-8">
+    <Card className="p-6 sm:p-8 overflow-visible animate-page-enter">
       <h2 className="text-lg font-extrabold text-brand-dark mb-6">
         {ar.pages.contact.formTitle}
       </h2>
@@ -85,24 +86,19 @@ export function ContactForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label
-              htmlFor="contact-type"
-              className="block text-xs font-bold text-brand-dark mb-1.5"
-            >
+            <label className="block text-xs font-bold text-brand-dark mb-1.5">
               {ar.pages.contact.typeLabel}
             </label>
-            <select
-              id="contact-type"
+            <Select
+              size="md"
               value={type}
-              onChange={(e) => setType(e.target.value)}
-              className="w-full rounded-md bg-brand-surface border border-brand-border px-4 py-2.5 text-sm text-brand-text focus:outline-none focus:border-brand-primary"
-            >
-              {Object.entries(ar.pages.contact.types).map(([key, label]) => (
-                <option key={key} value={key}>
-                  {label}
-                </option>
-              ))}
-            </select>
+              onChange={setType}
+              ariaLabel={ar.pages.contact.typeLabel}
+              options={Object.entries(ar.pages.contact.types).map(([key, label]) => ({
+                value: key,
+                label,
+              }))}
+            />
           </div>
 
           <Input

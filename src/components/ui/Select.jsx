@@ -7,6 +7,7 @@ export function Select({
   onChange,
   options = [],
   placeholder = 'اختر...',
+  size = 'sm',
   className = '',
   ariaLabel,
 }) {
@@ -45,7 +46,10 @@ export function Select({
         aria-expanded={open}
         aria-label={ariaLabel}
         className={cn(
-          'w-full flex items-center justify-between gap-2 rounded-lg bg-brand-surface border px-3.5 py-2 text-xs font-bold text-brand-dark transition-colors cursor-pointer',
+          'w-full flex items-center justify-between gap-2 bg-brand-surface border font-bold text-brand-dark transition-all duration-200 cursor-pointer',
+          size === 'md'
+            ? 'rounded-md px-4 py-2.5 text-sm font-medium'
+            : 'rounded-lg px-3.5 py-2 text-xs',
           open
             ? 'border-brand-primary ring-2 ring-brand-primary/15'
             : 'border-brand-border hover:border-brand-borderDark'
@@ -65,7 +69,7 @@ export function Select({
       {open && (
         <ul
           role="listbox"
-          className="absolute left-0 right-0 mt-1.5 z-40 rounded-lg bg-brand-surface border border-brand-border shadow-lg py-1.5"
+          className="absolute left-0 right-0 mt-1.5 z-50 rounded-xl bg-brand-surface border border-brand-border shadow-xl py-1.5 animate-modal-panel overflow-hidden"
         >
           {options.map((option) => {
             const isSelected = option.value === value;
