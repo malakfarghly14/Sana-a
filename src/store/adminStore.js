@@ -204,12 +204,14 @@ export const useAdminStore = create((set) => ({
         })),
         complaints: (complaints || []).map((cmp) => ({
           id: cmp.id,
-          senderName: cmp.sender_name,
-          senderRole: cmp.sender_role,
-          type: cmp.type,
+          customerId: cmp.customer_id,
+          senderName: cmp.sender_name || cmp.customer_name || 'عميل',
+          senderRole: cmp.sender_role || 'عميل',
+          type: cmp.type || cmp.subject,
           orderNumber: cmp.order_number,
-          message: cmp.message,
+          message: cmp.message || cmp.description,
           status: cmp.status,
+          adminReply: cmp.admin_reply || '',
           createdAt: cmp.created_at,
         })),
         sentNotifications: (broadcasts || []).map((b) => ({
@@ -396,6 +398,15 @@ export const useAdminStore = create((set) => ({
       ),
     }));
     await adminService.updateComplaint(id, { status });
+  },
+
+  replyToComplaint: async (id, adminReply) => {
+    set((state) => ({
+      complaints: state.complaints.map((c) =>
+        c.id === id ? { ...c, adminReply, status: 'resolved' } : c
+      ),
+    }));
+    await adminService.updateComplaint(id, { adminReply, status: 'resolved' });
   },
 
   sendNotification: async ({ target, title, message }) => {

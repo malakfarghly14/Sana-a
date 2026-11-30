@@ -321,14 +321,37 @@ router.get('/complaints', async (_req, res, next) => {
 router.patch('/complaints/:id', async (req, res, next) => {
   try {
     const { status, adminReply } = req.body || {};
+
+    // Fetch the complaint to get customer_id for notification
+    const { rows } = await query('SELECT * FROM complaints WHERE id = $1', [req.params.id]);
+    if (!rows.length) return res.status(404).json({ success: false, message: 'الشكوى غير موجودة' });
+    const complaint = rows[0];
+
+    const newStatus = status || null;
+    const reply = adminReply || null;
+
     await query(
       `UPDATE complaints
        SET status = COALESCE($1, status),
            admin_reply = COALESCE($2, admin_reply),
-           resolved_at = CASE WHEN $1 = 'resolved' THEN NOW() ELSE resolved_at END
+           resolved_at = CASE WHEN $1 = 'resolved' THEN NOW() ELSE resolved_at END,
+           updated_at = NOW()
        WHERE id = $3`,
-      [status || null, adminReply || null, req.params.id]
+      [newStatus, reply, req.params.id]
     );
+
+    // If admin sent a reply, notify the customer
+    if (reply && complaint.customer_id) {
+      await createNotification(null, {
+        userId: complaint.customer_id,
+        portal: 'customer',
+        title: 'تم الرد على شكواك',
+        message: `رد الإدارة: ${reply}`,
+        type: 'complaint',
+        linkUrl: '/orders',
+      });
+    }
+
     return res.json({ success: true });
   } catch (err) {
     return next(err);

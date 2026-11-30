@@ -12,6 +12,7 @@ export const routes = {
   OFFERS: '/offers',
   CONTACT: '/contact',
   ORDERS: '/orders',
+  COMPLAINTS: '/complaints',
   CART: '/cart',
   CHECKOUT: '/checkout',
   WISHLIST: '/wishlist',

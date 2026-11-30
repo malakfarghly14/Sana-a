@@ -457,6 +457,53 @@ router.post('/orders', authenticate, requireRole('customer'), async (req, res, n
 
 // --- CONTACT ---
 router.post('/contact', async (req, res, next) => {
+
+// --- COMPLAINTS ---
+router.get('/complaints', authenticate, async (req, res, next) => {
+  try {
+    const { rows } = await query(
+      `SELECT c.id, c.order_id, c.subject, c.description, c.status,
+              c.admin_reply, c.created_at, o.order_number
+       FROM complaints c
+       LEFT JOIN orders o ON o.id = c.order_id
+       WHERE c.customer_id = $1
+       ORDER BY c.created_at DESC`,
+      [req.user.id]
+    );
+    return res.json({ success: true, data: rows });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.post('/complaints', authenticate, async (req, res, next) => {
+  try {
+    const { orderId, subject, description } = req.body || {};
+    if (!subject || !description) {
+      return res.status(400).json({ success: false, message: 'الموضوع والوصف مطلوبان' });
+    }
+    const id = `cmp_${Date.now()}`;
+    await query(
+      `INSERT INTO complaints (id, customer_id, order_id, subject, description, status)
+       VALUES ($1, $2, $3, $4, $5, 'open')`,
+      [id, req.user.id, orderId || null, subject, description]
+    );
+    // Notify admin
+    await createNotification(null, {
+      portal: 'admin',
+      title: `شكوى جديدة من عميل`,
+      message: `${subject}: ${description.slice(0, 100)}`,
+      type: 'complaint',
+      linkUrl: '/admin/complaints',
+    });
+    return res.status(201).json({ success: true, message: 'تم إرسال شكواك بنجاح' });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// --- CONTACT ---
+router.post('/contact', async (req, res, next) => {
   try {
     const { name, email, phone, subject, message } = req.body || {};
     if (!name || !email || !message) {

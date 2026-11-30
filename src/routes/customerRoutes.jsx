@@ -17,6 +17,7 @@ const Checkout = lazy(() => import('../pages/Checkout.jsx'));
 const Wishlist = lazy(() => import('../pages/Wishlist.jsx'));
 const Compare = lazy(() => import('../pages/Compare.jsx'));
 const Auth = lazy(() => import('../pages/Auth.jsx'));
+const Complaints = lazy(() => import('../pages/Complaints.jsx'));
 const SwaggerDocs = lazy(() => import('../pages/SwaggerDocs.jsx'));
 
 export const customerRoutes = (
@@ -30,6 +31,7 @@ export const customerRoutes = (
     <Route path={routes.OFFERS} element={<Offers />} />
     <Route path={routes.CONTACT} element={<Contact />} />
     <Route path={routes.ORDERS} element={<Orders />} />
+    <Route path={routes.COMPLAINTS} element={<Complaints />} />
     <Route path={routes.CART} element={<Cart />} />
     <Route path={routes.CHECKOUT} element={<Checkout />} />
     <Route path={routes.WISHLIST} element={<Wishlist />} />

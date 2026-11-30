@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, LogOut, Package, Heart, ChevronDown } from 'lucide-react';
+import { User, LogOut, Package, Heart, ChevronDown, MessageSquareWarning } from 'lucide-react';
 import { routes } from '../../../config/routes.js';
 import { ar } from '../../../content/ar.js';
 import { useAuthStore } from '../../../store/authStore.js';
@@ -99,6 +99,15 @@ export function AccountButton() {
           >
             <Heart className="w-4 h-4 text-brand-primary" />
             <span>المفضلة</span>
+          </Link>
+
+          <Link
+            to={routes.COMPLAINTS}
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-brand-dark hover:bg-brand-cream transition-colors"
+          >
+            <MessageSquareWarning className="w-4 h-4 text-brand-primary" />
+            <span>شكاواي</span>
           </Link>
 
           <div className="my-1 border-t border-brand-border" />
