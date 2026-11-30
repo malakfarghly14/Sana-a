@@ -61,13 +61,16 @@ export function SellerLoginCard() {
   };
 
   const handleDemoSellerLogin = () =>
-    performLogin('mahmoud@fayoumclay.eg', '123456');
+    performLogin('morad.helmy@sonaa.eg', '123456');
+
+  const handleDemoSeller2Login = () =>
+    performLogin('omnia@sonaa.eg', '123456');
 
   const handleDemoCourierLogin = () =>
-    performLogin('ahmed.courier@sonaa.eg', '123456');
+    performLogin('mohamed.courier@sonaa.eg', '123456');
 
   const handleDemoAdminLogin = () =>
-    performLogin('admin@sonaa.eg', '123456');
+    performLogin('malak.admin@sonaa.eg', '123456');
 
   return (
     <Card className="p-6 sm:p-8 max-w-xl mx-auto">
@@ -127,21 +130,32 @@ export function SellerLoginCard() {
             type="button"
             variant="secondary"
             size="sm"
+            onClick={handleDemoSeller2Login}
+            className="w-full text-xs"
+          >
+            {copy.demoSeller2Button}
+          </Button>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
             onClick={handleDemoCourierLogin}
             className="w-full text-xs"
           >
             {copy.demoCourierButton}
           </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleDemoAdminLogin}
+            className="w-full text-xs"
+          >
+            {copy.demoAdminButton}
+          </Button>
         </div>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={handleDemoAdminLogin}
-          className="w-full text-xs"
-        >
-          {copy.demoAdminButton}
-        </Button>
       </div>
     </Card>
   );
