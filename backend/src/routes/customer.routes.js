@@ -281,20 +281,43 @@ router.get('/orders/:id', authenticate, async (req, res, next) => {
 
 router.post('/orders', authenticate, requireRole('customer'), async (req, res, next) => {
   try {
-    const { shippingAddress, customerPhone, paymentMethod = 'cash_on_delivery', couponCode } =
-      req.body || {};
+    const {
+      shippingAddress,
+      customerPhone,
+      paymentMethod = 'cash_on_delivery',
+      couponCode,
+      items: bodyItems,
+    } = req.body || {};
     if (!shippingAddress) {
       return res.status(400).json({ success: false, message: 'عنوان التوصيل مطلوب' });
     }
 
     const createdOrder = await withTransaction(async (client) => {
-      const cartRes = await client.query(
+      let cartRes = await client.query(
         `SELECT ci.product_id, ci.quantity, p.name, p.price, p.stock, p.seller_id
          FROM cart_items ci
          JOIN products p ON p.id = ci.product_id
          WHERE ci.user_id = $1`,
         [req.user.id]
       );
+
+      if (cartRes.rows.length === 0 && Array.isArray(bodyItems) && bodyItems.length > 0) {
+        const resolvedRows = [];
+        for (const entry of bodyItems) {
+          const prodId = entry?.productId;
+          const qty = Math.max(1, Number(entry?.quantity || 1));
+          if (!prodId) continue;
+          const prodRes = await client.query(
+            'SELECT id AS product_id, name, price, stock, seller_id FROM products WHERE id = $1',
+            [prodId]
+          );
+          if (prodRes.rows[0]) {
+            resolvedRows.push({ ...prodRes.rows[0], quantity: qty });
+          }
+        }
+        cartRes = { rows: resolvedRows };
+      }
+
       if (cartRes.rows.length === 0) {
         const err = new Error('سلة المشتريات فارغة');
         err.statusCode = 400;

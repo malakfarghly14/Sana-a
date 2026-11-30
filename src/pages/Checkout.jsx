@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ShoppingBag } from 'lucide-react';
 import { useCartStore } from '../store/cartStore.js';
 import { useAuthStore } from '../store/authStore.js';
+import { createOrder } from '../services/orderService.js';
 import { ar } from '../content/ar.js';
 import { site } from '../config/site.js';
 import { routes } from '../config/routes.js';
@@ -14,9 +16,10 @@ import { OrderSummaryCard } from '../components/sections/checkout/OrderSummaryCa
 import { OrderSuccess } from '../components/sections/checkout/OrderSuccess.jsx';
 
 export function Checkout() {
+  const navigate = useNavigate();
   const { items, hydratedProducts, hydrateCartProducts, clearCart } =
     useCartStore();
-  const user = useAuthStore((state) => state.user);
+  const { user, isAuthenticated } = useAuthStore();
 
   const [shipping, setShipping] = useState({
     fullName: user?.name || '',
@@ -34,6 +37,7 @@ export function Checkout() {
   const [walletPhone, setWalletPhone] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [placedOrderNumber, setPlacedOrderNumber] = useState('');
 
   useEffect(() => {
@@ -68,7 +72,12 @@ export function Checkout() {
     setCardValues((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleConfirmOrder = () => {
+  const handleConfirmOrder = async () => {
+    if (!isAuthenticated) {
+      navigate(routes.LOGIN);
+      return;
+    }
+
     if (
       !shipping.fullName.trim() ||
       !shipping.phone.trim() ||
@@ -94,9 +103,29 @@ export function Checkout() {
     }
 
     setError('');
-    const generated = `#SNA-${Math.floor(1050 + Math.random() * 8900)}`;
-    setPlacedOrderNumber(generated);
-    clearCart();
+    setSubmitting(true);
+    try {
+      const created = await createOrder({
+        shippingAddress: `${shipping.address.trim()}، ${shipping.governorate}`,
+        customerPhone: shipping.phone.trim(),
+        paymentMethod,
+        couponCode: appliedCoupon?.code || undefined,
+        items: items.map((entry) => ({
+          productId: entry.productId,
+          quantity: entry.quantity,
+        })),
+      });
+      setPlacedOrderNumber(created?.order_number || created?.orderNumber || '#SNA-NEW');
+      clearCart();
+    } catch (err) {
+      setError(
+        err?.response?.data?.message ||
+          err?.message ||
+          'تعذر إتمام الطلب حالياً، يرجى المحاولة مرة أخرى.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (placedOrderNumber) {
