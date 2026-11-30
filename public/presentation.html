@@ -274,8 +274,8 @@
     }
 
     .card-icon {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       background: var(--accent-soft);
       color: var(--primary);
@@ -285,6 +285,49 @@
       font-size: 18px;
       font-weight: 800;
       margin-bottom: 10px;
+    }
+
+    .card-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .team-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .team-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2.5px solid var(--surface);
+      box-shadow: 0 4px 12px rgba(53, 40, 32, 0.14);
+    }
+
+    .team-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .team-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
     }
 
     .card-title {
@@ -652,8 +695,21 @@
       <div class="slide-body">
         <div class="grid-2">
           <div class="card" style="border-color: var(--primary); background: var(--primary-light);">
-            <div class="card-icon" style="background: var(--primary); color: #fff;">★</div>
-            <h3 class="card-title">مراد عياده — قائد الفريق (Team Leader)</h3>
+            <div class="team-head">
+              <div class="team-avatar" style="background: linear-gradient(135deg, #352820, #B76545);">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="24" r="11" fill="#F6EAE1"/>
+                  <path d="M20 21c2-7 8-11 13-11 6 0 11 4 12 11-3-3-7-4-12-4s-9 1-13 4z" fill="#241A14"/>
+                  <path d="M13 58c1.5-11 9.5-18 19-18s17.5 7 19 18" fill="#F6EAE1"/>
+                  <circle cx="50" cy="14" r="7" fill="#E2B89B"/>
+                  <path d="M50 10.5l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.2-2.2 1.2.4-2.4-1.7-1.7 2.4-.3z" fill="#352820"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title" style="margin-bottom:0;">مراد عياده</h3>
+                <div class="team-role">Team Leader · Full-Stack &amp; API &amp; DB</div>
+              </div>
+            </div>
             <p class="card-text">
               قيادة الفريق وتنسيق المهام، المشاركة في تطوير <strong>الواجهة الأمامية (Frontend)</strong>،
               بناء <strong>الخادم الخلفي (Backend)</strong>، تصميم وربط <strong>الـ REST API</strong>،
@@ -668,8 +724,20 @@
           </div>
 
           <div class="card">
-            <div class="card-icon">🎨</div>
-            <h3 class="card-title">ملك فرغلي — UI/UX &amp; Frontend Developer</h3>
+            <div class="team-head">
+              <div class="team-avatar" style="background: linear-gradient(135deg, #B76545, #E2B89B);">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M16 32c0-11 7-20 16-20s16 9 16 20v10H16V32z" fill="#352820"/>
+                  <circle cx="32" cy="26" r="10" fill="#FBF5EE"/>
+                  <path d="M14 58c2-10 9-16 18-16s16 6 18 16" fill="#FBF5EE"/>
+                  <path d="M22 21c3-4 17-4 20 0" stroke="#352820" stroke-width="3" fill="none"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title" style="margin-bottom:0;">ملك فرغلي</h3>
+                <div class="team-role">UI/UX Designer &amp; Frontend Developer</div>
+              </div>
+            </div>
             <p class="card-text">
               تصميم تجربة وواجهة المستخدم (<strong>UI/UX</strong>) بما يعكس الهوية المصرية الأصيلة،
               وبناء مكونات وصفحات <strong>الواجهة الأمامية (Frontend)</strong> بـ React وTailwind CSS.
@@ -682,8 +750,20 @@
           </div>
 
           <div class="card">
-            <div class="card-icon">⚙️</div>
-            <h3 class="card-title">أمنية محمد — Backend Developer</h3>
+            <div class="team-head">
+              <div class="team-avatar" style="background: linear-gradient(135deg, #6C7A65, #9FB097);">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M15 34c0-12 7.5-21 17-21s17 9 17 21v9H15v-9z" fill="#2F3B2B"/>
+                  <circle cx="32" cy="26" r="10" fill="#FBF5EE"/>
+                  <path d="M14 58c2-10 9-16 18-16s16 6 18 16" fill="#FBF5EE"/>
+                  <path d="M22 20c4-3 16-3 20 0" stroke="#2F3B2B" stroke-width="3" fill="none"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title" style="margin-bottom:0;">أمنية محمد</h3>
+                <div class="team-role">Backend Developer</div>
+              </div>
+            </div>
             <p class="card-text">
               تطوير منطق الأعمال في <strong>الخادم الخلفي (Backend)</strong> باستخدام Node.js وExpress،
               وتنفيذ مسارات البوابات وإدارة الطلبات والإشعارات والصلاحيات.
@@ -696,8 +776,19 @@
           </div>
 
           <div class="card">
-            <div class="card-icon">🗄️</div>
-            <h3 class="card-title">يوسف عصام — Database Engineer</h3>
+            <div class="team-head">
+              <div class="team-avatar" style="background: linear-gradient(135deg, #4A382E, #8C6D5A);">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="25" r="10.5" fill="#F6EAE1"/>
+                  <path d="M21 21c2-6 7-10 11-10 5 0 9 3 11 10-3-2-7-3-11-3s-8 1-11 3z" fill="#241A14"/>
+                  <path d="M13 58c2-11 9.5-17.5 19-17.5S49 47 51 58" fill="#F6EAE1"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title" style="margin-bottom:0;">يوسف عصام</h3>
+                <div class="team-role">Database Engineer</div>
+              </div>
+            </div>
             <p class="card-text">
               تصميم وهيكلة <strong>قاعدة البيانات (Database)</strong> العلائقية (22+ جدول)،
               بناء العلاقات والقيود والفهارس، وإعداد ملفات الـ Schema والبيانات الأولية.
@@ -732,7 +823,9 @@
       <div class="slide-body">
         <div class="grid-2">
           <div class="card">
-            <div class="card-icon">!</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
             <h3 class="card-title">التحديات في السوق الحالي</h3>
             <p class="card-text">
               • اعتماد الحرفيين على صفحات التواصل المتفرقة بدون نظام طلبات أو مخزون.<br/>
@@ -742,7 +835,9 @@
             </p>
           </div>
           <div class="card" style="border-color: var(--primary); background: var(--primary-light);">
-            <div class="card-icon" style="background:var(--primary); color:#fff;">✓</div>
+            <div class="card-icon" style="background:var(--primary); color:#fff;">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
             <h3 class="card-title">الحل الذي تقدمه صُنعة (SON'AA)</h3>
             <p class="card-text">
               • متجر موحّد متعدد البائعين يدعم الشراء من عدة ورش في طلب واحد.<br/>
@@ -794,25 +889,33 @@
       <div class="slide-body">
         <div class="grid-2">
           <div class="card">
-            <div class="card-icon">١</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
             <h3 class="card-title">بوابة العميل (Customer Storefront)</h3>
             <p class="card-text">تصفح المنتجات والحرف، البحث والفلترة، مقارنة القطع، السلة المقسّمة حسب الورشة، تطبيق الكوبونات، تتبع الطلبات، تقييم المنتجات، ورفع الشكاوى ومتابعة رد الإدارة.</p>
             <div class="tags"><span class="tag primary">/store</span><span class="tag">/products</span><span class="tag">/orders</span><span class="tag">/complaints</span></div>
           </div>
           <div class="card">
-            <div class="card-icon">٢</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
             <h3 class="card-title">بوابة البائع / الورشة (Seller Portal)</h3>
             <p class="card-text">إدارة المنتجات وإضافة صور متعددة، تطبيق الخصومات، متابعة الطلبات الواردة وتجهيزها للشحن، كشف الأرباح والعمولات، وإدارة ملف الورشة وشعارها.</p>
             <div class="tags"><span class="tag primary">/seller</span><span class="tag">/seller/products</span><span class="tag">/seller/orders</span></div>
           </div>
           <div class="card">
-            <div class="card-icon">٣</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
             <h3 class="card-title">بوابة مندوب التوصيل (Courier Portal)</h3>
             <p class="card-text">استقبال طلبات التوصيل وقبولها أو رفضها، تحديث حالة الشحنات حتى التسليم، متابعة الأرباح والتسويات المالية، وتحديث الصورة الشخصية.</p>
             <div class="tags"><span class="tag primary">/courier</span><span class="tag">/courier/shipments</span><span class="tag">/courier/earnings</span></div>
           </div>
           <div class="card">
-            <div class="card-icon">٤</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
             <h3 class="card-title">لوحة الأدمن و Head Admin</h3>
             <p class="card-text">مراجعة طلبات انضمام الورش والمناديب، إدارة المستخدمين والطلبات والكوبونات، اعتماد التسويات المالية، الرد على الشكاوى بإشعارات مباشرة، وإدارة فريق المشرفين.</p>
             <div class="tags"><span class="tag primary">/admin</span><span class="tag">/admin/applications</span><span class="tag">/admin/complaints</span></div>
@@ -841,32 +944,44 @@
       <div class="slide-body">
         <div class="grid-3">
           <div class="card">
-            <div class="card-icon">🛒</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
             <h3 class="card-title">سلة متعددة البائعين</h3>
             <p class="card-text">تجميع تلقائي للمنتجات حسب كل ورشة، حساب الشحن المجاني، تفريغ السلة فور إتمام الطلب من الواجهة والسيرفر معًا.</p>
           </div>
           <div class="card">
-            <div class="card-icon">🔔</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
             <h3 class="card-title">إشعارات ذكية لحظية</h3>
             <p class="card-text">إشعار فوري عند الطلب الجديد (للعميل والأدمن وكل بائع)، عند التقييم، وعند رد الأدمن على شكاوى العملاء.</p>
           </div>
           <div class="card">
-            <div class="card-icon">🖼️</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
             <h3 class="card-title">رفع وضغط الصور في القاعدة</h3>
             <p class="card-text">ضغط تلقائي في المتصفح إلى <span class="latin">.webp</span> ثم حفظ ثنائي (<span class="latin">BYTEA</span>) داخل جدول <code>media_files</code> لكل من المنتجات والملفات الشخصية.</p>
           </div>
           <div class="card">
-            <div class="card-icon">⭐</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
             <h3 class="card-title">تقييمات حقيقية وإحصائيات</h3>
             <p class="card-text">حفظ تقييمات وتعليقات العملاء في القاعدة، وإعادة حساب متوسط تقييم المنتج وتقييم الورشة وعدد منتجاتها ديناميكيًا.</p>
           </div>
           <div class="card">
-            <div class="card-icon">✨</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
             <h3 class="card-title">تجربة مستخدم وحركات سلسة</h3>
             <p class="card-text">شريط تحميل علوي، <span class="latin">Shimmer Skeletons</span>، حركات دخول متدرجة للكروت والعناوين، و<code>RouteErrorBoundary</code> لمعالجة التحديثات.</p>
           </div>
           <div class="card">
-            <div class="card-icon">🔒</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
             <h3 class="card-title">أمان وصلاحيات دقيقة</h3>
             <p class="card-text">تشفير كلمات المرور بـ <code>bcryptjs</code>، توثيق <code>JWT</code>، وحماية المسارات من الوصول غير المصرح به في الواجهة والسيرفر.</p>
           </div>
@@ -894,7 +1009,9 @@
       <div class="slide-body">
         <div class="grid-3">
           <div class="card">
-            <div class="card-icon" style="background:#E3F2FD;color:#1565C0;">⚛️</div>
+            <div class="card-icon" style="background:#E3F2FD;color:#1565C0;">
+              <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
             <h3 class="card-title">الواجهة الأمامية (Frontend)</h3>
             <p class="card-text">
               • <strong>HTML5 / CSS3 / JavaScript (ES2022+)</strong><br/>
@@ -908,7 +1025,9 @@
           </div>
 
           <div class="card">
-            <div class="card-icon" style="background:#E8F5E9;color:#2E7D32;">⚙️</div>
+            <div class="card-icon" style="background:#E8F5E9;color:#2E7D32;">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
             <h3 class="card-title">الخادم الخلفي (Backend)</h3>
             <p class="card-text">
               • <strong>Node.js (ES Modules)</strong><br/>
@@ -922,7 +1041,9 @@
           </div>
 
           <div class="card">
-            <div class="card-icon" style="background:#FFF3E0;color:#E65100;">🗄️</div>
+            <div class="card-icon" style="background:#FFF3E0;color:#E65100;">
+              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
             <h3 class="card-title">قاعدة البيانات والاستضافة</h3>
             <p class="card-text">
               • <strong>Neon PostgreSQL</strong> (الإنتاج السحابي)<br/>
@@ -956,42 +1077,54 @@
       <div class="slide-body">
         <div class="grid-3">
           <div class="card">
-            <div class="card-icon">١</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
             <h3 class="card-title">التصميم والهوية البصرية</h3>
             <p class="card-text">
               تأسيس هوية مصرية دافئة بألوان الطين المحروق والبيج، توحيد الخطوط العربية (<code>Alexandria</code> و<code>IBM Plex</code>)، وتصميم نظام مكونات متجاوب بالكامل (<span class="latin">RTL</span>).
             </p>
           </div>
           <div class="card">
-            <div class="card-icon">٢</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
             <h3 class="card-title">تطوير 37+ صفحة و9 مخازن</h3>
             <p class="card-text">
               بناء متجر العملاء، بوابة الصنّاع، ولوحات البائع والمندوب والأدمن مع تحميل كسول، شريط تقدم، <code>Skeletons</code>، وحركات دخول متدرجة.
             </p>
           </div>
           <div class="card">
-            <div class="card-icon">٣</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
             <h3 class="card-title">بناء 50+ API وتوثيق Swagger</h3>
             <p class="card-text">
               تنفيذ مسارات المصادقة، الكتالوج، السلة، الطلبات، التقييمات، الشكاوى، الإشعارات، والتسويات المالية مع توثيق <span class="latin">OpenAPI 3.0</span>.
             </p>
           </div>
           <div class="card">
-            <div class="card-icon">٤</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
             <h3 class="card-title">قاعدة البيانات والوسائط</h3>
             <p class="card-text">
               تصميم 22+ جدول علائقي، بناء محول مزدوج (<span class="latin">PostgreSQL + SQLite</span>)، وحل تخزين الصور ثنائيًا (<code>BYTEA</code>) مع ضغط تلقائي في المتصفح.
             </p>
           </div>
           <div class="card">
-            <div class="card-icon">٥</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
             <h3 class="card-title">الأمان وحماية البوابات</h3>
             <p class="card-text">
               تشفير كلمات المرور، توثيق <code>JWT</code>، حماية المسارات في الواجهة والسيرفر حسب الدور (<code>RBAC</code>)، ومنع الشاشة البيضاء عبر <code>RouteErrorBoundary</code>.
             </p>
           </div>
           <div class="card" style="border-color: var(--primary); background: var(--primary-light);">
-            <div class="card-icon" style="background: var(--primary); color:#fff;">🚀</div>
+            <div class="card-icon" style="background: var(--primary); color:#fff;">
+              <svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+            </div>
             <h3 class="card-title">النشر والاختبار الحقيقي</h3>
             <p class="card-text">
               نشر المنصة كاملة على <strong>Vercel</strong> وربطها بـ <strong>Neon PostgreSQL</strong>، وإعداد بيانات حقيقية تركز على <strong>أسيوط والقاهرة والإسكندرية</strong>.
@@ -1279,7 +1412,9 @@
       <div class="slide-body">
         <div class="grid-2">
           <div class="card">
-            <div class="card-icon">🎯</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
             <h3 class="card-title">الشرائح المستهدفة والميزة التنافسية</h3>
             <p class="card-text">
               • <strong>العرض:</strong> الورش الحرفية المستقلة في أسيوط والقاهرة والإسكندرية.<br/>
@@ -1288,7 +1423,9 @@
             </p>
           </div>
           <div class="card">
-            <div class="card-icon">🗺️</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            </div>
             <h3 class="card-title">خارطة الطريق (Product Roadmap)</h3>
             <p class="card-text">
               • <strong>المرحلة ١ (مكتملة):</strong> إطلاق المنصة كاملةً (Web + REST API + 4 بوابات) في أسيوط والقاهرة والإسكندرية.<br/>
