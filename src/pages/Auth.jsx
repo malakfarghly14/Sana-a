@@ -99,9 +99,31 @@ export function Auth({ mode = 'login' }) {
     }
   };
 
-  const handleDemoLogin = () => {
-    loginDemoCustomer();
-    navigate(routes.ORDERS);
+  const handleDemoLogin = async () => {
+    setError('');
+    setSubmitting(true);
+    try {
+      const res = await loginUser({ email: 'noor@sonaa.eg', password: '123456' });
+      if (res?.token) localStorage.setItem('sonaa_token', res.token);
+      if (res?.user) {
+        loginWithUser({
+          id: res.user.id,
+          name: res.user.name,
+          email: res.user.email,
+          phone: res.user.phone,
+          role: res.user.role,
+          avatar: res.user.avatar_file_id ? `/api/media/${res.user.avatar_file_id}` : null,
+        });
+      } else {
+        loginDemoCustomer();
+      }
+      navigate(routes.ORDERS);
+    } catch {
+      loginDemoCustomer();
+      navigate(routes.ORDERS);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

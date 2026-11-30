@@ -210,7 +210,7 @@ router.get('/orders', authenticate, async (req, res, next) => {
       rows.map(async (order) => {
         const itemsRes = await query(
           `SELECT oi.*, s.store_name,
-                  (SELECT pi.media_file_id FROM product_images pi WHERE pi.product_id = oi.product_id ORDER BY pi.is_primary DESC, pi.sort_order ASC LIMIT 1) AS image_file_id
+                  (SELECT pi.image_file_id FROM product_images pi WHERE pi.product_id = oi.product_id ORDER BY pi.is_primary DESC, pi.sort_order ASC LIMIT 1) AS image_file_id
            FROM order_items oi
            LEFT JOIN sellers s ON s.id = oi.seller_id
            WHERE oi.order_id = $1`,
