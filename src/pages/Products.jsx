@@ -117,20 +117,20 @@ export function Products() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-bold text-brand-primary mb-2">
-            <span className="w-6 h-0.5 bg-brand-primary rounded-pill" />
-            <span>{ar.pages.products.eyebrow}</span>
+            <span className="w-6 h-0.5 bg-brand-primary rounded-pill animate-line-expand" />
+            <span className="animate-text-rtl">{ar.pages.products.eyebrow}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-dark">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-dark animate-text-up delay-75">
             {ar.pages.products.title}
           </h1>
-          <p className="text-sm text-brand-muted mt-1.5">
+          <p className="text-sm text-brand-muted mt-1.5 animate-text-up delay-150">
             {query
               ? `${ar.pages.products.subtitle} (${query})`
               : ar.pages.products.subtitle}
           </p>
         </div>
 
-        <span className="text-xs font-bold text-brand-muted shrink-0">
+        <span className="text-xs font-bold text-brand-muted shrink-0 animate-text-up delay-150">
           {formatNumber(products.length)} {ar.pages.products.countSuffix}
         </span>
       </div>

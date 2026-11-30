@@ -25,11 +25,11 @@ export function SectionHeading({
             <span className="animate-text-rtl">{eyebrow}</span>
           </div>
         )}
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-dark transition-colors duration-200">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-dark transition-colors duration-200 animate-text-up delay-75">
           {title}
         </h2>
         {subtitle && (
-          <p className="text-sm sm:text-base text-brand-muted mt-1.5 max-w-2xl">
+          <p className="text-sm sm:text-base text-brand-muted mt-1.5 max-w-2xl animate-text-up delay-150">
             {subtitle}
           </p>
         )}

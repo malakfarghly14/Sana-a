@@ -64,18 +64,18 @@ export function Artisans() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-bold text-brand-primary mb-2">
-            <span className="w-6 h-0.5 bg-brand-primary rounded-pill" />
-            <span>{ar.pages.artisans.eyebrow}</span>
+            <span className="w-6 h-0.5 bg-brand-primary rounded-pill animate-line-expand" />
+            <span className="animate-text-rtl">{ar.pages.artisans.eyebrow}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-dark">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-dark animate-text-up delay-75">
             {ar.pages.artisans.title}
           </h1>
-          <p className="text-sm sm:text-base text-brand-muted mt-1.5 max-w-2xl">
+          <p className="text-sm sm:text-base text-brand-muted mt-1.5 max-w-2xl animate-text-up delay-150">
             {ar.pages.artisans.subtitle}
           </p>
         </div>
 
-        <div className="w-full lg:w-72 shrink-0">
+        <div className="w-full lg:w-72 shrink-0 animate-text-up delay-150">
           <Input
             type="search"
             shape="pill"
