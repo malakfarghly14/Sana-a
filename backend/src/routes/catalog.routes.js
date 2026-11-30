@@ -115,6 +115,13 @@ router.post('/products/:id/reviews', authenticate, requireRole('customer'), asyn
       'INSERT INTO reviews (id, user_id, product_id, rating, comment) VALUES ($1, $2, $3, $4, $5)',
       [id, req.user.id, req.params.id, Number(rating), comment]
     );
+    await query(
+      `UPDATE products
+       SET reviews_count = (SELECT COUNT(*) FROM reviews WHERE product_id = $1),
+           rating = (SELECT COALESCE(ROUND(AVG(rating)::numeric, 2), 0) FROM reviews WHERE product_id = $1)
+       WHERE id = $1`,
+      [req.params.id]
+    );
     const prodRes = await query(
       `SELECT p.name, s.user_id AS seller_user_id
        FROM products p JOIN sellers s ON s.id = p.seller_id
@@ -132,7 +139,16 @@ router.post('/products/:id/reviews', authenticate, requireRole('customer'), asyn
         linkUrl: '/seller/products',
       });
     }
-    return res.status(201).json({ success: true, data: { id, rating, comment } });
+    return res.status(201).json({
+      success: true,
+      data: {
+        id,
+        rating: Number(rating),
+        comment,
+        user_name: req.user.name,
+        created_at: new Date().toISOString(),
+      },
+    });
   } catch (err) {
     return next(err);
   }
