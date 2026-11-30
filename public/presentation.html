@@ -48,6 +48,24 @@
     h1, h2, h3, h4 { font-family: var(--font-heading); }
     .latin { font-family: var(--font-latin); direction: ltr; display: inline-block; }
 
+    /* Top Progress Bar */
+    .progress-bar-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      box-shadow: 0 0 12px rgba(226, 184, 155, 0.65);
+      transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
     /* Deck Viewport */
     .deck {
       position: relative;
@@ -74,18 +92,74 @@
       justify-content: space-between;
       overflow-y: auto;
       opacity: 0;
-      transform: translateY(18px) scale(0.985);
+      transform: translateX(-36px) scale(0.975);
       pointer-events: none;
-      transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.prev-out {
+      transform: translateX(36px) scale(0.975);
     }
 
     .slide.active {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateX(0) scale(1);
       pointer-events: auto;
       z-index: 2;
     }
+
+    @keyframes slideItemUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes titleReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .deck:not(.overview) .slide.active .slide-title,
+    .deck:not(.overview) .slide.active .hero-h1 {
+      animation: titleReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .deck:not(.overview) .slide.active .slide-subtitle {
+      animation: titleReveal 560ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+    }
+
+    .deck:not(.overview) .slide.active .card,
+    .deck:not(.overview) .slide.active .arch-node,
+    .deck:not(.overview) .slide.active .hero-meta-card,
+    .deck:not(.overview) .slide.active .clean-table {
+      animation: slideItemUp 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .deck:not(.overview) .slide.active .card:nth-child(1),
+    .deck:not(.overview) .slide.active .arch-node:nth-child(1) { animation-delay: 80ms; }
+    .deck:not(.overview) .slide.active .card:nth-child(2),
+    .deck:not(.overview) .slide.active .arch-node:nth-child(2) { animation-delay: 140ms; }
+    .deck:not(.overview) .slide.active .card:nth-child(3),
+    .deck:not(.overview) .slide.active .arch-node:nth-child(3) { animation-delay: 200ms; }
+    .deck:not(.overview) .slide.active .card:nth-child(4),
+    .deck:not(.overview) .slide.active .arch-node:nth-child(4) { animation-delay: 260ms; }
+    .deck:not(.overview) .slide.active .card:nth-child(5),
+    .deck:not(.overview) .slide.active .arch-node:nth-child(5) { animation-delay: 320ms; }
+    .deck:not(.overview) .slide.active .card:nth-child(6) { animation-delay: 380ms; }
 
     .slide.dark-slide {
       background: linear-gradient(135deg, #352820 0%, #281E18 60%, #4A382E 100%);
@@ -507,6 +581,9 @@
   </style>
 </head>
 <body>
+  <div class="progress-bar-wrap" aria-hidden="true">
+    <div id="progressFill" class="progress-bar-fill"></div>
+  </div>
 
   <main id="deck" class="deck">
 
@@ -1138,81 +1215,93 @@
       </div>
     </section>
 
-    <!-- SLIDE 10: LIVE DEMO & ACCOUNTS -->
-    <section class="slide" data-title="التجربة الحية والحسابات">
+    <!-- SLIDE: BUSINESS MODEL & REVENUE -->
+    <section class="slide" data-title="نموذج العمل ومصادر الدخل">
       <div class="slide-top">
-        <span class="eyebrow">التجربة الحية</span>
-        <span class="brand-pill">Live Demo & Accounts</span>
+        <span class="eyebrow">خطة العمل (Business Plan)</span>
+        <span class="brand-pill">Business Model &amp; Revenue</span>
       </div>
 
       <div>
-        <h2 class="slide-title">الروابط الحية والحسابات التجريبية</h2>
-        <p class="slide-subtitle">تم تركيز البيانات التجريبية على محافظات <strong>أسيوط والقاهرة والإسكندرية</strong> (كلمة المرور للجميع: <code>123456</code>).</p>
+        <h2 class="slide-title">نموذج العمل ومصادر الإيرادات المستدامة</h2>
+        <p class="slide-subtitle">نموذج ربحي مرن يحقق عائدًا للمنصة مع الحفاظ على هامش ربح عادل للحرفي وسعر مناسب للعميل.</p>
       </div>
 
       <div class="slide-body">
-        <table class="clean-table">
-          <thead>
-            <tr>
-              <th>الدور</th>
-              <th>الاسم</th>
-              <th>البريد الإلكتروني</th>
-              <th>المدينة / الورشة</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>عميل</strong></td>
-              <td>مراد</td>
-              <td><code>morad@sonaa.eg</code></td>
-              <td>حي شرق، أسيوط</td>
-            </tr>
-            <tr>
-              <td><strong>بائع ١</strong></td>
-              <td>مراد حلمي</td>
-              <td><code>morad.helmy@sonaa.eg</code></td>
-              <td>ورشة فخار أسيوط — أسيوط</td>
-            </tr>
-            <tr>
-              <td><strong>بائعة ٢</strong></td>
-              <td>امنيه</td>
-              <td><code>omnia@sonaa.eg</code></td>
-              <td>نول القاهرة — المعادي، القاهرة</td>
-            </tr>
-            <tr>
-              <td><strong>مندوب توصيل</strong></td>
-              <td>محمد</td>
-              <td><code>mohamed.courier@sonaa.eg</code></td>
-              <td>أسيوط</td>
-            </tr>
-            <tr>
-              <td><strong>أدمن</strong></td>
-              <td>ملك</td>
-              <td><code>malak.admin@sonaa.eg</code></td>
-              <td>القاهرة</td>
-            </tr>
-          </tbody>
-        </table>
-
         <div class="grid-3">
-          <div class="card">
-            <h4 class="card-title">رابط المتجر (Frontend)</h4>
-            <p class="card-text latin">https://son3a-web.vercel.app</p>
+          <div class="card" style="border-color: var(--primary); background: var(--primary-light);">
+            <div class="stat-num">10%</div>
+            <h3 class="card-title" style="margin-top:6px;">عمولة المبيعات (Marketplace Fee)</h3>
+            <p class="card-text">تحصل المنصة على نسبة <strong>10%</strong> فقط من قيمة كل طلب مكتمل، مع حساب تلقائي لصافي ربح الورشة داخل النظام.</p>
           </div>
           <div class="card">
-            <h4 class="card-title">رابط الـ API و Swagger</h4>
-            <p class="card-text latin">https://son3aback.vercel.app/api-docs</p>
+            <div class="stat-num">60 ج.م</div>
+            <h3 class="card-title" style="margin-top:6px;">منظومة الشحن والتوصيل</h3>
+            <p class="card-text">رسوم توصيل ثابتة <strong>60 ج.م</strong> (وشحن مجاني للطلبات فوق <strong>1,500 ج.م</strong> لتحفيز زيادة متوسط السلة) مع تسوية عادلة للمناديب.</p>
           </div>
           <div class="card">
-            <h4 class="card-title">التواصل</h4>
-            <p class="card-text">مراد عياده · <span class="latin">01062239334</span><br/><span class="latin">morad3ayada@gmail.com</span></p>
+            <div class="stat-num">B2B / Ads</div>
+            <h3 class="card-title" style="margin-top:6px;">توسعات الإيرادات المستقبلية</h3>
+            <p class="card-text">باقات تمييز للورش في الصفحة الرئيسية، وطلبات الهدايا المؤسسية للشركات والفنادق (<span class="latin">Corporate Gifts</span>).</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4 class="card-title">القيمة المقدمة للورش والحرفيين</h4>
+            <p class="card-text">متجر جاهز بدون تكاليف تأسيس، تسويق مستمر، نظام إدارة طلبات ومخزون، وتحصيل مالي منظم بدون وسطاء.</p>
+          </div>
+          <div class="card">
+            <h4 class="card-title">القيمة المقدمة للعملاء</h4>
+            <p class="card-text">قطع يدوية أصلية وموثّقة من أسيوط والقاهرة والإسكندرية، مقارنة ومفضلة، تتبع لحظي، وضمان جودة ودعم فني.</p>
           </div>
         </div>
       </div>
 
       <div class="slide-footer">
-        <span>جاهز للتجربة الفورية بأزرار الدخول السريع</span>
-        <span>10 / 11</span>
+        <span>نموذج اقتصادي قابل للتوسع (Scalable Commission Model)</span>
+        <span>12 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE: TARGET MARKET & ROADMAP -->
+    <section class="slide" data-title="السوق وخطة التوسع">
+      <div class="slide-top">
+        <span class="eyebrow">السوق والنمو (Go-to-Market)</span>
+        <span class="brand-pill">Market &amp; Roadmap</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">السوق المستهدف، الميزة التنافسية، وخطة التوسع</h2>
+        <p class="slide-subtitle">انطلاقة مركزة في 3 محافظات رئيسية ثم التوسع الجغرافي والتقني على ثلاث مراحل.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3 class="card-title">الشرائح المستهدفة والميزة التنافسية</h3>
+            <p class="card-text">
+              • <strong>العرض:</strong> الورش الحرفية المستقلة في أسيوط والقاهرة والإسكندرية.<br/>
+              • <strong>الطلب:</strong> الباحثون عن الهدايا المميزة، الديكور التراثي، والمنتجات اليدوية الأصيلة.<br/>
+              • <strong>الميزة التنافسية:</strong> سلة متعددة الورش + قصص الحرفيين + مناديب توصيل مدمجين + دعم شكاوى مباشر.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🗺️</div>
+            <h3 class="card-title">خارطة الطريق (Product Roadmap)</h3>
+            <p class="card-text">
+              • <strong>المرحلة ١ (مكتملة):</strong> إطلاق المنصة كاملةً (Web + REST API + 4 بوابات) في أسيوط والقاهرة والإسكندرية.<br/>
+              • <strong>المرحلة ٢:</strong> ربط بوابات الدفع الإلكتروني (Paymob / Fawry) والتوسع لباقي محافظات مصر.<br/>
+              • <strong>المرحلة ٣:</strong> تطبيق موبايل (<span class="latin">React Native</span>) وفتح باب التصدير للحرف المصرية عالميًا.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>خطة عمل متكاملة للنمو من MVP إلى منصة إقليمية</span>
+        <span>13 / 14</span>
       </div>
     </section>
 
@@ -1271,6 +1360,7 @@
     const slides = Array.from(deck.querySelectorAll('.slide'));
     const dotsWrap = document.getElementById('dots');
     const counter = document.getElementById('counter');
+    const progressFill = document.getElementById('progressFill');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const gridBtn = document.getElementById('gridBtn');
@@ -1299,10 +1389,18 @@
     });
 
     function goTo(index) {
-      current = Math.max(0, Math.min(slides.length - 1, index));
-      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      const nextIndex = Math.max(0, Math.min(slides.length - 1, index));
+      const goingBack = nextIndex < current;
+      current = nextIndex;
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === current);
+        s.classList.toggle('prev-out', goingBack ? i > current : i < current);
+      });
       Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === current));
       counter.textContent = `${current + 1} / ${slides.length}`;
+      if (progressFill) {
+        progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      }
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === slides.length - 1;
     }
