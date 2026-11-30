@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Header } from '../components/layout/Header.jsx';
 import { NavBar } from '../components/layout/NavBar.jsx';
@@ -6,6 +6,7 @@ import { MobileMenu } from '../components/layout/MobileMenu.jsx';
 import { Footer } from '../components/layout/Footer.jsx';
 import { FloatingActionButton } from '../components/layout/FloatingActionButton.jsx';
 import { PageTransition } from '../components/ui/PageTransition.jsx';
+import { PageFallback } from '../components/ui/PageFallback.jsx';
 
 export function CustomerLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -21,7 +22,9 @@ export function CustomerLayout() {
 
       <main className="flex-1">
         <PageTransition>
-          <Outlet />
+          <Suspense fallback={<PageFallback inline />}>
+            <Outlet />
+          </Suspense>
         </PageTransition>
       </main>
 

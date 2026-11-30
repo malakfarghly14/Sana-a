@@ -6,8 +6,9 @@ import { ar } from '../content/ar.js';
 import { cn } from '../utils/cn.js';
 import { Breadcrumb } from '../components/ui/Breadcrumb.jsx';
 import { Input } from '../components/ui/Input.jsx';
-import { Skeleton } from '../components/ui/Skeleton.jsx';
+import { ArtisanCardSkeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
+import { Reveal } from '../components/ui/Reveal.jsx';
 import { ArtisanCard } from '../components/sections/artisans/ArtisanCard.jsx';
 import { ArtisansCTA } from '../components/sections/artisans/ArtisansCTA.jsx';
 
@@ -109,27 +110,40 @@ export function Artisans() {
       </div>
 
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-page-fade">
           {[1, 2, 3].map((idx) => (
-            <Skeleton key={idx} className="h-80 w-full rounded-lg" />
+            <ArtisanCardSkeleton key={idx} />
           ))}
         </div>
       ) : filteredSellers.length === 0 ? (
-        <EmptyState
-          icon={Store}
-          title={ar.common.empty}
-          actionLabel={ar.common.backHome}
-          actionTo={routes.HOME}
-        />
+        <div className="animate-page-enter">
+          <EmptyState
+            icon={Store}
+            title={ar.common.empty}
+            actionLabel={ar.common.backHome}
+            actionTo={routes.HOME}
+          />
+        </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {filteredSellers.map((seller) => (
-            <ArtisanCard key={seller.id} seller={seller} />
+        <div
+          key={`gov-${selectedGovernorate}-${search}`}
+          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+        >
+          {filteredSellers.map((seller, idx) => (
+            <div
+              key={seller.id}
+              className="animate-card-in"
+              style={{ animationDelay: `${Math.min(idx, 8) * 60}ms` }}
+            >
+              <ArtisanCard seller={seller} />
+            </div>
           ))}
         </div>
       )}
 
-      <ArtisansCTA />
+      <Reveal delay={80}>
+        <ArtisansCTA />
+      </Reveal>
     </div>
   );
 }

@@ -8,7 +8,7 @@ import { routes } from '../config/routes.js';
 import { formatNumber } from '../utils/formatPrice.js';
 import { Breadcrumb } from '../components/ui/Breadcrumb.jsx';
 import { ProductCard } from '../components/ui/ProductCard.jsx';
-import { Skeleton } from '../components/ui/Skeleton.jsx';
+import { ProductCardSkeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { Modal } from '../components/ui/Modal.jsx';
 import { Pagination } from '../components/ui/Pagination.jsx';
@@ -150,26 +150,37 @@ export function Products() {
 
         <div className="lg:col-span-9">
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 animate-page-fade">
               {[1, 2, 3, 4, 5, 6].map((idx) => (
-                <Skeleton key={idx} className="h-80 w-full rounded-lg" />
+                <ProductCardSkeleton key={idx} />
               ))}
             </div>
           ) : products.length === 0 ? (
-            <EmptyState
-              icon={PackageSearch}
-              title={ar.pages.products.emptyFiltered}
-              subtitle={ar.pages.products.emptyFilteredSub}
-              actionLabel={ar.common.backHome}
-              actionTo={routes.HOME}
-            />
+            <div className="animate-page-enter">
+              <EmptyState
+                icon={PackageSearch}
+                title={ar.pages.products.emptyFiltered}
+                subtitle={ar.pages.products.emptyFilteredSub}
+                actionLabel={ar.common.backHome}
+                actionTo={routes.HOME}
+              />
+            </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              <div
+                key={`page-${currentPage}-${sortBy}-${selectedCategories.join(',')}`}
+                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"
+              >
                 {products
                   .slice((currentPage - 1) * pageSize, currentPage * pageSize)
-                  .map((product) => (
-                    <ProductCard key={product.id} product={product} />
+                  .map((product, idx) => (
+                    <div
+                      key={product.id}
+                      className="animate-card-in"
+                      style={{ animationDelay: `${Math.min(idx, 8) * 55}ms` }}
+                    >
+                      <ProductCard product={product} />
+                    </div>
                   ))}
               </div>
 

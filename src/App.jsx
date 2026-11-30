@@ -7,19 +7,14 @@ import { sellerRoutes } from './routes/sellerRoutes.jsx';
 import { courierRoutes } from './routes/courierRoutes.jsx';
 import { adminRoutes } from './routes/adminRoutes.jsx';
 import { ToastViewport } from './components/ui/ToastViewport.jsx';
-
-function PageFallback() {
-  return (
-    <div className="fixed top-0 inset-x-0 z-50 h-0.5 bg-brand-cream overflow-hidden">
-      <div className="h-full w-1/3 bg-brand-primary animate-pulse rounded-pill" />
-    </div>
-  );
-}
+import { TopLoadingBar } from './components/ui/TopLoadingBar.jsx';
+import { PageFallback } from './components/ui/PageFallback.jsx';
 
 export function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <TopLoadingBar />
       <Suspense fallback={<PageFallback />}>
         <Routes>
           {customerRoutes}
