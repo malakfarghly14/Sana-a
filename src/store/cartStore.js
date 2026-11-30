@@ -5,6 +5,7 @@ import {
   addToCartApi,
   updateCartQuantityApi,
   removeFromCartApi,
+  clearCartApi,
 } from '../services/cartService.js';
 import { getMediaUrl } from '../services/mediaService.js';
 
@@ -105,17 +106,24 @@ export const useCartStore = create((set, get) => ({
       get().removeItem(productId);
       return;
     }
+    const stock = get().hydratedProducts[productId]?.stock;
+    const clamped = stock ? Math.min(quantity, stock) : quantity;
     set((state) => ({
       items: state.items.map((i) =>
-        i.productId === productId ? { ...i, quantity } : i
+        i.productId === productId ? { ...i, quantity: clamped } : i
       ),
     }));
     if (hasToken()) {
-      updateCartQuantityApi(productId, quantity).catch(() => {});
+      updateCartQuantityApi(productId, clamped).catch(() => {});
     }
   },
 
-  clearCart: () => set({ items: [] }),
+  clearCart: (syncServer = false) => {
+    set({ items: [] });
+    if (syncServer && hasToken()) {
+      clearCartApi().catch(() => {});
+    }
+  },
 
   getTotalCount: () =>
     get().items.reduce((sum, item) => sum + item.quantity, 0),

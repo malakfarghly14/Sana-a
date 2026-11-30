@@ -16,7 +16,10 @@ export function CartButton() {
       <IconButton variant="surface" size="md" aria-label={ar.header.cartLabel}>
         <ShoppingBag className="w-4 h-4" />
         {cartCount > 0 && (
-          <span className="absolute -top-1 -left-1 min-w-[20px] h-[20px] px-1 rounded-pill bg-brand-primary text-brand-textLight text-[11px] font-bold flex items-center justify-center shadow-sm">
+          <span
+            key={cartCount}
+            className="absolute -top-1.5 -left-1.5 min-w-[20px] h-[20px] px-1 rounded-pill bg-brand-primary text-brand-textLight text-[11px] font-bold leading-none flex items-center justify-center shadow-sm ring-2 ring-brand-surface animate-badge-bump"
+          >
             {formatNumber(cartCount)}
           </span>
         )}

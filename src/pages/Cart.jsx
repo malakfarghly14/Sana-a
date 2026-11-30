@@ -110,20 +110,21 @@ export function Cart() {
                             onClick={() =>
                               updateQuantity(product.id, quantity - 1)
                             }
-                            className="p-1.5 text-brand-dark hover:text-brand-primary cursor-pointer"
+                            className="p-2 text-brand-dark hover:text-brand-primary transition-colors cursor-pointer"
                             aria-label="تقليل الكمية"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
-                          <span className="px-2.5 text-xs font-bold">
+                          <span className="min-w-[2rem] text-center text-xs font-extrabold text-brand-dark leading-none tabular-nums">
                             {formatNumber(quantity)}
                           </span>
                           <button
                             type="button"
+                            disabled={quantity >= (product.stock ?? 99)}
                             onClick={() =>
                               updateQuantity(product.id, quantity + 1)
                             }
-                            className="p-1.5 text-brand-dark hover:text-brand-primary cursor-pointer"
+                            className="p-2 text-brand-dark hover:text-brand-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                             aria-label="زيادة الكمية"
                           >
                             <Plus className="w-3.5 h-3.5" />

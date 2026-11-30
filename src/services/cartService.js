@@ -29,6 +29,13 @@ export async function removeFromCartApi(productId) {
   );
 }
 
+export async function clearCartApi() {
+  return requestWithFallback(
+    () => api.delete('/cart'),
+    () => ({ success: true })
+  );
+}
+
 export async function toggleWishlistApi(productId) {
   return requestWithFallback(
     () => api.post(`/wishlist/${productId}`),

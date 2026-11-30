@@ -34,7 +34,7 @@ router.post('/cart', authenticate, async (req, res, next) => {
        VALUES ($1, $2, $3, $4)
        ON CONFLICT (user_id, product_id)
        DO UPDATE SET quantity = cart_items.quantity + EXCLUDED.quantity`,
-      [`crt_${Date.now()}`, req.user.id, productId, Math.max(1, Number(quantity))]
+      [`crt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, req.user.id, productId, Math.max(1, Number(quantity))]
     );
     return res.status(201).json({ success: true, message: 'تمت الإضافة للسلة' });
   } catch (err) {
@@ -49,6 +49,15 @@ router.patch('/cart/:productId', authenticate, async (req, res, next) => {
       'UPDATE cart_items SET quantity = $1 WHERE user_id = $2 AND product_id = $3',
       [qty, req.user.id, req.params.productId]
     );
+    return res.json({ success: true });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.delete('/cart', authenticate, async (req, res, next) => {
+  try {
+    await query('DELETE FROM cart_items WHERE user_id = $1', [req.user.id]);
     return res.json({ success: true });
   } catch (err) {
     return next(err);

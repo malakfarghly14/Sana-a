@@ -116,7 +116,7 @@ export function Checkout() {
         })),
       });
       setPlacedOrderNumber(created?.order_number || created?.orderNumber || '#SNA-NEW');
-      clearCart();
+      clearCart(true);
     } catch (err) {
       setError(
         err?.response?.data?.message ||
