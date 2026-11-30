@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Navigate, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Truck,
   LogOut,
@@ -29,13 +29,21 @@ const COURIER_NAV = [
 
 export function CourierLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { user, logout } = useAuthStore();
+  const { user, isAuthenticated, logout } = useAuthStore();
   const fetchCourierDashboard = useCourierStore((s) => s.fetchCourierDashboard);
   const navigate = useNavigate();
 
+  const isAuthorized = isAuthenticated && user?.role === 'courier';
+
   useEffect(() => {
-    fetchCourierDashboard();
-  }, [fetchCourierDashboard]);
+    if (isAuthorized) {
+      fetchCourierDashboard();
+    }
+  }, [isAuthorized, fetchCourierDashboard]);
+
+  if (!isAuthorized) {
+    return <Navigate to={routes.PARTNER_LOGIN} replace />;
+  }
 
   const handleLogout = () => {
     logout();

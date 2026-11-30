@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Navigate, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Store,
   LogOut,
@@ -35,13 +35,21 @@ const SELLER_NAV = [
 
 export function SellerLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { user, logout } = useAuthStore();
+  const { user, isAuthenticated, logout } = useAuthStore();
   const fetchSellerDashboard = useSellerStore((s) => s.fetchSellerDashboard);
   const navigate = useNavigate();
 
+  const isAuthorized = isAuthenticated && user?.role === 'seller';
+
   useEffect(() => {
-    fetchSellerDashboard();
-  }, [fetchSellerDashboard]);
+    if (isAuthorized) {
+      fetchSellerDashboard();
+    }
+  }, [isAuthorized, fetchSellerDashboard]);
+
+  if (!isAuthorized) {
+    return <Navigate to={routes.PARTNER_LOGIN} replace />;
+  }
 
   const handleLogout = () => {
     logout();

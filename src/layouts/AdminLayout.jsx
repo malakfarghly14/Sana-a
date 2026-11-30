@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Navigate, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Shield,
   LogOut,
@@ -30,13 +30,21 @@ import { NotificationsBell } from '../components/sections/seller/NotificationsBe
 
 export function AdminLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { logout } = useAuthStore();
+  const { user, isAuthenticated, logout } = useAuthStore();
   const { sellers, couriers, fetchAdminDashboard } = useAdminStore();
   const navigate = useNavigate();
 
+  const isAuthorized = isAuthenticated && user?.role === 'admin';
+
   useEffect(() => {
-    fetchAdminDashboard();
-  }, [fetchAdminDashboard]);
+    if (isAuthorized) {
+      fetchAdminDashboard();
+    }
+  }, [isAuthorized, fetchAdminDashboard]);
+
+  if (!isAuthorized) {
+    return <Navigate to={routes.PARTNER_LOGIN} replace />;
+  }
 
   const pendingApps =
     sellers.filter((s) => s.status === 'pending').length +
