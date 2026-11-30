@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { LogIn, UserPlus } from 'lucide-react';
 import { useAuthStore } from '../store/authStore.js';
 import { login as loginApi, register as registerApi } from '../services/authService.js';
+import { getMediaUrl } from '../services/mediaService.js';
 import { routes } from '../config/routes.js';
 import { ar } from '../content/ar.js';
 import { Card } from '../components/ui/Card.jsx';
@@ -80,13 +81,20 @@ export function Auth({ mode = 'login' }) {
         password: password.trim(),
       });
       if (res?.token) localStorage.setItem('sonaa_token', res.token);
-      const loggedUser = res?.user || {
-        id: 'usr_1',
-        name: email.split('@')[0] || ar.header.defaultUserName,
-        email: email.trim(),
-        phone: '01012345678',
-        role: 'customer',
-      };
+      const loggedUser = res?.user
+        ? {
+            ...res.user,
+            avatar: res.user.avatar_file_id
+              ? getMediaUrl(res.user.avatar_file_id)
+              : null,
+          }
+        : {
+            id: 'usr_1',
+            name: email.split('@')[0] || ar.header.defaultUserName,
+            email: email.trim(),
+            phone: '01012345678',
+            role: 'customer',
+          };
       loginWithUser(loggedUser);
       if (loggedUser.role === 'admin') navigate(routes.ADMIN_DASHBOARD);
       else if (loggedUser.role === 'seller') navigate(routes.SELLER_DASHBOARD);
@@ -112,7 +120,7 @@ export function Auth({ mode = 'login' }) {
           email: res.user.email,
           phone: res.user.phone,
           role: res.user.role,
-          avatar: res.user.avatar_file_id ? `/api/media/${res.user.avatar_file_id}` : null,
+          avatar: res.user.avatar_file_id ? getMediaUrl(res.user.avatar_file_id) : null,
         });
       } else {
         loginDemoCustomer();

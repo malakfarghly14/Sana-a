@@ -2,6 +2,12 @@ import { useEffect, useState } from 'react';
 import { ChevronDown, Upload, X } from 'lucide-react';
 import { ar } from '../../../content/ar.js';
 import { getMainCategories } from '../../../services/categoryService.js';
+import {
+  uploadImage,
+  getMediaUrl,
+  extractMediaFileId,
+} from '../../../services/mediaService.js';
+import { useToastStore } from '../../../store/toastStore.js';
 import { Modal } from '../../ui/Modal.jsx';
 import { Input } from '../../ui/Input.jsx';
 import { Button } from '../../ui/Button.jsx';
@@ -9,8 +15,10 @@ import { Button } from '../../ui/Button.jsx';
 export function AddProductModal({ isOpen, onClose, onSave, initialProduct = null }) {
   const copy = ar.sellerPortal.products;
   const isEdit = Boolean(initialProduct);
+  const showToast = useToastStore((s) => s.showToast);
   const [categories, setCategories] = useState([]);
   const [images, setImages] = useState([]);
+  const [uploading, setUploading] = useState(false);
   const [form, setForm] = useState({
     name: '',
     categoryId: 'cat_1',
@@ -41,7 +49,12 @@ export function AddProductModal({ isOpen, onClose, onSave, initialProduct = null
         dimensions: initialProduct.dimensions || '',
         description: initialProduct.description || '',
       });
-      setImages(initialProduct.images || []);
+      setImages(
+        (initialProduct.images || []).map((url) => ({
+          url,
+          fileId: extractMediaFileId(url),
+        }))
+      );
     } else {
       setForm({
         name: '',
@@ -61,12 +74,33 @@ export function AddProductModal({ isOpen, onClose, onSave, initialProduct = null
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleFilesChange = (event) => {
+  const handleFilesChange = async (event) => {
     const files = Array.from(event.target.files || []);
-    if (files.length === 0) return;
-    const nextUrls = files.map((file) => URL.createObjectURL(file));
-    setImages((prev) => [...prev, ...nextUrls]);
     event.target.value = '';
+    if (files.length === 0) return;
+
+    setUploading(true);
+    try {
+      const uploadedItems = [];
+      for (const file of files) {
+        try {
+          const uploaded = await uploadImage(file);
+          if (uploaded?.id) {
+            uploadedItems.push({
+              url: getMediaUrl(uploaded.id),
+              fileId: uploaded.id,
+            });
+          }
+        } catch {
+          showToast({ title: `تعذر رفع الصورة: ${file.name}` });
+        }
+      }
+      if (uploadedItems.length > 0) {
+        setImages((prev) => [...prev, ...uploadedItems]);
+      }
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleRemoveImage = (index) => {
@@ -75,8 +109,17 @@ export function AddProductModal({ isOpen, onClose, onSave, initialProduct = null
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    if (!form.name.trim() || !form.price) return;
-    onSave({ ...form, images });
+    if (!form.name.trim() || !form.price || uploading) return;
+    const imageUrls = images.map((img) => (typeof img === 'string' ? img : img.url)).filter(Boolean);
+    const imageFileIds = images
+      .map((img) => (typeof img === 'string' ? extractMediaFileId(img) : img.fileId))
+      .filter(Boolean);
+    onSave({
+      ...form,
+      images: imageUrls,
+      imageFileIds,
+      imageFileId: imageFileIds[0] || undefined,
+    });
     setImages([]);
     setForm({
       name: '',
@@ -113,7 +156,7 @@ export function AddProductModal({ isOpen, onClose, onSave, initialProduct = null
               <Upload className="w-5 h-5" />
             </span>
             <span className="text-xs font-bold text-brand-dark">
-              {copy.fields.imagesHint}
+              {uploading ? 'جاري رفع الصور على السيرفر...' : copy.fields.imagesHint}
             </span>
           </label>
           <input
@@ -121,17 +164,20 @@ export function AddProductModal({ isOpen, onClose, onSave, initialProduct = null
             type="file"
             accept="image/*"
             multiple
+            disabled={uploading}
             onChange={handleFilesChange}
             className="sr-only"
           />
 
           {images.length > 0 && (
             <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5 mt-3">
-              {images.map((src, idx) => (
-                <div
-                  key={`${src}_${idx}`}
-                  className="relative aspect-square rounded-md overflow-hidden border border-brand-border bg-brand-cream"
-                >
+              {images.map((item, idx) => {
+                const src = typeof item === 'string' ? item : item.url;
+                return (
+                  <div
+                    key={`${src}_${idx}`}
+                    className="relative aspect-square rounded-md overflow-hidden border border-brand-border bg-brand-cream"
+                  >
                   <img
                     src={src}
                     alt={`صورة ${idx + 1}`}
@@ -145,8 +191,9 @@ export function AddProductModal({ isOpen, onClose, onSave, initialProduct = null
                   >
                     <X className="w-3 h-3" />
                   </button>
-                </div>
-              ))}
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>

@@ -48,11 +48,27 @@ router.get('/products', async (req, res, next) => {
 router.post('/products', async (req, res, next) => {
   try {
     const sellerId = await getSellerIdByUser(req.user.id);
-    const { name, categoryId, price, originalPrice, stock, description, material, dimensions, imageFileId } =
-      req.body || {};
+    const {
+      name,
+      categoryId,
+      price,
+      originalPrice,
+      stock,
+      description,
+      material,
+      dimensions,
+      imageFileId,
+      imageFileIds,
+    } = req.body || {};
     if (!name || !categoryId || !price) {
       return res.status(400).json({ success: false, message: 'اسم المنتج والفئة والسعر مطلوبة' });
     }
+    const resolvedImages =
+      Array.isArray(imageFileIds) && imageFileIds.length > 0
+        ? imageFileIds.filter(Boolean)
+        : imageFileId
+        ? [imageFileId]
+        : [];
     const productId = `prd_${Date.now()}`;
     await withTransaction(async (client) => {
       await client.query(
@@ -71,10 +87,10 @@ router.post('/products', async (req, res, next) => {
           dimensions || null,
         ]
       );
-      if (imageFileId) {
+      for (let idx = 0; idx < resolvedImages.length; idx += 1) {
         await client.query(
-          'INSERT INTO product_images (id, product_id, image_file_id, is_primary) VALUES ($1, $2, $3, TRUE)',
-          [`pimg_${Date.now()}`, productId, imageFileId]
+          'INSERT INTO product_images (id, product_id, image_file_id, is_primary, sort_order) VALUES ($1, $2, $3, $4, $5)',
+          [`pimg_${Date.now()}_${idx}`, productId, resolvedImages[idx], idx === 0, idx + 1]
         );
       }
     });
@@ -97,34 +113,69 @@ router.patch('/products/:id', async (req, res, next) => {
       dimensions,
       status,
       description,
+      imageFileId,
+      imageFileIds,
     } = req.body || {};
-    await query(
-      `UPDATE products
-       SET name = COALESCE($1, name),
-           category_id = COALESCE($2, category_id),
-           price = COALESCE($3, price),
-           original_price = COALESCE($4, original_price),
-           stock = COALESCE($5, stock),
-           material = COALESCE($6, material),
-           dimensions = COALESCE($7, dimensions),
-           status = COALESCE($8, status),
-           description = COALESCE($9, description),
-           updated_at = NOW()
-       WHERE id = $10 AND seller_id = $11`,
-      [
-        name || null,
-        categoryId || null,
-        price !== undefined ? Number(price) : null,
-        originalPrice !== undefined && originalPrice !== '' ? Number(originalPrice) : null,
-        stock !== undefined ? Number(stock) : null,
-        material || null,
-        dimensions || null,
-        status || null,
-        description ?? null,
-        req.params.id,
-        sellerId,
-      ]
-    );
+    await withTransaction(async (client) => {
+      await client.query(
+        `UPDATE products
+         SET name = COALESCE($1, name),
+             category_id = COALESCE($2, category_id),
+             price = COALESCE($3, price),
+             original_price = COALESCE($4, original_price),
+             stock = COALESCE($5, stock),
+             material = COALESCE($6, material),
+             dimensions = COALESCE($7, dimensions),
+             status = COALESCE($8, status),
+             description = COALESCE($9, description),
+             updated_at = NOW()
+         WHERE id = $10 AND seller_id = $11`,
+        [
+          name || null,
+          categoryId || null,
+          price !== undefined ? Number(price) : null,
+          originalPrice !== undefined && originalPrice !== '' ? Number(originalPrice) : null,
+          stock !== undefined ? Number(stock) : null,
+          material || null,
+          dimensions || null,
+          status || null,
+          description ?? null,
+          req.params.id,
+          sellerId,
+        ]
+      );
+
+      const hasNewImages = Array.isArray(imageFileIds) || Boolean(imageFileId);
+      if (hasNewImages) {
+        const resolved =
+          Array.isArray(imageFileIds) && imageFileIds.length > 0
+            ? imageFileIds.filter(Boolean)
+            : imageFileId
+            ? [imageFileId]
+            : [];
+        const ownsRes = await client.query(
+          'SELECT id FROM products WHERE id = $1 AND seller_id = $2',
+          [req.params.id, sellerId]
+        );
+        if (ownsRes.rows.length > 0 && resolved.length > 0) {
+          await client.query('DELETE FROM product_images WHERE product_id = $1', [
+            req.params.id,
+          ]);
+          for (let idx = 0; idx < resolved.length; idx += 1) {
+            await client.query(
+              'INSERT INTO product_images (id, product_id, image_file_id, is_primary, sort_order) VALUES ($1, $2, $3, $4, $5)',
+              [
+                `pimg_${Date.now()}_${idx}`,
+                req.params.id,
+                resolved[idx],
+                idx === 0,
+                idx + 1,
+              ]
+            );
+          }
+        }
+      }
+    });
     return res.json({ success: true });
   } catch (err) {
     return next(err);

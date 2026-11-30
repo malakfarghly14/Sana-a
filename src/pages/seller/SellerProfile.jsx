@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Upload,
   CheckCircle2,
@@ -12,6 +12,8 @@ import {
 import coverImg from '../../assets/images/hero.jpg';
 import { useSellerStore } from '../../store/sellerStore.js';
 import { useAuthStore } from '../../store/authStore.js';
+import { useToastStore } from '../../store/toastStore.js';
+import { uploadImage, getMediaUrl } from '../../services/mediaService.js';
 import { ar } from '../../content/ar.js';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 import { Card } from '../../components/ui/Card.jsx';
@@ -28,22 +30,45 @@ export function SellerProfile() {
     cancelAccountDeletion,
   } = useSellerStore();
   const { user, loginWithUser } = useAuthStore();
+  const showToast = useToastStore((s) => s.showToast);
   const copy = ar.sellerPortal.profile;
 
   const [isEditing, setIsEditing] = useState(false);
   const [form, setForm] = useState(profile);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
   const [saved, setSaved] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [deleteReason, setDeleteReason] = useState('');
+
+  useEffect(() => {
+    if (!isEditing) {
+      setForm(profile);
+    }
+  }, [profile, isEditing]);
 
   const handleChange = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleLogoChange = (event) => {
+  const handleLogoChange = async (event) => {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
-    handleChange('logo', URL.createObjectURL(file));
+    setUploadingLogo(true);
+    try {
+      const uploaded = await uploadImage(file);
+      const logoFileId = uploaded?.id;
+      if (logoFileId) {
+        const logoUrl = getMediaUrl(logoFileId);
+        await updateProfile({ logo: logoUrl, logoFileId });
+        setForm((prev) => ({ ...prev, logo: logoUrl, logoFileId }));
+        showToast({ title: 'تم رفع وحفظ شعار الورشة بنجاح' });
+      }
+    } catch {
+      showToast({ title: 'تعذر رفع الصورة، حاول مرة أخرى' });
+    } finally {
+      setUploadingLogo(false);
+    }
   };
 
   const handleSubmit = (event) => {

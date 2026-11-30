@@ -464,6 +464,30 @@ router.post('/orders', authenticate, requireRole('customer'), async (req, res, n
   }
 });
 
+// --- PROFILE ---
+router.patch('/profile', authenticate, async (req, res, next) => {
+  try {
+    const { name, phone, city, avatarFileId } = req.body || {};
+    await query(
+      `UPDATE users
+       SET name = COALESCE($1, name),
+           phone = COALESCE($2, phone),
+           city = COALESCE($3, city),
+           avatar_file_id = COALESCE($4, avatar_file_id),
+           updated_at = NOW()
+       WHERE id = $5`,
+      [name || null, phone || null, city || null, avatarFileId || null, req.user.id]
+    );
+    const { rows } = await query(
+      'SELECT id, name, email, phone, role, city, avatar_file_id FROM users WHERE id = $1',
+      [req.user.id]
+    );
+    return res.json({ success: true, data: rows[0] });
+  } catch (err) {
+    return next(err);
+  }
+});
+
 // --- COMPLAINTS ---
 router.get('/complaints', authenticate, async (req, res, next) => {
   try {

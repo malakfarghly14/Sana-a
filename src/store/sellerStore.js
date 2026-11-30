@@ -184,7 +184,8 @@ export const useSellerStore = create((set, get) => ({
       description: payload.description || '',
       material: payload.material || 'صناعة يدوية',
       dimensions: payload.dimensions || '—',
-      imageFileId: payload.imageFileId || 'med_pottery',
+      imageFileId: payload.imageFileId || payload.imageFileIds?.[0] || 'med_pottery',
+      imageFileIds: payload.imageFileIds,
     }).catch(() => null);
 
     set((state) => ({
