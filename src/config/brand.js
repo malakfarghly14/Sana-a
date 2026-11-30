@@ -9,9 +9,10 @@ export const brand = {
     iconAlt: 'شعار صُنعة',
   },
   contact: {
-    email: 'hello@sonaa.eg',
-    phone: '+20 100 000 0000',
-    locationAr: 'القاهرة، مصر',
+    ownerNameAr: 'مراد عياده',
+    email: 'morad3ayada@gmail.com',
+    phone: '01062239334',
+    locationAr: 'أسيوط، مصر',
   },
   social: [
     { id: 'instagram', label: 'إنستغرام', href: 'https://instagram.com' },

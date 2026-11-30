@@ -1,10 +1,17 @@
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { User, Phone, Mail, MapPin, Clock } from 'lucide-react';
 import { brand } from '../../../config/brand.js';
 import { ar } from '../../../content/ar.js';
 import { Card } from '../../ui/Card.jsx';
 
 export function ContactMethods() {
   const methods = [
+    {
+      id: 'owner',
+      icon: User,
+      label: 'إدارة المنصة',
+      value: brand.contact.ownerNameAr,
+      dir: 'rtl',
+    },
     {
       id: 'phone',
       icon: Phone,
@@ -41,10 +48,15 @@ export function ContactMethods() {
         {ar.pages.contact.methodsTitle}
       </h2>
 
-      {methods.map((item) => {
+      {methods.map((item, idx) => {
         const Icon = item.icon;
         return (
-          <Card key={item.id} className="p-4 flex items-center gap-4">
+          <Card
+            key={item.id}
+            hoverable
+            className="p-4 flex items-center gap-4 animate-card-in"
+            style={{ animationDelay: `${idx * 65}ms` }}
+          >
             <div className="w-11 h-11 rounded-md bg-brand-accentSoft text-brand-primary flex items-center justify-center shrink-0">
               <Icon className="w-5 h-5" />
             </div>
