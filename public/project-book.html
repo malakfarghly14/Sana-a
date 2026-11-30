@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كتاب المشروع ودليل المناقشة — منصة صُنعة | SON'AA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+  />
+  <style>
+    :root {
+      --primary: #B76545;
+      --primary-hover: #9E5336;
+      --primary-light: #F3E3DC;
+      --dark: #352820;
+      --dark-soft: #4A382E;
+      --sage: #6C7A65;
+      --cream: #F5EFE6;
+      --cream-dark: #EBE2D5;
+      --accent: #E2B89B;
+      --accent-soft: #F6EAE1;
+      --surface: #FFFFFF;
+      --border: #E5DCD0;
+      --muted: #665B53;
+      --text: #352820;
+      --text-secondary: #594D45;
+      --font-heading: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Alexandria', sans-serif;
+      --font-latin: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--dark); }
+    .latin { font-family: var(--font-latin); direction: ltr; display: inline-block; }
+
+    code {
+      font-family: var(--font-latin);
+      background: var(--accent-soft);
+      color: var(--primary-hover);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--dark);
+    }
+
+    .topbar-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--dark);
+      text-decoration: none;
+      transition: all 180ms ease;
+    }
+
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--primary-hover); color: #fff; }
+
+    /* Layout */
+    .book-layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      position: sticky;
+      top: 78px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+      box-shadow: 0 4px 20px rgba(53, 40, 32, 0.05);
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 160ms ease;
+    }
+
+    .toc-link:hover, .toc-link.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .toc-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--dark);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toc-link.active .toc-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Book Content */
+    .book-content {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Book Cover Card */
+    .book-cover {
+      background: linear-gradient(135deg, #352820 0%, #271D17 65%, #4A382E 100%);
+      color: #FBF8F3;
+      border-radius: 24px;
+      padding: 44px 42px;
+      border: 1px solid rgba(226, 184, 155, 0.3);
+      box-shadow: 0 20px 50px rgba(53, 40, 32, 0.25);
+    }
+
+    .cover-chip {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(183, 101, 69, 0.25);
+      border: 1px solid rgba(226, 184, 155, 0.35);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .book-cover h1 {
+      color: #FBF8F3;
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .book-cover h1 span { color: var(--accent); }
+
+    .book-cover p {
+      color: #E8DDD0;
+      font-size: 15px;
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cover-meta-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(226, 184, 155, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .cover-meta-box small {
+      display: block;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .cover-meta-box strong {
+      font-size: 13.5px;
+      color: #fff;
+    }
+
+    /* Chapter Section */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 36px;
+      box-shadow: 0 4px 20px rgba(53, 40, 32, 0.04);
+      scroll-margin-top: 84px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 2px solid var(--cream-dark);
+    }
+
+    .chapter-badge {
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 800;
+      shrink: 0;
+    }
+
+    .chapter h2 {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .chapter h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin: 20px 0 10px;
+      color: var(--primary-hover);
+    }
+
+    .chapter p, .chapter li {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .chapter ul, .chapter ol {
+      padding-right: 20px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+
+    .info-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .info-box.highlight {
+      background: var(--primary-light);
+      border-color: rgba(183, 101, 69, 0.35);
+    }
+
+    .info-box h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th {
+      background: var(--dark);
+      color: var(--cream);
+      text-align: right;
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td { background: rgba(245, 239, 230, 0.45); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Q&A Accordion */
+    .qa-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .qa-filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--dark);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .qa-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .qa-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--cream);
+      overflow: hidden;
+      transition: border-color 180ms ease;
+    }
+
+    .qa-item.open {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 6px 20px rgba(53, 40, 32, 0.06);
+    }
+
+    .qa-q {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: none;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    .qa-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .qa-a {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      line-height: 1.85;
+    }
+
+    .qa-item.open .qa-a { display: block; }
+
+    @media (max-width: 960px) {
+      .book-layout { grid-template-columns: 1fr; }
+      .toc { position: relative; top: auto; max-height: none; }
+      .cover-meta-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .chapter { padding: 22px 20px; }
+    }
+
+    @media print {
+      .topbar, .toc, .qa-toolbar { display: none !important; }
+      .book-layout { display: block; padding: 0; }
+      .chapter, .book-cover { box-shadow: none; break-inside: avoid-page; margin-bottom: 18px; }
+      .qa-a { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span>صُنعة | <span class="latin">SON'AA</span></span>
+      <span class="topbar-badge">كتاب المشروع ودليل المناقشة</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" href="/presentation.html">عرض البرزنتيشن</a>
+      <a class="btn" href="/store">فتح المتجر</a>
+      <button class="btn primary" type="button" onclick="window.print()">طباعة / حفظ PDF</button>
+    </div>
+  </header>
+
+  <div class="book-layout">
+    <!-- Sidebar Table of Contents -->
+    <aside class="toc" aria-label="فهرس الكتاب">
+      <div class="toc-title">فهرس كتاب المشروع</div>
+      <ul class="toc-list" id="tocList">
+        <li><a class="toc-link active" href="#ch1"><span class="toc-num">١</span>المقدمة والفكرة وفريق العمل</a></li>
+        <li><a class="toc-link" href="#ch2"><span class="toc-num">٢</span>خطة العمل والبيزنس بلان</a></li>
+        <li><a class="toc-link" href="#ch3"><span class="toc-num">٣</span>التقنيات ولغات البرمجة</a></li>
+        <li><a class="toc-link" href="#ch4"><span class="toc-num">٤</span>المعمارية الهندسية للنظام</a></li>
+        <li><a class="toc-link" href="#ch5"><span class="toc-num">٥</span>الواجهة الأمامية والصفحات</a></li>
+        <li><a class="toc-link" href="#ch6"><span class="toc-num">٦</span>الخادم الخلفي والـ REST API</a></li>
+        <li><a class="toc-link" href="#ch7"><span class="toc-num">٧</span>قاعدة البيانات وتخزين الصور</a></li>
+        <li><a class="toc-link" href="#ch8"><span class="toc-num">٨</span>دورات العمل والأمان</a></li>
+        <li><a class="toc-link" href="#ch9"><span class="toc-num">٩</span>أسئلة المناقشة والإجابات</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Book Content -->
+    <main class="book-content">
+
+      <!-- COVER -->
+      <section class="book-cover">
+        <span class="cover-chip">مشروع تخرج · مبادرة رواد مصر الرقمية (DEPI) · الدورة الخامسة · تراك React</span>
+        <h1>الكتاب التوثيقي الشامل لمشروع <span>صُنعة | SON'AA</span></h1>
+        <p>
+          مرجع متكامل يشرح فكرة المشروع، نموذج العمل، المعمارية الهندسية، كل صفحة في الواجهة الأمامية،
+          كل نقطة نهاية في الخادم الخلفي، تصميم قاعدة البيانات، بالإضافة إلى بنك أسئلة المناقشة المتوقعة
+          من لجنة التحكيم وإجاباتها النموذجية.
+        </p>
+        <div class="cover-meta-grid">
+          <div class="cover-meta-box"><small>قائد الفريق (Team Leader)</small><strong>مراد عياده (Full-Stack / API / DB)</strong></div>
+          <div class="cover-meta-box"><small>UI/UX &amp; Frontend</small><strong>ملك فرغلي</strong></div>
+          <div class="cover-meta-box"><small>Backend Developer</small><strong>أمنية محمد</strong></div>
+          <div class="cover-meta-box"><small>Database Engineer</small><strong>يوسف عصام</strong></div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 1 -->
+      <article id="ch1" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-badge">الفصل الأول</span>
+          <h2>المقدمة، المشكلة، الرؤية، وفريق العمل</h2>
+        </div>
+        <p>
+          <strong>صُنعة (SON'AA)</strong> هي منصة تجارة إلكترونية مصرية متعددة البائعين (<strong>Multi-Vendor Marketplace</strong>)
+          مخصصة للحرف اليدوية الأصيلة مثل الفخار والخزف، النسيج والكروشيه، الحلي والفضة، والخوص والمكرمية.
+          تربط المنصة الحرفيين المستقلين في <strong>أسيوط والقاهرة والإسكندرية</strong> بالعملاء مباشرةً بدون وسطاء.
+        </p>
+
+        <div class="grid-2">
+          <div class="info-box">
+            <h4>المشكلة التي يعالجها المشروع</h4>
+            <ul>
+              <li>تشتت الورش الحرفية على صفحات التواصل الاجتماعي دون نظام طلبات أو مخزون.</li>
+              <li>غياب آلية واضحة لربط الورشة بمندوب التوصيل وتتبع الشحنة.</li>
+              <li>صعوبة حساب العمولات والتسويات المالية بين الإدارة والورش والمناديب.</li>
+              <li>نقص الثقة عند الشراء بسبب غياب التقييمات الحقيقية ونظام شكاوى منظم.</li>
+            </ul>
+          </div>
+          <div class="info-box highlight">
+            <h4>الحل والأهداف الرئيسية</h4>
+            <ul>
+              <li>توفير متجر إلكتروني متكامل بأربع بوابات مترابطة لحظيًا.</li>
+              <li>إمكانية الشراء من عدة ورش في سلة واحدة وتقسيم الطلب حسب كل ورشة.</li>
+              <li>إدارة كاملة للشحن والعمولات والتسويات المالية بإيصالات موثقة.</li>
+              <li>توثيق تفاعلي عبر Swagger وتجربة عربية سلسة (<span class="latin">RTL</span>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>توزيع أدوار فريق العمل</h3>
+        <table>
+          <thead>
+            <tr><th>العضو</th><th>الدور</th><th>المسؤوليات التفصيلية</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>مراد عياده</strong></td><td>Team Leader</td><td>قيادة الفريق، تطوير الواجهة الأمامية (Frontend)، بناء الخادم الخلفي والـ REST APIs، التكامل مع قاعدة البيانات، والنشر على Vercel &amp; Neon.</td></tr>
+            <tr><td><strong>ملك فرغلي</strong></td><td>UI/UX &amp; Frontend</td><td>تصميم واجهة وتجربة المستخدم، الهوية البصرية والألوان، وبناء مكونات وصفحات الواجهة الأمامية بـ React &amp; Tailwind CSS.</td></tr>
+            <tr><td><strong>أمنية محمد</strong></td><td>Backend Developer</td><td>تطوير منطق الأعمال في الخادم الخلفي بـ Node.js وExpress وبناء مسارات البوابات والإشعارات والطلبات.</td></tr>
+            <tr><td><strong>يوسف عصام</strong></td><td>Database Engineer</td><td>تصميم قاعدة البيانات العلائقية (22+ جدول)، العلاقات والقيود، وكتابة ملفات <code>schema.sql</code> و<code>seed.sql</code>.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- CHAPTER 2 -->
+      <article id="ch2" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-badge">الفصل الثاني</span>
+          <h2>خطة العمل (Business Plan) واستراتيجية النمو</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-box highlight">
+            <h4>١. عمولة المنصة (10%)</h4>
+            <p>تحصل المنصة على نسبة <strong>10%</strong> من إجمالي كل طلب ناجح، مع حساب تلقائي لصافي مستحقات الورشة والمندوب.</p>
+          </div>
+          <div class="info-box">
+            <h4>٢. منظومة التوصيل (60 ج.م)</h4>
+            <p>رسوم توصيل ثابتة <strong>60 ج.م</strong>، وشحن مجاني للطلبات فوق <strong>1,500 ج.م</strong> لرفع متوسط قيمة الطلب (<span class="latin">AOV</span>).</p>
+          </div>
+          <div class="info-box">
+            <h4>٣. إيرادات التوسع المستقبلية</h4>
+            <p>باقات ترويج وظهور مميز للورش، وطلبات الهدايا المؤسسية (<span class="latin">B2B / Corporate Gifts</span>) للفنادق والشركات.</p>
+          </div>
+        </div>
+
+        <h3>خارطة الطريق والتوسع (Product Roadmap)</h3>
+        <ul>
+          <li><strong>المرحلة الأولى (الحالية — مكتملة):</strong> إطلاق النسخة الكاملة (Web + REST API + 4 بوابات) والتركيز على ورش <strong>أسيوط والقاهرة والإسكندرية</strong>.</li>
+          <li><strong>المرحلة الثانية (التوسع المحلي والدفع):</strong> دمج بوابات الدفع الإلكتروني المصرية (Paymob / Fawry) وتغطية باقي المحافظات.</li>
+          <li><strong>المرحلة الثالثة (الموبايل والتصدير):</strong> إطلاق تطبيق موبايل (<span class="latin">React Native</span>) وفتح قناة تصدير دولية للحرف المصرية.</li>
+        </ul>
+      </article>
+
+      <!-- CHAPTER 3 -->
+      <article id="ch3" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-badge">الفصل الثالث</span>
+          <h2>التقنيات ولغات البرمجة المستخدمة (Tech Stack)</h2>
+        </div>
+        <table>
+          <thead>
+            <tr><th>الطبقة</th><th>التقنية / المكتبة</th><th>السبب الهندسي لاختيارها</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>الواجهة الأمامية</strong></td><td><code>React 18</code> + <code>Vite 7</code></td><td>بناء واجهات تفاعلية مقسّمة لمكونات (<span class="latin">Component-Based</span>) مع سرعة فائقة في التطوير والتجميع (<span class="latin">Code Splitting</span>).</td></tr>
+            <tr><td><strong>التنسيق</strong></td><td><code>Tailwind CSS 3</code></td><td>تطوير سريع للواجهات المتجاوبة ودعم ممتاز للغة العربية واتجاه <code>RTL</code> مع تخصيص ألوان الهوية في <code>theme.js</code>.</td></tr>
+            <tr><td><strong>التوجيه</strong></td><td><code>React Router v6</code></td><td>إدارة المسارات الكسولة (<span class="latin">Lazy Routes</span>) وحماية لوحات التحكم حسب الدور.</td></tr>
+            <tr><td><strong>إدارة الحالة</strong></td><td><code>Zustand 5</code></td><td>مكتبة خفيفة بدون تعقيد Redux لإدارة السلة، المفضلة، المصادقة، الإشعارات، وبيانات اللوحات.</td></tr>
+            <tr><td><strong>الاتصال والتحقق</strong></td><td><code>Axios</code> + <code>Fetch</code> + <code>Zod</code> + <code>React Hook Form</code></td><td>إرسال الطلبات مع Interceptors لحقن الـ JWT ومعالجة <code>401</code>، والتحقق من صحة النماذج.</td></tr>
+            <tr><td><strong>الخادم الخلفي</strong></td><td><code>Node.js</code> + <code>Express 4</code></td><td>توحيد لغة البرمجة (<span class="latin">JavaScript Full-Stack</span>) وسهولة بناء REST APIs سريعة وقابلة للتشغيل كـ Serverless.</td></tr>
+            <tr><td><strong>الأمان والملفات</strong></td><td><code>jsonwebtoken</code> + <code>bcryptjs</code> + <code>Multer</code></td><td>مصادقة Stateless عبر JWT، تشفير كلمات المرور، واستقبال الصور المرفوعة في الذاكرة.</td></tr>
+            <tr><td><strong>قواعد البيانات</strong></td><td><code>Neon PostgreSQL</code> + <code>SQLite</code></td><td>PostgreSQL سحابي موثوق للإنتاج + SQLite مدمج في Node للتشغيل المحلي الفوري.</td></tr>
+            <tr><td><strong>التوثيق والنشر</strong></td><td><code>Swagger OpenAPI 3.0</code> + <code>Vercel</code></td><td>توثيق تفاعلي للـ API على <code>/api-docs</code> ونشر تلقائي من GitHub.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- CHAPTER 4 -->
+      <article id="ch4" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-badge">الفصل الرابع</span>
+          <h2>المعمارية الهندسية للنظام (System Architecture)</h2>
+        </div>
+        <p>يتبع المشروع نمط <strong>Layered Decoupled Architecture</strong> الذي يفصل الواجهة عن الخادم وعن قاعدة البيانات:</p>
+        <ol>
+          <li><strong>Presentation Layer (<code>src/pages</code>, <code>src/components</code>, <code>src/layouts</code>):</strong> القوالب والصفحات، تتضمن <code>TopLoadingBar</code>، <code>PageTransition</code>، <code>PageFallback</code>، و<code>RouteErrorBoundary</code> لمنع الشاشة البيضاء عند التحديثات.</li>
+          <li><strong>State Layer (<code>src/store</code>):</strong> 9 مخازن Zustand تحفظ الحالة وتحدّث الواجهة فورًا (<span class="latin">Optimistic &amp; Synced Updates</span>).</li>
+          <li><strong>Service Layer (<code>src/services</code>):</strong> توحيد شكل البيانات القادمة من الخادم (<span class="latin">Normalizers</span>) مع وجود Fallback آمن.</li>
+          <li><strong>API &amp; Middleware Layer (<code>backend/src</code>):</strong> التحقق من الهوية والصلاحيات، تنفيذ العمليات داخل Transactions، وإرسال الإشعارات.</li>
+          <li><strong>Dual Database Adapter (<code>backend/src/config/db.js</code>):</strong> يكتشف وجود <code>DATABASE_URL</code> تلقائيًا؛ فيعمل على PostgreSQL في الإنتاج، أو يحوّل الاستعلامات إلى SQLite محليًا.</li>
+        </ol>
+      </article>
+
+      <!-- CHAPTER 5 -->
+      <article id="ch5" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-badge">الفصل الخامس</span>
+          <h2>الواجهة الأمامية: القوالب، الحماية، وكل الصفحات</h2>
+        </div>
+        <div class="grid-2">
+          <div class="info-box">
+            <h4>متجر العملاء (16 صفحة) — <code>CustomerLayout</code></h4>
+            <p>الرئيسية (<code>/store</code>) · كل المنتجات (<code>/products</code>) · تفاصيل المنتج (<code>/products/:id</code>) · الأقسام (<code>/category/:slug</code>) · الصنّاع والورش (<code>/workshops</code>) · صفحة الورشة (<code>/workshops/:id</code>) · العروض (<code>/offers</code>) · السلة (<code>/cart</code>) · إتمام الطلب (<code>/checkout</code>) · المفضلة (<code>/wishlist</code>) · المقارنة (<code>/compare</code>) · طلباتي وحسابي (<code>/orders</code>) · شكاواي (<code>/complaints</code>) · تواصل معنا (<code>/contact</code>) · الدخول والتسجيل (<code>/login</code>, <code>/register</code>) · Swagger (<code>/swagger</code>).</p>
+          </div>
+          <div class="info-box">
+            <h4>بوابة الصنّاع (3 صفحات) — <code>ArtisansLayout</code></h4>
+            <p>صفحة الانضمام والتعريف (<code>/</code> و<code>/artisans</code>) تشمل العمولات وقصص النجاح ونموذج التقديم كبائع أو مندوب · دخول الشركاء (<code>/partner-login</code>) · عن صُنعة (<code>/about</code>).</p>
+          </div>
+          <div class="info-box">
+            <h4>لوحة البائع (6 صفحات) — <code>SellerLayout</code></h4>
+            <p>محمية بشرط <code>role === 'seller'</code>: نظرة عامة · منتجاتي والعروض (إضافة/تعديل/صور/خصم) · الطلبات الواردة · الأرباح والعمولات · العملاء · ملف الورشة والشعار.</p>
+          </div>
+          <div class="info-box">
+            <h4>لوحة المندوب (4) والأدمن (11 صفحة)</h4>
+            <p><strong>المندوب (<code>role === 'courier'</code>):</strong> الرئيسية وطلبات التوصيل · الشحنات · الأرباح · الملف الشخصي.<br/><strong>الأدمن (<code>role === 'admin'</code>):</strong> نظرة عامة · الأرباح والتسويات · طلبات التسجيل · العملاء · البائعين · المناديب · الطلبات · الكوبونات · الشكاوى والردود · الإشعارات الجماعية · ملف الأدمن وفريقه (<code>Head Admin</code>).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 6 -->
+      <article id="ch6" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-badge">الفصل السادس</span>
+          <h2>الخادم الخلفي ونقاط النهاية (REST API)</h2>
+        </div>
+        <p>جميع الـ Endpoints تبدأ بـ <code>/api</code> وتستخدم تنسيق JSON موحد: <code>{ success: true, data }</code> أو <code>{ success: false, message }</code>.</p>
+        <table>
+          <thead>
+            <tr><th>المجموعة</th><th>أبرز المسارات (Endpoints)</th><th>الصلاحية</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>المصادقة</strong></td><td><code>POST /auth/register</code> · <code>POST /auth/login</code> · <code>GET /auth/me</code> · <code>PATCH /auth/profile</code></td><td>عام / مسجّل</td></tr>
+            <tr><td><strong>الوسائط</strong></td><td><code>POST /media/upload</code> (Multer) · <code>GET /media/:id</code> (Binary Stream)</td><td>مسجّل / عام</td></tr>
+            <tr><td><strong>الكتالوج</strong></td><td><code>GET /categories</code> · <code>GET /products</code> · <code>GET /products/:id</code> · <code>POST /products/:id/reviews</code> · <code>GET /sellers</code> · <code>GET /offers</code></td><td>عام / عميل</td></tr>
+            <tr><td><strong>العميل</strong></td><td><code>/cart</code> (GET, POST, PATCH, DELETE) · <code>/wishlist</code> · <code>/compare</code> · <code>/coupons/validate</code> · <code>/orders</code> · <code>PATCH /profile</code> · <code>/complaints</code> · <code>/contact</code></td><td>عميل</td></tr>
+            <tr><td><strong>الإشعارات</strong></td><td><code>GET /notifications</code> · <code>PATCH /notifications/:id/read</code> · <code>PATCH /notifications/read-all</code></td><td>حسب البوابة</td></tr>
+            <tr><td><strong>البائع</strong></td><td><code>/seller/overview</code> · <code>/seller/products</code> · <code>/seller/orders</code> · <code>/seller/earnings</code> · <code>/seller/customers</code> · <code>/seller/profile</code></td><td><code>seller</code></td></tr>
+            <tr><td><strong>المندوب</strong></td><td><code>/courier/overview</code> · <code>/courier/requests</code> · <code>/courier/shipments</code> · <code>/courier/earnings</code> · <code>/courier/profile</code></td><td><code>courier</code></td></tr>
+            <tr><td><strong>الأدمن</strong></td><td><code>/admin/overview</code> · <code>/admin/applications</code> · <code>/admin/customers</code> · <code>/admin/sellers</code> · <code>/admin/couriers</code> · <code>/admin/orders</code> · <code>/admin/offers</code> · <code>/admin/earnings</code> · <code>/admin/complaints</code> · <code>/admin/broadcasts</code> · <code>/admin/team</code></td><td><code>admin</code> / <code>head</code></td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- CHAPTER 7 -->
+      <article id="ch7" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-badge">الفصل السابع</span>
+          <h2>تصميم قاعدة البيانات وتخزين الصور (Database &amp; Media)</h2>
+        </div>
+        <p>تتكون القاعدة من أكثر من <strong>22 جدولاً علائقياً</strong> مرتبطة بمفاتيح أجنبية (<code>FOREIGN KEY</code>) وفهارس تسريع الاستعلام:</p>
+        <ul>
+          <li><strong>المستخدمون والإدارة:</strong> <code>users</code>, <code>admin_profiles</code>, <code>user_addresses</code>.</li>
+          <li><strong>الشركاء:</strong> <code>sellers</code>, <code>seller_sample_images</code>, <code>couriers</code>.</li>
+          <li><strong>المتجر:</strong> <code>categories</code>, <code>products</code>, <code>product_images</code>, <code>reviews</code>, <code>cart_items</code>, <code>wishlist_items</code>, <code>compare_items</code>.</li>
+          <li><strong>الطلبات والمالية:</strong> <code>orders</code>, <code>order_items</code>, <code>order_status_history</code>, <code>offers</code>, <code>seller_settlements</code>, <code>courier_settlements</code>, <code>financial_logs</code>.</li>
+          <li><strong>التواصل والوسائط:</strong> <code>notifications</code>, <code>admin_broadcasts</code>, <code>complaints</code>, <code>contact_messages</code>, <code>media_files</code>.</li>
+        </ul>
+        <div class="info-box highlight">
+          <h4>لماذا تخزين الصور في <code>media_files (BYTEA)</code>؟</h4>
+          <p>بيئات الاستضافة السحابية مثل Vercel لا تحفظ الملفات المرفوعة على القرص المحلي (Ephemeral Filesystem)، لذا تم تخزين الصور كبايتات ثنائية (<code>BYTEA</code>) داخل PostgreSQL مع ضغط الصور الأكبر من <code>1.5 MB</code> تلقائيًا في المتصفح إلى <code>.webp</code> لتفادي حد الطلبات (<code>4.5 MB</code>) وضمان بقاء كل الصور دائمًا.</p>
+        </div>
+      </article>
+
+      <!-- CHAPTER 8 -->
+      <article id="ch8" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-badge">الفصل الثامن</span>
+          <h2>دورات العمل الأساسية والأمان (Workflows &amp; Security)</h2>
+        </div>
+        <div class="grid-2">
+          <div class="info-box">
+            <h4>دورة الطلب الذرية (Order Transaction)</h4>
+            <p>عند تأكيد الطلب يتم فتح Transaction: التحقق من المخزون ◀ تطبيق الكوبون ◀ حساب الشحن والعمولة (10%) ◀ إنشاء <code>orders</code> و<code>order_items</code> ◀ خصم المخزون ◀ تفريغ السلة ◀ إرسال إشعارات للعميل والأدمن وكل بائع مشارك.</p>
+          </div>
+          <div class="info-box">
+            <h4>منظومة الأمان والحماية</h4>
+            <p>تشفير كلمات المرور بـ <code>bcryptjs</code>، توقيع التوكن بـ <code>JWT</code>، حماية الواجهة بـ <code>Route Guards</code> وحماية السيرفر بـ <code>requireRole</code>، ومنع تسرب بيانات المستخدم عند انتهاء الجلسة عبر Interceptor يلتقط <code>401</code> ويسجل الخروج تلقائيًا.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 9: DEFENSE Q&A -->
+      <article id="ch9" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-badge">الفصل التاسع</span>
+          <h2>بنك أسئلة المناقشة المتوقعة وإجاباتها النموذجية (Q&amp;A)</h2>
+        </div>
+        <p>مجموعة شاملة من الأسئلة التقنية والبيزنس التي قد يطرحها الدكاترة ولجنة المناقشة، مع إجابات واضحة ومباشرة:</p>
+
+        <div class="qa-toolbar">
+          <div class="qa-filter-pills">
+            <button class="pill-btn active" type="button" data-filter="all">الكل (16)</button>
+            <button class="pill-btn" type="button" data-filter="frontend">React &amp; Frontend</button>
+            <button class="pill-btn" type="button" data-filter="backend">Backend &amp; API</button>
+            <button class="pill-btn" type="button" data-filter="database">Database &amp; Security</button>
+            <button class="pill-btn" type="button" data-filter="business">Business &amp; Team</button>
+          </div>
+          <button class="btn" type="button" id="toggleAllQa">فتح / طي الكل</button>
+        </div>
+
+        <div class="qa-list" id="qaList">
+
+          <div class="qa-item open" data-cat="business">
+            <button class="qa-q" type="button">
+              <span>١. ما الفكرة الأساسية من مشروع "صُنعة" وما الذي يميزه عن المتاجر العامة؟</span>
+              <span class="qa-tag">Business</span>
+            </button>
+            <div class="qa-a">
+              صُنعة منصة <strong>Multi-Vendor</strong> متخصصة بالكامل في الحرف اليدوية المصرية. الفرق عن المتاجر العامة مثل أمازون أو جوميا أننا نصمم التجربة حول <strong>قصة الحرفي والورشة</strong>، ونركّز على ورش محافظات مصرية حقيقية (أسيوط، القاهرة، الإسكندرية)، مع نظام لوجستي مدمج بالمناديب وتوزيع تلقائي للعمولات والتسويات.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="business">
+            <button class="qa-q" type="button">
+              <span>٢. كيف تحقق المنصة أرباحًا (Revenue Model)؟</span>
+              <span class="qa-tag">Business</span>
+            </button>
+            <div class="qa-a">
+              تعتمد المنصة على عمولة <strong>10%</strong> من قيمة كل طلب مكتمل، بالإضافة إلى رسوم توصيل ثابتة (60 ج.م، ومجاني فوق 1500 ج.م لزيادة حجم السلة). مستقبلاً يمكن إضافة باقات تمييز مدفوعة للورش وعقود هدايا الشركات (B2B).
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="frontend">
+            <button class="qa-q" type="button">
+              <span>٣. لماذا استخدمتم Zustand لإدارة الحالة بدل Redux أو Context API فقط؟</span>
+              <span class="qa-tag">Frontend</span>
+            </button>
+            <div class="qa-a">
+              <strong>Zustand</strong> أخف بكثير من Redux وأقل في الـ Boilerplate، ولا يسبب Re-renders غير ضرورية مثل Context API عند تغيّر أجزاء صغيرة من الحالة (مثل عداد السلة أو الإشعارات)، كما يسمح بقراءة الحالة خارج مكونات React بسهولة مثل استدعاء <code>useAuthStore.getState()</code> داخل Axios Interceptor.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="frontend">
+            <button class="qa-q" type="button">
+              <span>٤. كيف قمتم بتحسين سرعة تحميل صفحات التطبيق (Performance Optimization)؟</span>
+              <span class="qa-tag">Frontend</span>
+            </button>
+            <div class="qa-a">
+              استخدمنا <strong>Code Splitting</strong> عبر <code>React.lazy</code> و<code>Suspense</code> لكل الصفحات بحيث لا يتحمل المتصفح إلا كود الصفحة المطلوبة فقط، مع <code>PageFallback</code> و<code>TopLoadingBar</code> للحفاظ على ثبات الهيدر والفوتر أثناء الانتقال، بالإضافة إلى ضغط الصور تلقائيًا في المتصفح إلى <code>.webp</code> قبل رفعها.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="frontend">
+            <button class="qa-q" type="button">
+              <span>٥. ما مشكلة الشاشة البيضاء بعد النشر (Stale Chunk Error) وكيف حللتموها؟</span>
+              <span class="qa-tag">Frontend</span>
+            </button>
+            <div class="qa-a">
+              عند رفع نسخة جديدة على Vercel تتغير أسماء ملفات الـ JS Chunks (Hashes)، فإذا كان المستخدم فاتحًا للموقع على النسخة القديمة وطلب صفحة جديدة، يفشل تحميل الـ Chunk القديم. أنشأنا مكون <code>RouteErrorBoundary</code> يكتشف هذا الخطأ ويعمل إعادة تحميل تلقائية لمرة واحدة (محمية بـ <code>sessionStorage</code>) لجلب أحدث نسخة فورًا.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="frontend">
+            <button class="qa-q" type="button">
+              <span>٦. كيف تعاملتم مع اتجاه اللغة العربية (RTL) وتوحيد التصميم؟</span>
+              <span class="qa-tag">Frontend</span>
+            </button>
+            <div class="qa-a">
+              ضبطنا <code>dir="rtl"</code> في الجذر مع استثناء عناصر معينة مثل أرقام الهواتف والإيميل وأزرار الكمية (<code>dir="ltr"</code>) لتظهر بشكل طبيعي، ووحدنا الألوان والخطوط في <code>theme.js</code> و<code>fonts.js</code> و<code>ar.js</code> لتسهيل الصيانة.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="backend">
+            <button class="qa-q" type="button">
+              <span>٧. كيف تضمنون عدم حدوث تعارض في المخزون عند إنشاء طلب (Concurrency / Atomicity)؟</span>
+              <span class="qa-tag">Backend</span>
+            </button>
+            <div class="qa-a">
+              عملية إنشاء الطلب في <code>POST /api/orders</code> بالكامل محاطة بـ <strong>Database Transaction</strong> (<code>withTransaction</code>)، وتستخدم <code>FOR UPDATE</code> عند التحقق من الكوبون. إذا نفد مخزون أي منتج أو فشل أي جزء، يتم عمل <code>ROLLBACK</code> تلقائي لكل العملية ولا يُخصم مخزون ولا يُنشأ طلب ناقص.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="backend">
+            <button class="qa-q" type="button">
+              <span>٨. كيف يعمل نظام السلة متعددة البائعين (Multi-Vendor Cart)؟</span>
+              <span class="qa-tag">Backend</span>
+            </button>
+            <div class="qa-a">
+              العميل يضيف منتجات من ورش مختلفة في سلة واحدة؛ في الواجهة يتم تجميع العناصر حسب <code>sellerId</code> ليرى العميل إجمالي كل ورشة، وعند الشراء ينشئ الخادم طلبًا واحدًا في <code>orders</code> وتفاصيل لكل منتج مرتبطة ببائعه في <code>order_items</code>، ويرسل إشعارًا مستقلاً لكل ورشة تشارك في الطلب.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="backend">
+            <button class="qa-q" type="button">
+              <span>٩. لماذا قمت بتشغيل Express كـ Serverless Function على Vercel؟ وما التحديات التي واجهتكم؟</span>
+              <span class="qa-tag">Backend</span>
+            </button>
+            <div class="qa-a">
+              Vercel Serverless يوفر استضافة مجانية سريعة ونشرًا تلقائيًا من GitHub. التحديات كانت: عدم وجود تخزين دائم للملفات على القرص (فحللناها بتخزين الصور في PostgreSQL)، وحد حجم الطلب 4.5MB (فأضفنا ضغطًا تلقائيًا للصور في المتصفح)، وإعداد CORS للسماح بنطاقات المعاينة والإنتاج.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="database">
+            <button class="qa-q" type="button">
+              <span>١٠. لماذا خزنتم الصور في PostgreSQL كـ BYTEA بدل حفظها في مجلد uploads أو S3؟</span>
+              <span class="qa-tag">Database</span>
+            </button>
+            <div class="qa-a">
+              في بيئة Vercel Serverless يتم مسح أي ملفات مكتوبة على القرص بعد انتهاء الطلب. تخزينها في جدول <code>media_files</code> بصيغة <code>BYTEA</code> مع <code>checksum_sha256</code> يضمن بقاء الصور دائمًا بدون الحاجة لخدمة خارجية مدفوعة، مع إمكانية الترقية مستقبلاً إلى S3 أو Cloudinary دون تغيير بنية الجداول الأخرى.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="database">
+            <button class="qa-q" type="button">
+              <span>١١. كيف تدعمون PostgreSQL في الإنتاج وSQLite محليًا بنفس الكود؟</span>
+              <span class="qa-tag">Database</span>
+            </button>
+            <div class="qa-a">
+              بنينا طبقة تجريد في <code>backend/src/config/db.js</code> تفحص وجود <code>process.env.DATABASE_URL</code>: إذا وجد تستخدم <code>pg</code> Pool للاتصال بـ Neon PostgreSQL، وإذا غاب تستخدم <code>node:sqlite</code> مع دالة <code>adaptSqlForSqlite</code> التي تحول صيغ PostgreSQL مثل <code>$1</code> و<code>ILIKE</code> و<code>NOW()</code> تلقائيًا.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="database">
+            <button class="qa-q" type="button">
+              <span>١٢. كيف يتم تأمين المنصة وصلاحيات المستخدمين (Authentication &amp; Authorization)؟</span>
+              <span class="qa-tag">Security</span>
+            </button>
+            <div class="qa-a">
+              <ul>
+                <li>تشفير كلمات المرور عبر <code>bcryptjs</code> (Hashing + Salt).</li>
+                <li>إصدار توكن <code>JWT</code> موقّع عند تسجيل الدخول، وحقنه في الهيدر <code>Authorization: Bearer</code>.</li>
+                <li>حماية الواجهة بـ Route Guards في <code>SellerLayout</code> و<code>CourierLayout</code> و<code>AdminLayout</code> لمنع فتح المسارات لغير أصحابها.</li>
+                <li>حماية الخادم بـ <code>authenticate</code> و<code>requireRole</code> و<code>requireHeadAdmin</code> لأن حماية الواجهة وحدها لا تكفي.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="database">
+            <button class="qa-q" type="button">
+              <span>١٣. كيف منعتم هجمات SQL Injection؟</span>
+              <span class="qa-tag">Security</span>
+            </button>
+            <div class="qa-a">
+              جميع الاستعلامات في الباك إند تستخدم <strong>Parameterized Queries</strong> (<code>$1, $2, ...</code> في PostgreSQL و<code>?</code> في SQLite) ولا يتم دمج مدخلات المستخدم مباشرة في نص SQL أبدًا.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="backend">
+            <button class="qa-q" type="button">
+              <span>١٤. كيف يعمل نظام الشكاوى والإشعارات ثنائي الاتجاه؟</span>
+              <span class="qa-tag">Backend</span>
+            </button>
+            <div class="qa-a">
+              عندما يرسل العميل شكوى من <code>/complaints</code>، تُحفظ في جدول <code>complaints</code> ويُنشأ إشعار فوري في جدول <code>notifications</code> لبوابة <code>admin</code>. وعندما يرد الأدمن من لوحة التحكم، تتحدث الشكوى إلى <code>resolved</code> ويصل للعميل إشعار يحتوي على نص رد الإدارة.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="business">
+            <button class="qa-q" type="button">
+              <span>١٥. كيف تم توزيع العمل بين أعضاء الفريق وما أكبر تحدٍ واجهكم؟</span>
+              <span class="qa-tag">Team</span>
+            </button>
+            <div class="qa-a">
+              تم تقسيم المهام بوضوح: <strong>مراد عياده</strong> قاد الفريق وعمل على Frontend وBackend والـ API والداتابيز والنشر، <strong>ملك فرغلي</strong> صممت الـ UI/UX وبنت مكونات الـ Frontend، <strong>أمنية محمد</strong> طورت مسارات الـ Backend، و<strong>يوسف عصام</strong> صمم هيكلة قاعدة البيانات. أكبر تحدٍ كان مزامنة الحالات بين 4 بوابات وضمان عمل رفع الصور والـ Transactions بسلاسة على Vercel.
+            </div>
+          </div>
+
+          <div class="qa-item" data-cat="business">
+            <button class="qa-q" type="button">
+              <span>١٦. لو أتيح لكم وقت إضافي، ما أبرز التحسينات التي ستضيفونها للمشروع؟</span>
+              <span class="qa-tag">Future</span>
+            </button>
+            <div class="qa-a">
+              إضافة بوابات دفع إلكتروني حقيقية (Paymob / Fawry)، استخدام WebSockets (Socket.io) للإشعارات اللحظية بدل Polling كل 15 ثانية، إضافة اختبارات آلية شاملة (Unit &amp; E2E Tests بـ Vitest وPlaywright)، وبناء تطبيق موبايل بـ React Native.
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    // Active TOC highlight on scroll
+    const chapters = Array.from(document.querySelectorAll('.chapter'));
+    const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            tocLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -65% 0px' }
+    );
+    chapters.forEach((ch) => observer.observe(ch));
+
+    // Q&A Accordion
+    const qaItems = Array.from(document.querySelectorAll('.qa-item'));
+    qaItems.forEach((item) => {
+      item.querySelector('.qa-q').addEventListener('click', () => {
+        item.classList.toggle('open');
+      });
+    });
+
+    // Q&A Filter
+    const filterBtns = Array.from(document.querySelectorAll('.pill-btn'));
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.filter;
+        qaItems.forEach((item) => {
+          item.style.display = cat === 'all' || item.dataset.cat === cat ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Toggle all Q&A
+    let allOpen = false;
+    document.getElementById('toggleAllQa').addEventListener('click', () => {
+      allOpen = !allOpen;
+      qaItems.forEach((item) => item.classList.toggle('open', allOpen));
+    });
+  </script>
+</body>
+</html>
