@@ -17,6 +17,23 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error?.response?.status;
+    const url = error?.config?.url || '';
+    const isAuthAttempt = url.includes('/auth/login') || url.includes('/auth/register');
+
+    if (status === 401 && !isAuthAttempt && typeof window !== 'undefined') {
+      localStorage.removeItem('sonaa_token');
+      localStorage.removeItem('sonaa_auth_user');
+      window.dispatchEvent(new Event('sonaa:unauthorized'));
+    }
+
+    return Promise.reject(error);
+  }
+);
+
 /**
  * Calls the real backend API first; if the server or database is unavailable,
  * gracefully falls back to local mock data so the UI stays functional.

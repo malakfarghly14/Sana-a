@@ -56,4 +56,13 @@ export const useAuthStore = create((set) => ({
     }),
 }));
 
+if (typeof window !== 'undefined') {
+  window.addEventListener('sonaa:unauthorized', () => {
+    const state = useAuthStore.getState();
+    if (state.isAuthenticated) {
+      state.logout();
+    }
+  });
+}
+
 export default useAuthStore;

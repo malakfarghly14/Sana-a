@@ -205,7 +205,50 @@ router.get('/orders', authenticate, async (req, res, next) => {
       'SELECT * FROM orders WHERE customer_id = $1 ORDER BY created_at DESC',
       [req.user.id]
     );
-    return res.json({ success: true, data: rows });
+
+    const enriched = await Promise.all(
+      rows.map(async (order) => {
+        const itemsRes = await query(
+          `SELECT oi.*, s.store_name,
+                  (SELECT pi.media_file_id FROM product_images pi WHERE pi.product_id = oi.product_id ORDER BY pi.is_primary DESC, pi.sort_order ASC LIMIT 1) AS image_file_id
+           FROM order_items oi
+           LEFT JOIN sellers s ON s.id = oi.seller_id
+           WHERE oi.order_id = $1`,
+          [order.id]
+        );
+        const items = itemsRes.rows;
+        const itemsCount = items.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+        const thumbnails = items
+          .map((item) => (item.image_file_id ? `/api/media/${item.image_file_id}` : null))
+          .filter(Boolean);
+        const sellerBreakdown = items.map((item) => ({
+          sellerName: item.store_name || 'حرفي صُنعة',
+          itemName: item.product_name,
+          qty: Number(item.qty || 1),
+          subtotal: Number(item.subtotal || 0),
+        }));
+
+        return {
+          ...order,
+          orderNumber: order.order_number,
+          totalPrice: Number(order.total_price || 0),
+          shippingAddress: order.shipping_address,
+          createdAt: order.created_at
+            ? new Date(order.created_at).toLocaleDateString('ar-EG', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              })
+            : '',
+          itemsCount,
+          thumbnails,
+          sellerBreakdown,
+          items,
+        };
+      })
+    );
+
+    return res.json({ success: true, data: enriched });
   } catch (err) {
     return next(err);
   }

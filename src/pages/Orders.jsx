@@ -26,7 +26,10 @@ export function Orders() {
     let active = true;
     getMyOrders()
       .then((data) => {
-        if (active) setOrders(data);
+        if (active) setOrders(Array.isArray(data) ? data : []);
+      })
+      .catch(() => {
+        if (active) setOrders([]);
       })
       .finally(() => {
         if (active) setLoading(false);
