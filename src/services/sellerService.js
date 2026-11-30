@@ -4,13 +4,22 @@ import { mockSellers } from '../mocks/sellers.js';
 
 function normalizeSeller(s) {
   if (!s) return null;
+  const cityStr = s.city || '';
+  const gov = cityStr.includes('،')
+    ? cityStr.split('،').pop().trim()
+    : cityStr.trim();
   return {
     ...s,
     storeName: s.storeName || s.store_name,
     ownerName: s.ownerName || s.owner_name,
-    productsCount: s.productsCount ?? s.products_count ?? 0,
-    totalSales: s.totalSales ?? s.total_sales ?? 0,
+    rating: Number(s.rating ?? 0),
+    productsCount: Number(s.productsCount ?? s.products_count ?? 0),
+    totalSales: Number(s.totalSales ?? s.total_sales ?? 0),
     logo: s.logo || getMediaUrl(s.logo_file_id),
+    contactInfo: s.contactInfo || {
+      city: cityStr,
+      governorate: gov || undefined,
+    },
     sampleImages: Array.isArray(s.sampleImages)
       ? s.sampleImages.map((img) =>
           typeof img === 'string' ? img : getMediaUrl(img.image_file_id)

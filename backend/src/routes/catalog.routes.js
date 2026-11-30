@@ -157,10 +157,12 @@ router.post('/products/:id/reviews', authenticate, requireRole('customer'), asyn
 router.get('/sellers', async (_req, res, next) => {
   try {
     const { rows } = await query(
-      `SELECT id, store_name, owner_name, city, specialty, description, logo_file_id, rating, products_count
-       FROM sellers
-       WHERE status = 'approved'
-       ORDER BY total_sales DESC`
+      `SELECT s.id, s.store_name, s.owner_name, s.city, s.specialty, s.description, s.logo_file_id,
+              COALESCE((SELECT ROUND(AVG(NULLIF(p.rating, 0))::numeric, 1) FROM products p WHERE p.seller_id = s.id), s.rating) AS rating,
+              (SELECT COUNT(*)::int FROM products p WHERE p.seller_id = s.id AND p.status = 'active') AS products_count
+       FROM sellers s
+       WHERE s.status = 'approved'
+       ORDER BY s.total_sales DESC`
     );
     return res.json({ success: true, data: rows });
   } catch (err) {
