@@ -53,7 +53,11 @@ app.use(
 );
 app.use(express.json({ limit: '5mb' }));
 
-// Health check
+// Root & Health check
+app.get('/', (_req, res) => {
+  res.json({ success: true, status: 'ok', service: 'sonaa-backend', message: "SON'AA API is running" });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ success: true, status: 'ok', service: 'sonaa-backend' });
 });
