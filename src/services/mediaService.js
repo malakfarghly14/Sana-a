@@ -4,7 +4,9 @@ import { site } from '../config/site.js';
 export async function uploadImage(file) {
   const formData = new FormData();
   formData.append('file', file);
-  const res = await api.post('/media/upload', formData);
+  const res = await api.post('/media/upload', formData, {
+    timeout: 30000,
+  });
   return res.data?.data;
 }
 
