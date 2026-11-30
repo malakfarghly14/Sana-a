@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { ar } from '../../../content/ar.js';
+import { routes } from '../../../config/routes.js';
 import { Button } from '../../ui/Button.jsx';
 
 export function ArtisansCTA() {
@@ -18,7 +19,7 @@ export function ArtisansCTA() {
         </p>
       </div>
 
-      <Link to="/seller" className="shrink-0">
+      <Link to={routes.ARTISANS} className="shrink-0">
         <Button variant="primary" size="lg">
           <span>{ar.pages.artisans.ctaButton}</span>
           <ArrowLeft className="w-4 h-4" />
