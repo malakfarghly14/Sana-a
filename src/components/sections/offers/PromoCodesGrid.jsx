@@ -22,10 +22,15 @@ export function PromoCodesGrid() {
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {mockPromoOffers.map((offer) => {
+        {mockPromoOffers.map((offer, idx) => {
           const isCopied = copiedId === offer.id;
           return (
-            <Card key={offer.id} className="p-5 flex flex-col justify-between">
+            <Card
+              key={offer.id}
+              hoverable
+              className="p-5 flex flex-col justify-between animate-card-in"
+              style={{ animationDelay: `${idx * 70}ms` }}
+            >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="w-10 h-10 rounded-lg bg-brand-accentSoft text-brand-primary flex items-center justify-center">

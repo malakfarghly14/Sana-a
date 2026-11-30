@@ -4,7 +4,7 @@ import { routes } from '../../../config/routes.js';
 import { ar } from '../../../content/ar.js';
 import { SectionHeading } from '../../ui/SectionHeading.jsx';
 import { ProductCard } from '../../ui/ProductCard.jsx';
-import { Skeleton } from '../../ui/Skeleton.jsx';
+import { ProductCardSkeleton } from '../../ui/Skeleton.jsx';
 
 export function DiscountedProducts() {
   const [products, setProducts] = useState([]);
@@ -35,15 +35,21 @@ export function DiscountedProducts() {
       />
 
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 animate-page-fade">
           {[1, 2, 3, 4].map((idx) => (
-            <Skeleton key={idx} className="h-80 w-full rounded-lg" />
+            <ProductCardSkeleton key={idx} />
           ))}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {products.map((product, idx) => (
+            <div
+              key={product.id}
+              className="animate-card-in"
+              style={{ animationDelay: `${Math.min(idx, 8) * 55}ms` }}
+            >
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
       )}

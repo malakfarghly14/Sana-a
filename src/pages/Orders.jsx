@@ -83,27 +83,34 @@ export function Orders() {
       />
 
       {loading ? (
-        <div className="space-y-4">
+        <div className="space-y-4 animate-page-fade">
           {[1, 2, 3].map((idx) => (
             <Skeleton key={idx} className="h-44 w-full rounded-xl" />
           ))}
         </div>
       ) : filteredOrders.length === 0 ? (
-        <EmptyState
-          icon={Package}
-          title={ar.pages.orders.emptyTitle}
-          subtitle={ar.pages.orders.emptySubtitle}
-          actionLabel={ar.pages.cart.browseCta}
-          actionTo={routes.PRODUCTS}
-        />
+        <div className="animate-page-enter">
+          <EmptyState
+            icon={Package}
+            title={ar.pages.orders.emptyTitle}
+            subtitle={ar.pages.orders.emptySubtitle}
+            actionLabel={ar.pages.cart.browseCta}
+            actionTo={routes.PRODUCTS}
+          />
+        </div>
       ) : (
-        <div className="space-y-4">
-          {filteredOrders.map((order) => (
-            <OrderCard
+        <div key={activeTab} className="space-y-4">
+          {filteredOrders.map((order, idx) => (
+            <div
               key={order.id}
-              order={order}
-              onViewDetails={setSelectedOrder}
-            />
+              className="animate-card-in"
+              style={{ animationDelay: `${Math.min(idx, 8) * 60}ms` }}
+            >
+              <OrderCard
+                order={order}
+                onViewDetails={setSelectedOrder}
+              />
+            </div>
           ))}
         </div>
       )}

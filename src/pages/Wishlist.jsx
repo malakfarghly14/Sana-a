@@ -32,17 +32,25 @@ export function Wishlist() {
       />
 
       {products.length === 0 ? (
-        <EmptyState
-          icon={Heart}
-          title={ar.pages.wishlist.emptyTitle}
-          subtitle={ar.pages.wishlist.emptySubtitle}
-          actionLabel={ar.pages.cart.browseCta}
-          actionTo={routes.PRODUCTS}
-        />
+        <div className="animate-page-enter">
+          <EmptyState
+            icon={Heart}
+            title={ar.pages.wishlist.emptyTitle}
+            subtitle={ar.pages.wishlist.emptySubtitle}
+            actionLabel={ar.pages.cart.browseCta}
+            actionTo={routes.PRODUCTS}
+          />
+        </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {products.map((product, idx) => (
+            <div
+              key={product.id}
+              className="animate-card-in"
+              style={{ animationDelay: `${Math.min(idx, 8) * 55}ms` }}
+            >
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
       )}

@@ -11,6 +11,7 @@ import { ar } from '../content/ar.js';
 import { Breadcrumb } from '../components/ui/Breadcrumb.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
+import { Reveal } from '../components/ui/Reveal.jsx';
 import { ProductGallery } from '../components/sections/productDetails/ProductGallery.jsx';
 import { ProductInfo } from '../components/sections/productDetails/ProductInfo.jsx';
 import { ProductReviews } from '../components/sections/productDetails/ProductReviews.jsx';
@@ -49,7 +50,7 @@ export function ProductDetails() {
 
   if (loading) {
     return (
-      <div className="container-app py-10 sm:py-14">
+      <div className="container-app py-10 sm:py-14 animate-page-fade">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <Skeleton className="lg:col-span-6 aspect-[4/4] rounded-xl" />
           <div className="lg:col-span-6 space-y-4">
@@ -87,7 +88,7 @@ export function ProductDetails() {
         ]}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start animate-page-enter">
         <div className="lg:col-span-6">
           <ProductGallery product={product} />
         </div>
@@ -96,7 +97,9 @@ export function ProductDetails() {
         </div>
       </div>
 
-      <ProductReviews initialReviews={reviews} productId={product.id} />
+      <Reveal>
+        <ProductReviews initialReviews={reviews} productId={product.id} />
+      </Reveal>
       <RelatedProducts products={related} />
     </div>
   );

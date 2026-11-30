@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import { Logo } from '../../assets/logo/Logo.jsx';
 import { routes } from '../../config/routes.js';
@@ -6,6 +7,7 @@ import { brand } from '../../config/brand.js';
 import { ar } from '../../content/ar.js';
 import { Button } from '../ui/Button.jsx';
 import { PageTransition } from '../ui/PageTransition.jsx';
+import { PageFallback } from '../ui/PageFallback.jsx';
 
 export function ArtisansLayout() {
   return (
@@ -64,7 +66,9 @@ export function ArtisansLayout() {
 
       <main className="flex-1">
         <PageTransition>
-          <Outlet />
+          <Suspense fallback={<PageFallback inline />}>
+            <Outlet />
+          </Suspense>
         </PageTransition>
       </main>
 

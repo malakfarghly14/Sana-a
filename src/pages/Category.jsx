@@ -7,7 +7,7 @@ import { ar } from '../content/ar.js';
 import { routes } from '../config/routes.js';
 import { SectionHeading } from '../components/ui/SectionHeading.jsx';
 import { ProductCard } from '../components/ui/ProductCard.jsx';
-import { Skeleton } from '../components/ui/Skeleton.jsx';
+import { ProductCardSkeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 
 export function Category() {
@@ -42,22 +42,30 @@ export function Category() {
       />
 
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-page-fade">
           {[1, 2, 3].map((idx) => (
-            <Skeleton key={idx} className="h-80 w-full rounded-lg" />
+            <ProductCardSkeleton key={idx} />
           ))}
         </div>
       ) : products.length === 0 ? (
-        <EmptyState
-          icon={PackageSearch}
-          title={ar.common.empty}
-          actionLabel={ar.common.backHome}
-          actionTo={routes.HOME}
-        />
+        <div className="animate-page-enter">
+          <EmptyState
+            icon={PackageSearch}
+            title={ar.common.empty}
+            actionLabel={ar.common.backHome}
+            actionTo={routes.HOME}
+          />
+        </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+        <div key={slug} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {products.map((product, idx) => (
+            <div
+              key={product.id}
+              className="animate-card-in"
+              style={{ animationDelay: `${Math.min(idx, 8) * 55}ms` }}
+            >
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
       )}

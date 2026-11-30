@@ -10,17 +10,17 @@ import { Button } from '../../ui/Button.jsx';
 
 export function ArtisanCard({ seller }) {
   return (
-    <Card hoverable className="flex flex-col h-full">
+    <Card hoverable className="group flex flex-col h-full">
       {/* Cover banner + overlapping circular logo */}
-      <div className="relative h-36 bg-brand-creamDark">
+      <div className="relative h-36 bg-brand-creamDark overflow-hidden">
         <img
           src={seller.coverImage || seller.logo}
           alt={seller.storeName}
           loading="lazy"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-brand-dark/50 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-brand-dark/55 to-transparent transition-opacity duration-300"
           aria-hidden="true"
         />
 
@@ -28,7 +28,7 @@ export function ArtisanCard({ seller }) {
           <img
             src={seller.logo}
             alt={seller.storeName}
-            className="w-16 h-16 rounded-pill object-cover border-4 border-brand-surface bg-brand-cream shadow-sm"
+            className="w-16 h-16 rounded-pill object-cover border-4 border-brand-surface bg-brand-cream shadow-sm transition-transform duration-300 ease-out group-hover:scale-105"
           />
         </div>
 
@@ -73,9 +73,9 @@ export function ArtisanCard({ seller }) {
           </span>
 
           <Link to={buildArtisanRoute(seller.id)}>
-            <Button variant="secondary" size="sm" className="text-xs">
+            <Button variant="secondary" size="sm" className="text-xs group/btn">
               <span>{ar.pages.artisans.viewProducts}</span>
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:-translate-x-1" />
             </Button>
           </Link>
         </div>

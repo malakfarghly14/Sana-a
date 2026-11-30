@@ -4,7 +4,7 @@ import { routes } from '../../config/routes.js';
 import { ar } from '../../content/ar.js';
 import { SectionHeading } from '../ui/SectionHeading.jsx';
 import { ProductCard } from '../ui/ProductCard.jsx';
-import { Skeleton } from '../ui/Skeleton.jsx';
+import { ProductCardSkeleton } from '../ui/Skeleton.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
 
 export function FeaturedProducts() {
@@ -36,9 +36,9 @@ export function FeaturedProducts() {
         />
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 animate-page-fade">
             {[1, 2, 3, 4].map((idx) => (
-              <Skeleton key={idx} className="h-80 w-full rounded-lg" />
+              <ProductCardSkeleton key={idx} />
             ))}
           </div>
         ) : (

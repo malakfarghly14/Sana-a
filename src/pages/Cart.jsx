@@ -56,18 +56,24 @@ export function Cart() {
       />
 
       {items.length === 0 ? (
-        <EmptyState
-          icon={ShoppingBag}
-          title={ar.pages.cart.emptyTitle}
-          subtitle={ar.pages.cart.emptySubtitle}
-          actionLabel={ar.pages.cart.browseCta}
-          actionTo={routes.PRODUCTS}
-        />
+        <div className="animate-page-enter">
+          <EmptyState
+            icon={ShoppingBag}
+            title={ar.pages.cart.emptyTitle}
+            subtitle={ar.pages.cart.emptySubtitle}
+            actionLabel={ar.pages.cart.browseCta}
+            actionTo={routes.PRODUCTS}
+          />
+        </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-page-enter">
           <div className="lg:col-span-8 space-y-6">
-            {sellerGroups.map((group) => (
-              <Card key={group.seller?.id} className="p-5">
+            {sellerGroups.map((group, idx) => (
+              <Card
+                key={group.seller?.id}
+                className="p-5 animate-card-in"
+                style={{ animationDelay: `${idx * 70}ms` }}
+              >
                 <div className="flex items-center gap-2 pb-3 mb-4 border-b border-brand-border">
                   <Store className="w-4 h-4 text-brand-primary" />
                   <span className="text-sm font-bold text-brand-dark">

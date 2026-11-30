@@ -7,7 +7,7 @@ import { routes } from '../config/routes.js';
 import { ar } from '../content/ar.js';
 import { Breadcrumb } from '../components/ui/Breadcrumb.jsx';
 import { ProductCard } from '../components/ui/ProductCard.jsx';
-import { Skeleton } from '../components/ui/Skeleton.jsx';
+import { Skeleton, ProductCardSkeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { ArtisanProfileHeader } from '../components/sections/artisans/ArtisanProfileHeader.jsx';
 
@@ -36,11 +36,11 @@ export function ArtisanDetails() {
 
   if (loading) {
     return (
-      <div className="container-app py-10 sm:py-14 space-y-6">
+      <div className="container-app py-10 sm:py-14 space-y-6 animate-page-fade">
         <Skeleton className="h-72 w-full rounded-xl" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((idx) => (
-            <Skeleton key={idx} className="h-80 w-full rounded-lg" />
+            <ProductCardSkeleton key={idx} />
           ))}
         </div>
       </div>
@@ -71,23 +71,33 @@ export function ArtisanDetails() {
         ]}
       />
 
-      <ArtisanProfileHeader seller={seller} productsCount={products.length} />
+      <div className="animate-page-enter">
+        <ArtisanProfileHeader seller={seller} productsCount={products.length} />
+      </div>
 
-      <h2 className="text-xl sm:text-2xl font-extrabold text-brand-dark mb-6">
+      <h2 className="text-xl sm:text-2xl font-extrabold text-brand-dark mb-6 animate-text-up delay-75">
         {ar.pages.artisans.storeProductsTitle}
       </h2>
 
       {products.length === 0 ? (
-        <EmptyState
-          icon={PackageSearch}
-          title={ar.common.empty}
-          actionLabel={ar.pages.cart.browseCta}
-          actionTo={routes.PRODUCTS}
-        />
+        <div className="animate-page-enter">
+          <EmptyState
+            icon={PackageSearch}
+            title={ar.common.empty}
+            actionLabel={ar.pages.cart.browseCta}
+            actionTo={routes.PRODUCTS}
+          />
+        </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {products.map((product, idx) => (
+            <div
+              key={product.id}
+              className="animate-card-in"
+              style={{ animationDelay: `${Math.min(idx, 8) * 55}ms` }}
+            >
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
       )}
