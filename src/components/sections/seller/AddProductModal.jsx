@@ -91,8 +91,8 @@ export function AddProductModal({ isOpen, onClose, onSave, initialProduct = null
               fileId: uploaded.id,
             });
           }
-        } catch {
-          showToast({ title: `تعذر رفع الصورة: ${file.name}` });
+        } catch (err) {
+          showToast({ title: err?.message || `تعذر رفع الصورة: ${file.name}` });
         }
       }
       if (uploadedItems.length > 0) {
