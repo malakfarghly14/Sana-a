@@ -75,6 +75,7 @@ export async function getProducts(filters = {}) {
           search: filters.query,
           minPrice: filters.minPrice,
           maxPrice: filters.maxPrice,
+          sortBy: filters.sortBy,
           limit: filters.limit,
         },
       }),

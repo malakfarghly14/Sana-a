@@ -455,9 +455,6 @@ router.post('/orders', authenticate, requireRole('customer'), async (req, res, n
   }
 });
 
-// --- CONTACT ---
-router.post('/contact', async (req, res, next) => {
-
 // --- COMPLAINTS ---
 router.get('/complaints', authenticate, async (req, res, next) => {
   try {

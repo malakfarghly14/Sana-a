@@ -13,7 +13,7 @@ export function FeaturedProducts() {
 
   useEffect(() => {
     let active = true;
-    getProducts({ limit: 4 })
+    getProducts({ limit: 4, sortBy: 'popular' })
       .then((data) => {
         if (active) setProducts(data);
       })

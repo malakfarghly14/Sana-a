@@ -21,8 +21,16 @@ router.get('/categories', async (_req, res, next) => {
 
 router.get('/products', async (req, res, next) => {
   try {
-    const { category, sellerId, search, minPrice, maxPrice, page = 1, limit = 12 } =
-      req.query;
+    const {
+      category,
+      sellerId,
+      search,
+      minPrice,
+      maxPrice,
+      sortBy,
+      page = 1,
+      limit = 12,
+    } = req.query;
     const conditions = ["p.status = 'active'", "p.approval_status = 'approved'"];
     const params = [];
 
@@ -47,6 +55,15 @@ router.get('/products', async (req, res, next) => {
       conditions.push(`p.price <= $${params.length}`);
     }
 
+    const orderBy =
+      sortBy === 'popular'
+        ? 'p.rating DESC NULLS LAST, p.units_sold DESC NULLS LAST, p.created_at DESC'
+        : sortBy === 'price_asc'
+        ? 'p.price ASC'
+        : sortBy === 'price_desc'
+        ? 'p.price DESC'
+        : 'p.created_at DESC';
+
     const offset = (Math.max(1, Number(page)) - 1) * Number(limit);
     params.push(Number(limit), offset);
 
@@ -57,7 +74,7 @@ router.get('/products', async (req, res, next) => {
        JOIN sellers s ON s.id = p.seller_id
        JOIN categories c ON c.id = p.category_id
        WHERE ${conditions.join(' AND ')}
-       ORDER BY p.created_at DESC
+       ORDER BY ${orderBy}
        LIMIT $${params.length - 1} OFFSET $${params.length}`,
       params
     );
