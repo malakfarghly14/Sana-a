@@ -109,7 +109,7 @@ export function ProductInfo({ product }) {
 
       {/* Quantity + Add to cart + Compare */}
       <div className="flex flex-wrap items-center gap-3">
-        <div className="inline-flex items-center rounded-lg border border-brand-border bg-brand-surface px-1 py-1">
+        <div dir="ltr" className="inline-flex items-center rounded-lg border border-brand-border bg-brand-surface px-1 py-1">
           <button
             type="button"
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}

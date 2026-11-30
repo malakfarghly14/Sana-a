@@ -4,7 +4,7 @@ import { mockInitialCartItems } from '../mocks/orders.js';
 export async function getInitialCart() {
   return requestWithFallback(
     () => api.get('/cart'),
-    () => mockInitialCartItems
+    () => []
   );
 }
 

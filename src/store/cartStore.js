@@ -35,11 +35,15 @@ export const useCartStore = create((set, get) => ({
         if (r.name && pid) {
           hydrated[pid] = {
             id: pid,
+            sellerId: r.seller_id || r.sellerId,
             name: r.name,
             price: Number(r.price || 0),
             stock: Number(r.stock ?? 10),
             images: r.image_file_id ? [getMediaUrl(r.image_file_id)] : [],
-            seller: { storeName: r.store_name || '' },
+            seller: {
+              id: r.seller_id || r.sellerId,
+              storeName: r.store_name || '',
+            },
           };
         }
       });
@@ -62,10 +66,19 @@ export const useCartStore = create((set, get) => ({
       missingIds.map(async (id) => [id, await getProductById(id)])
     );
     const nextMap = { ...get().hydratedProducts };
+    const invalidIds = new Set();
     entries.forEach(([id, product]) => {
       if (product) nextMap[id] = product;
+      else invalidIds.add(id);
     });
-    set({ hydratedProducts: nextMap, isLoading: false });
+    set((state) => ({
+      hydratedProducts: nextMap,
+      items:
+        invalidIds.size > 0
+          ? state.items.filter((i) => !invalidIds.has(i.productId))
+          : state.items,
+      isLoading: false,
+    }));
   },
 
   addItem: (product, quantity = 1) => {

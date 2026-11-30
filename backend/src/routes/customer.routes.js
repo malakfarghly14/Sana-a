@@ -9,7 +9,7 @@ const router = Router();
 router.get('/cart', authenticate, async (req, res, next) => {
   try {
     const { rows } = await query(
-      `SELECT ci.id, ci.product_id, ci.quantity, p.name, p.price, p.stock, s.store_name,
+      `SELECT ci.id, ci.product_id, ci.quantity, p.name, p.price, p.stock, p.seller_id, s.store_name,
               (SELECT image_file_id FROM product_images pi WHERE pi.product_id = p.id ORDER BY is_primary DESC LIMIT 1) AS image_file_id
        FROM cart_items ci
        JOIN products p ON p.id = ci.product_id

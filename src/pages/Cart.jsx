@@ -104,7 +104,7 @@ export function Cart() {
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0">
-                        <div className="inline-flex items-center border border-brand-border rounded-pill bg-brand-cream">
+                        <div dir="ltr" className="inline-flex items-center border border-brand-border rounded-pill bg-brand-cream">
                           <button
                             type="button"
                             onClick={() =>
