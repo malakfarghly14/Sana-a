@@ -7,6 +7,7 @@ import { Footer } from '../components/layout/Footer.jsx';
 import { FloatingActionButton } from '../components/layout/FloatingActionButton.jsx';
 import { PageTransition } from '../components/ui/PageTransition.jsx';
 import { PageFallback } from '../components/ui/PageFallback.jsx';
+import { RouteErrorBoundary } from '../components/ui/RouteErrorBoundary.jsx';
 
 export function CustomerLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -22,9 +23,11 @@ export function CustomerLayout() {
 
       <main className="flex-1">
         <PageTransition>
-          <Suspense fallback={<PageFallback inline />}>
-            <Outlet />
-          </Suspense>
+          <RouteErrorBoundary>
+            <Suspense fallback={<PageFallback inline />}>
+              <Outlet />
+            </Suspense>
+          </RouteErrorBoundary>
         </PageTransition>
       </main>
 

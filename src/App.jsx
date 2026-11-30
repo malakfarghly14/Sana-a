@@ -9,21 +9,24 @@ import { adminRoutes } from './routes/adminRoutes.jsx';
 import { ToastViewport } from './components/ui/ToastViewport.jsx';
 import { TopLoadingBar } from './components/ui/TopLoadingBar.jsx';
 import { PageFallback } from './components/ui/PageFallback.jsx';
+import { RouteErrorBoundary } from './components/ui/RouteErrorBoundary.jsx';
 
 export function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
       <TopLoadingBar />
-      <Suspense fallback={<PageFallback />}>
-        <Routes>
-          {customerRoutes}
-          {artisansRoutes}
-          {sellerRoutes}
-          {courierRoutes}
-          {adminRoutes}
-        </Routes>
-      </Suspense>
+      <RouteErrorBoundary>
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            {customerRoutes}
+            {artisansRoutes}
+            {sellerRoutes}
+            {courierRoutes}
+            {adminRoutes}
+          </Routes>
+        </Suspense>
+      </RouteErrorBoundary>
       <ToastViewport />
     </BrowserRouter>
   );

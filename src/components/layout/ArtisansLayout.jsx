@@ -8,6 +8,7 @@ import { ar } from '../../content/ar.js';
 import { Button } from '../ui/Button.jsx';
 import { PageTransition } from '../ui/PageTransition.jsx';
 import { PageFallback } from '../ui/PageFallback.jsx';
+import { RouteErrorBoundary } from '../ui/RouteErrorBoundary.jsx';
 
 export function ArtisansLayout() {
   return (
@@ -66,9 +67,11 @@ export function ArtisansLayout() {
 
       <main className="flex-1">
         <PageTransition>
-          <Suspense fallback={<PageFallback inline />}>
-            <Outlet />
-          </Suspense>
+          <RouteErrorBoundary>
+            <Suspense fallback={<PageFallback inline />}>
+              <Outlet />
+            </Suspense>
+          </RouteErrorBoundary>
         </PageTransition>
       </main>
 
