@@ -2,9 +2,16 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { ar } from '../../../content/ar.js';
 import { routes } from '../../../config/routes.js';
+import { useAuthStore } from '../../../store/authStore.js';
 import { Button } from '../../ui/Button.jsx';
 
 export function ArtisansCTA() {
+  const { isAuthenticated, user } = useAuthStore();
+
+  if (isAuthenticated && user?.role === 'customer') {
+    return null;
+  }
+
   return (
     <div className="mt-14 rounded-xl bg-brand-dark text-brand-textLight p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div className="max-w-xl">
