@@ -7,8 +7,13 @@ import { Badge } from '../../ui/Badge.jsx';
 const STATUS_VARIANT = {
   pending: 'warning',
   approved: 'success',
+  preparing: 'warning',
+  ready_for_pickup: 'accent',
+  shipped: 'accent',
   shipping: 'accent',
+  delivered: 'success',
   completed: 'success',
+  cancelled: 'danger',
 };
 
 function getItemsCountLabel(count) {

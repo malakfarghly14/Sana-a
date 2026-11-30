@@ -51,7 +51,13 @@ export function Orders() {
   const filteredOrders = orders.filter((order) => {
     if (activeTab === 'all') return true;
     if (activeTab === 'pending') {
-      return order.status === 'pending' || order.status === 'approved';
+      return ['pending', 'approved', 'preparing', 'ready_for_pickup'].includes(order.status);
+    }
+    if (activeTab === 'shipping') {
+      return ['shipping', 'shipped'].includes(order.status);
+    }
+    if (activeTab === 'completed') {
+      return ['completed', 'delivered'].includes(order.status);
     }
     return order.status === activeTab;
   });

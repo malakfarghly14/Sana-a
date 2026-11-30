@@ -600,8 +600,13 @@ export const ar = {
       statuses: {
         pending: 'قيد المراجعة',
         approved: 'تمت الموافقة',
+        preparing: 'جاري التجهيز',
+        ready_for_pickup: 'في انتظار المندوب',
+        shipped: 'تم التسليم للمندوب',
         shipping: 'قيد التوصيل',
+        delivered: 'تم التوصيل',
         completed: 'مكتمل',
+        cancelled: 'ملغي',
       },
       orderNumberLabel: 'رقم الطلب',
       totalLabel: 'الإجمالي',

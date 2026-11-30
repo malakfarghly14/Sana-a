@@ -217,16 +217,22 @@ router.get('/orders', authenticate, async (req, res, next) => {
           [order.id]
         );
         const items = itemsRes.rows;
-        const itemsCount = items.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+        const itemsCount = items.reduce((sum, item) => sum + Number(item.quantity ?? item.qty ?? 0), 0);
         const thumbnails = items
           .map((item) => (item.image_file_id ? `/api/media/${item.image_file_id}` : null))
           .filter(Boolean);
-        const sellerBreakdown = items.map((item) => ({
-          sellerName: item.store_name || 'حرفي صُنعة',
-          itemName: item.product_name,
-          qty: Number(item.qty || 1),
-          subtotal: Number(item.subtotal || 0),
-        }));
+        const sellerBreakdown = items.map((item) => {
+          const qty = Number(item.quantity ?? item.qty ?? 1);
+          const subtotal = Number(
+            item.line_total ?? item.subtotal ?? Number(item.unit_price || 0) * qty
+          );
+          return {
+            sellerName: item.store_name || 'حرفي صُنعة',
+            itemName: item.product_name,
+            qty,
+            subtotal,
+          };
+        });
 
         return {
           ...order,
