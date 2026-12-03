@@ -111,7 +111,7 @@ export function Auth({ mode = 'login' }) {
     setError('');
     setSubmitting(true);
     try {
-      const res = await loginApi({ email: 'karim@sonaa.eg', password: '123456' });
+      const res = await loginApi({ email: 'morad.helmy@sonaa.eg', password: '123456' });
       if (res?.token) localStorage.setItem('sonaa_token', res.token);
       if (res?.user) {
         loginWithUser({

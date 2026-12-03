@@ -649,7 +649,7 @@ export const ar = {
       passwordLabel: 'كلمة المرور',
       passwordPlaceholder: '••••••••',
       submitButton: 'دخول',
-      demoButton: 'دخول سريع بحساب تجريبي (كريم محمود)',
+      demoButton: 'دخول سريع بحساب تجريبي (مراد حلمي)',
       noAccount: 'ليس لديك حساب؟',
       createAccount: 'أنشئ حساباً جديداً',
       errorRequired: 'يرجى إدخال البريد الإلكتروني وكلمة المرور.',
