@@ -45,6 +45,10 @@ export const adminService = {
   sendBroadcast: (payload) =>
     requestWithFallback(() => api.post('/admin/broadcasts', payload), () => ({ id: `snt_${Date.now()}` })),
 
+  getProducts: () => requestWithFallback(() => api.get('/admin/products'), () => []),
+  updateProductImages: (id, imageFileIds) =>
+    requestWithFallback(() => api.patch(`/admin/products/${id}/images`, { imageFileIds }), () => ({ success: true })),
+
   // Head Admin Only
   getTeam: () => requestWithFallback(() => api.get('/admin/team'), () => []),
   createAdmin: (payload) =>

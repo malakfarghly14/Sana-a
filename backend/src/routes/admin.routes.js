@@ -472,4 +472,76 @@ router.delete('/team/:id', requireHeadAdmin, async (req, res, next) => {
   }
 });
 
+// --- PRODUCTS & IMAGES MANAGEMENT ---
+router.get('/products', async (_req, res, next) => {
+  try {
+    const { rows } = await query(
+      `SELECT p.id, p.name, p.price, p.discount_percent, p.stock, p.status, p.created_at,
+              s.id AS seller_id, s.store_name, s.city AS seller_city,
+              c.id AS category_id, c.name AS category_name,
+              (SELECT image_file_id FROM product_images pi WHERE pi.product_id = p.id ORDER BY is_primary DESC, sort_order ASC LIMIT 1) AS primary_image_file_id,
+              COALESCE(
+                (SELECT json_agg(pi.image_file_id ORDER BY pi.is_primary DESC, pi.sort_order ASC)
+                 FROM product_images pi WHERE pi.product_id = p.id),
+                '[]'::json
+              ) AS image_file_ids
+       FROM products p
+       JOIN sellers s ON s.id = p.seller_id
+       JOIN categories c ON c.id = p.category_id
+       ORDER BY p.created_at DESC`
+    );
+    return res.json({ success: true, data: rows });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.patch('/products/:id/images', async (req, res, next) => {
+  try {
+    const { imageFileIds, imageFileId } = req.body || {};
+    const resolved =
+      Array.isArray(imageFileIds) && imageFileIds.length > 0
+        ? imageFileIds.filter(Boolean)
+        : imageFileId
+        ? [imageFileId]
+        : [];
+
+    if (resolved.length === 0) {
+      return res.status(400).json({ success: false, message: 'يرجى رفع صورة واحدة على الأقل للمنتج' });
+    }
+
+    const exists = await query('SELECT id FROM products WHERE id = $1', [req.params.id]);
+    if (exists.rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'المنتج غير موجود' });
+    }
+
+    await withTransaction(async (client) => {
+      await client.query('DELETE FROM product_images WHERE product_id = $1', [req.params.id]);
+      for (let idx = 0; idx < resolved.length; idx += 1) {
+        await client.query(
+          'INSERT INTO product_images (id, product_id, image_file_id, is_primary, sort_order) VALUES ($1, $2, $3, $4, $5)',
+          [
+            `pimg_${Date.now()}_${idx}`,
+            req.params.id,
+            resolved[idx],
+            idx === 0,
+            idx + 1,
+          ]
+        );
+      }
+    });
+
+    return res.json({
+      success: true,
+      data: {
+        id: req.params.id,
+        primary_image_file_id: resolved[0],
+        image_file_ids: resolved,
+      },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
 export default router;

@@ -9,6 +9,7 @@ const AdminApplications = lazy(() =>
 const AdminEarnings = lazy(() => import('../pages/admin/AdminEarnings.jsx'));
 const AdminCustomers = lazy(() => import('../pages/admin/AdminCustomers.jsx'));
 const AdminSellers = lazy(() => import('../pages/admin/AdminSellers.jsx'));
+const AdminProducts = lazy(() => import('../pages/admin/AdminProducts.jsx'));
 const AdminCouriers = lazy(() => import('../pages/admin/AdminCouriers.jsx'));
 const AdminOrders = lazy(() => import('../pages/admin/AdminOrders.jsx'));
 const AdminOffers = lazy(() => import('../pages/admin/AdminOffers.jsx'));
@@ -27,6 +28,7 @@ export const adminRoutes = (
     <Route path="applications" element={<AdminApplications />} />
     <Route path="customers" element={<AdminCustomers />} />
     <Route path="sellers" element={<AdminSellers />} />
+    <Route path="products" element={<AdminProducts />} />
     <Route path="couriers" element={<AdminCouriers />} />
     <Route path="orders" element={<AdminOrders />} />
     <Route path="offers" element={<AdminOffers />} />
