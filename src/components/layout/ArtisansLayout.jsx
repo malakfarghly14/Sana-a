@@ -9,6 +9,7 @@ import { Button } from '../ui/Button.jsx';
 import { PageTransition } from '../ui/PageTransition.jsx';
 import { PageFallback } from '../ui/PageFallback.jsx';
 import { RouteErrorBoundary } from '../ui/RouteErrorBoundary.jsx';
+import { DeveloperBadge } from '../ui/DeveloperBadge.jsx';
 
 export function ArtisansLayout() {
   return (
@@ -85,7 +86,7 @@ export function ArtisansLayout() {
             </p>
           </div>
 
-          <div className="flex items-center gap-6 text-xs font-bold text-brand-cream/85">
+          <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-brand-cream/85">
             <Link
               to={routes.HOME}
               className="hover:text-brand-accent transition-colors"
@@ -98,6 +99,7 @@ export function ArtisansLayout() {
             >
               {ar.artisans.footer.aboutLink}
             </Link>
+            <DeveloperBadge compact />
             <span className="text-brand-cream/55">
               © {brand.copyrightYear} {brand.nameAr}
             </span>

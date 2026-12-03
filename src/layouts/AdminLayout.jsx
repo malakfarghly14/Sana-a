@@ -27,6 +27,7 @@ import { cn } from '../utils/cn.js';
 import { IconButton } from '../components/ui/IconButton.jsx';
 import { PageTransition } from '../components/ui/PageTransition.jsx';
 import { NotificationsBell } from '../components/sections/seller/NotificationsBell.jsx';
+import { DeveloperBadge } from '../components/ui/DeveloperBadge.jsx';
 
 export function AdminLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -149,10 +150,13 @@ export function AdminLayout() {
       </header>
 
       <div className="flex-1 flex flex-col lg:flex-row">
-        <aside className="hidden lg:flex w-64 shrink-0 bg-brand-surface border-l border-brand-border flex-col">
+        <aside className="hidden lg:flex w-64 shrink-0 bg-brand-surface border-l border-brand-border flex-col justify-between">
           <nav className="p-4 flex flex-col gap-1 sticky top-[72px]">
             {renderNavLinks()}
           </nav>
+          <div className="p-4">
+            <DeveloperBadge compact className="w-full justify-center" />
+          </div>
         </aside>
 
         {mobileMenuOpen && (

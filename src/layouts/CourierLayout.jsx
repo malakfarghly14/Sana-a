@@ -19,6 +19,7 @@ import { cn } from '../utils/cn.js';
 import { IconButton } from '../components/ui/IconButton.jsx';
 import { PageTransition } from '../components/ui/PageTransition.jsx';
 import { NotificationsBell } from '../components/sections/seller/NotificationsBell.jsx';
+import { DeveloperBadge } from '../components/ui/DeveloperBadge.jsx';
 
 const COURIER_NAV = [
   { id: 'home', label: ar.courierPortal.nav.home, to: '/courier', end: true, icon: Home },
@@ -118,6 +119,9 @@ export function CourierLayout() {
           <nav className="p-4 flex flex-col gap-1.5 sticky top-[72px]">
             {renderNavLinks()}
           </nav>
+          <div className="p-4">
+            <DeveloperBadge compact className="w-full justify-center" />
+          </div>
         </aside>
 
         {/* Mobile/Tablet Drawer */}

@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صُنعة | SON'AA — عرض مشروع التخرج | رواد مصر الدورة الخامسة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+  />
+  <style>
+    :root {
+      --primary: #B76545;
+      --primary-hover: #9E5336;
+      --primary-light: #F3E3DC;
+      --dark: #352820;
+      --dark-soft: #4A382E;
+      --sage: #6C7A65;
+      --cream: #F5EFE6;
+      --cream-dark: #EBE2D5;
+      --accent: #E2B89B;
+      --accent-soft: #F6EAE1;
+      --surface: #FFFFFF;
+      --border: #E5DCD0;
+      --muted: #665B53;
+      --text: #352820;
+      --text-secondary: #594D45;
+      --success: #2F6F4E;
+      --success-bg: #E7F3EC;
+      --font-heading: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Alexandria', sans-serif;
+      --font-latin: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--dark);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-heading); }
+    .latin { font-family: var(--font-latin); direction: ltr; display: inline-block; }
+
+    /* Top Progress Bar */
+    .progress-bar-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      box-shadow: 0 0 12px rgba(226, 184, 155, 0.65);
+      transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Deck Viewport */
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top right, #4A382E 0%, #241A14 100%);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 24px 24px 76px 24px;
+      max-width: 1280px;
+      margin: auto;
+      background: var(--cream);
+      border-radius: 24px;
+      border: 1px solid rgba(226, 184, 155, 0.25);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+      padding: 40px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      opacity: 0;
+      transform: translateX(-36px) scale(0.975);
+      pointer-events: none;
+      transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.prev-out {
+      transform: translateX(36px) scale(0.975);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    @keyframes slideItemUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes titleReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .deck:not(.overview) .slide.active .slide-title,
+    .deck:not(.overview) .slide.active .hero-h1 {
+      animation: titleReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .deck:not(.overview) .slide.active .slide-subtitle {
+      animation: titleReveal 560ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+    }
+
+    .deck:not(.overview) .slide.active .card,
+    .deck:not(.overview) .slide.active .arch-node,
+    .deck:not(.overview) .slide.active .hero-meta-card,
+    .deck:not(.overview) .slide.active .clean-table {
+      animation: slideItemUp 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .deck:not(.overview) .slide.active .card:nth-child(1),
+    .deck:not(.overview) .slide.active .arch-node:nth-child(1) { animation-delay: 80ms; }
+    .deck:not(.overview) .slide.active .card:nth-child(2),
+    .deck:not(.overview) .slide.active .arch-node:nth-child(2) { animation-delay: 140ms; }
+    .deck:not(.overview) .slide.active .card:nth-child(3),
+    .deck:not(.overview) .slide.active .arch-node:nth-child(3) { animation-delay: 200ms; }
+    .deck:not(.overview) .slide.active .card:nth-child(4),
+    .deck:not(.overview) .slide.active .arch-node:nth-child(4) { animation-delay: 260ms; }
+    .deck:not(.overview) .slide.active .card:nth-child(5),
+    .deck:not(.overview) .slide.active .arch-node:nth-child(5) { animation-delay: 320ms; }
+    .deck:not(.overview) .slide.active .card:nth-child(6) { animation-delay: 380ms; }
+
+    .slide.dark-slide {
+      background: linear-gradient(135deg, #352820 0%, #281E18 60%, #4A382E 100%);
+      color: #FBF8F3;
+      border-color: rgba(226, 184, 155, 0.3);
+    }
+
+    /* Slide Header */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .dark-slide .slide-top {
+      border-bottom-color: rgba(226, 184, 155, 0.2);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .dark-slide .eyebrow { color: var(--accent); }
+
+    .eyebrow::before {
+      content: '';
+      width: 26px;
+      height: 3px;
+      border-radius: 999px;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dark-slide .brand-pill {
+      background: rgba(226, 184, 155, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(226, 184, 155, 0.28);
+    }
+
+    .slide-title {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .dark-slide .slide-title { color: #FBF8F3; }
+
+    .slide-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 780px;
+    }
+
+    .dark-slide .slide-subtitle { color: #E8DDD0; }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(53, 40, 32, 0.05);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(53, 40, 32, 0.1);
+      border-color: rgba(183, 101, 69, 0.35);
+    }
+
+    .dark-slide .card {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(226, 184, 155, 0.2);
+      color: #FBF8F3;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .card-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .team-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .team-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2.5px solid var(--surface);
+      box-shadow: 0 4px 12px rgba(53, 40, 32, 0.14);
+    }
+
+    .team-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .team-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .dark-slide .card-title { color: var(--accent); }
+
+    .card-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .dark-slide .card-text { color: #E8DDD0; }
+
+    /* Tags & Badges */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--cream);
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+    .tag.primary {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: rgba(183, 101, 69, 0.25);
+    }
+    .tag.sage {
+      background: rgba(108, 122, 101, 0.12);
+      color: #485443;
+      border-color: rgba(108, 122, 101, 0.25);
+    }
+
+    /* Stat Box */
+    .stat-num {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .dark-slide .stat-num { color: var(--accent); }
+
+    /* Hero Cover Layout */
+    .hero-cover {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(183, 101, 69, 0.22);
+      color: #F6EAE1;
+      border: 1px solid rgba(226, 184, 155, 0.35);
+    }
+
+    .hero-h1 {
+      font-size: clamp(32px, 4.3vw, 52px);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+
+    .hero-h1 span { color: var(--accent); display: block; margin-top: 4px; }
+
+    .hero-meta-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(226, 184, 155, 0.25);
+      border-radius: 20px;
+      padding: 26px;
+      backdrop-filter: blur(8px);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(226, 184, 155, 0.22);
+      font-size: 13.5px;
+    }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-label { color: #D7C9BA; font-weight: 600; }
+    .meta-val { color: #FFFFFF; font-weight: 800; }
+
+    /* Architecture Flow */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .arch-node {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .arch-node.highlight {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .arch-step {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    /* Table */
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    table.clean-table th {
+      background: var(--dark);
+      color: var(--cream);
+      text-align: right;
+      padding: 11px 14px;
+      font-weight: 700;
+    }
+    table.clean-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    table.clean-table tr:last-child td { border-bottom: none; }
+    table.clean-table tr:nth-child(even) td { background: rgba(245, 239, 230, 0.45); }
+
+    code {
+      font-family: var(--font-latin);
+      background: var(--accent-soft);
+      color: var(--primary-hover);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Footer & Controls */
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dark-slide .slide-footer {
+      border-top-color: rgba(226, 184, 155, 0.2);
+      color: #D7C9BA;
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(53, 40, 32, 0.92);
+      border: 1px solid rgba(226, 184, 155, 0.3);
+      padding: 8px 16px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      color: #F5EFE6;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(226, 184, 155, 0.25);
+      color: #F5EFE6;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 180ms ease, transform 150ms ease;
+    }
+
+    .ctrl-btn:hover { background: var(--primary); border-color: var(--primary); }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .dots { display: flex; align-items: center; gap: 6px; padding: 0 6px; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(245, 239, 230, 0.3);
+      cursor: pointer;
+      border: none;
+      transition: width 220ms ease, background 220ms ease;
+    }
+    .dot.active { width: 24px; background: var(--accent); }
+
+    .slide-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 52px;
+      text-align: center;
+    }
+
+    /* Overview Grid Mode */
+    .deck.overview {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      padding: 28px 28px 90px;
+      align-items: start;
+    }
+    .deck.overview .slide {
+      position: relative;
+      inset: auto;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      height: 240px;
+      padding: 18px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .deck.overview .slide:hover {
+      outline: 3px solid var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .slide { inset: 10px 10px 68px 10px; padding: 22px 20px; border-radius: 16px; }
+      .hero-cover, .grid-2, .grid-3, .grid-4, .arch-flow { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      html, body { overflow: visible; height: auto; background: #fff; }
+      .controls { display: none !important; }
+      .deck { display: block; height: auto; background: none; }
+      .slide {
+        position: relative;
+        inset: auto;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always;
+        margin-bottom: 24px;
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-wrap" aria-hidden="true">
+    <div id="progressFill" class="progress-bar-fill"></div>
+  </div>
+
+  <main id="deck" class="deck">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide dark-slide active" data-title="الغلاف">
+      <div class="slide-top">
+        <span class="eyebrow">مشروع تخرج — مبادرة رواد مصر الرقمية (DEPI)</span>
+        <span class="brand-pill">الدورة الخامسة · تراك React</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="hero-cover">
+          <div>
+            <div class="hero-badge-row">
+              <span class="hero-chip">مبادرة رواد مصر الرقمية · الدورة 5</span>
+              <span class="hero-chip">React Web Development Track</span>
+            </div>
+            <h1 class="hero-h1">
+              منصة صُنعة | <span class="latin" style="display:inline;color:var(--accent)">SON'AA</span>
+              <span>سوق الحرف اليدوية المصرية الأصيلة</span>
+            </h1>
+            <p class="slide-subtitle" style="margin-bottom:20px;">
+              منصة تجارة إلكترونية متكاملة متعددة البائعين (<strong style="color:#fff">Multi-Vendor Marketplace</strong>)
+              تربط الحرفيين والورش المستقلة في <strong style="color:var(--accent)">أسيوط والقاهرة والإسكندرية</strong> بالعملاء
+              مباشرةً، مع منظومة كاملة للبائع ومندوب التوصيل والإدارة.
+            </p>
+            <div class="tags">
+              <span class="tag primary">React 18 + Vite</span>
+              <span class="tag primary">Tailwind CSS (RTL)</span>
+              <span class="tag primary">Node.js + Express</span>
+              <span class="tag primary">Neon PostgreSQL</span>
+            </div>
+          </div>
+
+          <div class="hero-meta-card">
+            <h3 style="color:var(--accent); font-size:16px; margin-bottom:12px;">بطاقة المشروع</h3>
+            <div class="meta-row"><span class="meta-label">اسم المشروع</span><span class="meta-val">صُنعة — SON'AA</span></div>
+            <div class="meta-row"><span class="meta-label">البرنامج</span><span class="meta-val">رواد مصر الرقمية · الدورة الخامسة</span></div>
+            <div class="meta-row"><span class="meta-label">التخصص / التراك</span><span class="meta-val latin">React Front-End & Full-Stack</span></div>
+            <div class="meta-row"><span class="meta-label">قائد الفريق (Leader)</span><span class="meta-val">مراد عياده</span></div>
+            <div class="meta-row"><span class="meta-label">فريق العمل</span><span class="meta-val">مراد · ملك · أمنية · يوسف</span></div>
+            <div class="meta-row"><span class="meta-label">المتجر لايف</span><span class="meta-val latin">son3a-web.vercel.app</span></div>
+            <div class="meta-row"><span class="meta-label">الخادم لايف</span><span class="meta-val latin">son3aback.vercel.app</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>استخدم الأسهم ◀ ▶ أو المسافة للتنقل بين الشرائح · اضغط G للعرض الشبكي</span>
+        <span>01 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: TEAM -->
+    <section class="slide" data-title="فريق العمل">
+      <div class="slide-top">
+        <span class="eyebrow">فريق التطوير</span>
+        <span class="brand-pill">Team &amp; Roles</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">فريق عمل مشروع صُنعة (DEPI · الدورة الخامسة)</h2>
+        <p class="slide-subtitle">توزيع واضح للأدوار بين التصميم، الواجهة الأمامية، الخادم الخلفي، الـ API، وقاعدة البيانات.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card" style="border-color: var(--primary); background: var(--primary-light);">
+            <div class="team-head">
+              <div class="team-avatar" style="background: linear-gradient(135deg, #352820, #B76545);">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="24" r="11" fill="#F6EAE1"/>
+                  <path d="M20 21c2-7 8-11 13-11 6 0 11 4 12 11-3-3-7-4-12-4s-9 1-13 4z" fill="#241A14"/>
+                  <path d="M13 58c1.5-11 9.5-18 19-18s17.5 7 19 18" fill="#F6EAE1"/>
+                  <circle cx="50" cy="14" r="7" fill="#E2B89B"/>
+                  <path d="M50 10.5l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.2-2.2 1.2.4-2.4-1.7-1.7 2.4-.3z" fill="#352820"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title" style="margin-bottom:0;">مراد عياده</h3>
+                <div class="team-role">Team Leader · Full-Stack &amp; API &amp; DB</div>
+              </div>
+            </div>
+            <p class="card-text">
+              قيادة الفريق وتنسيق المهام، المشاركة في تطوير <strong>الواجهة الأمامية (Frontend)</strong>،
+              بناء <strong>الخادم الخلفي (Backend)</strong>، تصميم وربط <strong>الـ REST API</strong>،
+              والتكامل مع <strong>قاعدة البيانات</strong> والنشر على Vercel &amp; Neon.
+            </p>
+            <div class="tags">
+              <span class="tag primary">Team Lead</span>
+              <span class="tag">Frontend</span>
+              <span class="tag">Backend &amp; API</span>
+              <span class="tag">Database</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="team-head">
+              <div class="team-avatar" style="background: linear-gradient(135deg, #B76545, #E2B89B);">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M16 32c0-11 7-20 16-20s16 9 16 20v10H16V32z" fill="#352820"/>
+                  <circle cx="32" cy="26" r="10" fill="#FBF5EE"/>
+                  <path d="M14 58c2-10 9-16 18-16s16 6 18 16" fill="#FBF5EE"/>
+                  <path d="M22 21c3-4 17-4 20 0" stroke="#352820" stroke-width="3" fill="none"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title" style="margin-bottom:0;">ملك فرغلي</h3>
+                <div class="team-role">UI/UX Designer &amp; Frontend Developer</div>
+              </div>
+            </div>
+            <p class="card-text">
+              تصميم تجربة وواجهة المستخدم (<strong>UI/UX</strong>) بما يعكس الهوية المصرية الأصيلة،
+              وبناء مكونات وصفحات <strong>الواجهة الأمامية (Frontend)</strong> بـ React وTailwind CSS.
+            </p>
+            <div class="tags">
+              <span class="tag primary">UI/UX Design</span>
+              <span class="tag">React Frontend</span>
+              <span class="tag">RTL &amp; Styling</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="team-head">
+              <div class="team-avatar" style="background: linear-gradient(135deg, #6C7A65, #9FB097);">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M15 34c0-12 7.5-21 17-21s17 9 17 21v9H15v-9z" fill="#2F3B2B"/>
+                  <circle cx="32" cy="26" r="10" fill="#FBF5EE"/>
+                  <path d="M14 58c2-10 9-16 18-16s16 6 18 16" fill="#FBF5EE"/>
+                  <path d="M22 20c4-3 16-3 20 0" stroke="#2F3B2B" stroke-width="3" fill="none"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title" style="margin-bottom:0;">أمنية محمد</h3>
+                <div class="team-role">Backend Developer</div>
+              </div>
+            </div>
+            <p class="card-text">
+              تطوير منطق الأعمال في <strong>الخادم الخلفي (Backend)</strong> باستخدام Node.js وExpress،
+              وتنفيذ مسارات البوابات وإدارة الطلبات والإشعارات والصلاحيات.
+            </p>
+            <div class="tags">
+              <span class="tag primary">Backend</span>
+              <span class="tag">Node.js &amp; Express</span>
+              <span class="tag">Business Logic</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="team-head">
+              <div class="team-avatar" style="background: linear-gradient(135deg, #4A382E, #8C6D5A);">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="25" r="10.5" fill="#F6EAE1"/>
+                  <path d="M21 21c2-6 7-10 11-10 5 0 9 3 11 10-3-2-7-3-11-3s-8 1-11 3z" fill="#241A14"/>
+                  <path d="M13 58c2-11 9.5-17.5 19-17.5S49 47 51 58" fill="#F6EAE1"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title" style="margin-bottom:0;">يوسف عصام</h3>
+                <div class="team-role">Database Engineer</div>
+              </div>
+            </div>
+            <p class="card-text">
+              تصميم وهيكلة <strong>قاعدة البيانات (Database)</strong> العلائقية (22+ جدول)،
+              بناء العلاقات والقيود والفهارس، وإعداد ملفات الـ Schema والبيانات الأولية.
+            </p>
+            <div class="tags">
+              <span class="tag primary">Database Design</span>
+              <span class="tag">PostgreSQL / SQLite</span>
+              <span class="tag">Schema &amp; Seed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>فريق صُنعة — تراك React · مبادرة رواد مصر الرقمية</span>
+        <span>02 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM & SOLUTION -->
+    <section class="slide" data-title="المشكلة والحل">
+      <div class="slide-top">
+        <span class="eyebrow">الفكرة والرؤية</span>
+        <span class="brand-pill">لماذا صُنعة؟</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">من التشتت إلى منصة واحدة متكاملة للحرف المصرية</h2>
+        <p class="slide-subtitle">تجمع منصة صُنعة بين الهوية التراثية المصرية والتقنيات الحديثة لحل تحديات السوق الحرفي.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <h3 class="card-title">التحديات في السوق الحالي</h3>
+            <p class="card-text">
+              • اعتماد الحرفيين على صفحات التواصل المتفرقة بدون نظام طلبات أو مخزون.<br/>
+              • غياب تتبع واضح لحالة الشحن والتوصيل بين الورشة والعميل.<br/>
+              • صعوبة حساب العمولات والتسويات المالية للورش والمناديب.<br/>
+              • عدم وجود منصة عربية متخصصة تبرز قصة كل ورشة وحرفة.
+            </p>
+          </div>
+          <div class="card" style="border-color: var(--primary); background: var(--primary-light);">
+            <div class="card-icon" style="background:var(--primary); color:#fff;">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3 class="card-title">الحل الذي تقدمه صُنعة (SON'AA)</h3>
+            <p class="card-text">
+              • متجر موحّد متعدد البائعين يدعم الشراء من عدة ورش في طلب واحد.<br/>
+              • أربع بوابات مترابطة لحظيًا: العميل، البائع، المندوب، والأدمن.<br/>
+              • تركيز جغرافي واقعي على ورش <strong>أسيوط والقاهرة والإسكندرية</strong>.<br/>
+              • تجربة مستخدم عربية سلسة (<span class="latin">RTL</span>) مدعومة بتوثيق <span class="latin">Swagger OpenAPI</span>.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="card" style="text-align:center;">
+            <div class="stat-num">4</div>
+            <div class="card-text">بوابات تشغيلية كاملة</div>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div class="stat-num">38+</div>
+            <div class="card-text">صفحة ومكوّن شاشة تفاعلي</div>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div class="stat-num">50+</div>
+            <div class="card-text">نقطة نهاية (REST Endpoints)</div>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div class="stat-num">22+</div>
+            <div class="card-text">جدول علائقي في PostgreSQL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>صُنعة | مشروع تخرج رواد مصر الرقمية — الدورة الخامسة</span>
+        <span>02 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 4 PORTALS -->
+    <section class="slide" data-title="البوابات الأربع">
+      <div class="slide-top">
+        <span class="eyebrow">هيكلية المنصة</span>
+        <span class="brand-pill">4 Integrated Portals</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">أربع بوابات متكاملة في تطبيق واحد</h2>
+        <p class="slide-subtitle">كل دور في المنصة يمتلك لوحة تحكم وصلاحيات محمية (<span class="latin">RBAC</span>) على مستوى الواجهة والخادم.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <h3 class="card-title">بوابة العميل (Customer Storefront)</h3>
+            <p class="card-text">تصفح المنتجات والحرف، البحث والفلترة، مقارنة القطع، السلة المقسّمة حسب الورشة، تطبيق الكوبونات، تتبع الطلبات، تقييم المنتجات، ورفع الشكاوى ومتابعة رد الإدارة.</p>
+            <div class="tags"><span class="tag primary">/store</span><span class="tag">/products</span><span class="tag">/orders</span><span class="tag">/complaints</span></div>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3 class="card-title">بوابة البائع / الورشة (Seller Portal)</h3>
+            <p class="card-text">إدارة المنتجات وإضافة صور متعددة، تطبيق الخصومات، متابعة الطلبات الواردة وتجهيزها للشحن، كشف الأرباح والعمولات، وإدارة ملف الورشة وشعارها.</p>
+            <div class="tags"><span class="tag primary">/seller</span><span class="tag">/seller/products</span><span class="tag">/seller/orders</span></div>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3 class="card-title">بوابة مندوب التوصيل (Courier Portal)</h3>
+            <p class="card-text">استقبال طلبات التوصيل وقبولها أو رفضها، تحديث حالة الشحنات حتى التسليم، متابعة الأرباح والتسويات المالية، وتحديث الصورة الشخصية.</p>
+            <div class="tags"><span class="tag primary">/courier</span><span class="tag">/courier/shipments</span><span class="tag">/courier/earnings</span></div>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="card-title">لوحة الأدمن و Head Admin</h3>
+            <p class="card-text">مراجعة طلبات انضمام الورش والمناديب، إدارة المستخدمين والطلبات والكوبونات، اعتماد التسويات المالية، الرد على الشكاوى بإشعارات مباشرة، وإدارة فريق المشرفين.</p>
+            <div class="tags"><span class="tag primary">/admin</span><span class="tag">/admin/applications</span><span class="tag">/admin/complaints</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>حماية كاملة للمسارات عبر JWT + Route Guards</span>
+        <span>03 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: KEY FEATURES -->
+    <section class="slide" data-title="المميزات الرئيسية">
+      <div class="slide-top">
+        <span class="eyebrow">أبرز المزايا التقنية</span>
+        <span class="brand-pill">Key Features</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">مميزات عملية مبنية End-to-End</h2>
+        <p class="slide-subtitle">كل تفاعل في الواجهة مرتبط بقاعدة البيانات مع تحديث فوري للحالة والإشعارات.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <h3 class="card-title">سلة متعددة البائعين</h3>
+            <p class="card-text">تجميع تلقائي للمنتجات حسب كل ورشة، حساب الشحن المجاني، تفريغ السلة فور إتمام الطلب من الواجهة والسيرفر معًا.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <h3 class="card-title">إشعارات ذكية لحظية</h3>
+            <p class="card-text">إشعار فوري عند الطلب الجديد (للعميل والأدمن وكل بائع)، عند التقييم، وعند رد الأدمن على شكاوى العملاء.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h3 class="card-title">رفع وضغط الصور في القاعدة</h3>
+            <p class="card-text">ضغط تلقائي في المتصفح إلى <span class="latin">.webp</span> ثم حفظ ثنائي (<span class="latin">BYTEA</span>) داخل جدول <code>media_files</code> لكل من المنتجات والملفات الشخصية.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3 class="card-title">تقييمات حقيقية وإحصائيات</h3>
+            <p class="card-text">حفظ تقييمات وتعليقات العملاء في القاعدة، وإعادة حساب متوسط تقييم المنتج وتقييم الورشة وعدد منتجاتها ديناميكيًا.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3 class="card-title">تجربة مستخدم وحركات سلسة</h3>
+            <p class="card-text">شريط تحميل علوي، <span class="latin">Shimmer Skeletons</span>، حركات دخول متدرجة للكروت والعناوين، و<code>RouteErrorBoundary</code> لمعالجة التحديثات.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 class="card-title">أمان وصلاحيات دقيقة</h3>
+            <p class="card-text">تشفير كلمات المرور بـ <code>bcryptjs</code>، توثيق <code>JWT</code>، وحماية المسارات من الوصول غير المصرح به في الواجهة والسيرفر.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>كل البيانات مخزنة وتُقرأ فعليًا من Neon PostgreSQL</span>
+        <span>04 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: TECH STACK -->
+    <section class="slide" data-title="التقنيات المستخدمة">
+      <div class="slide-top">
+        <span class="eyebrow">التقنيات والأدوات</span>
+        <span class="brand-pill">Tech Stack</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">مكدّس تقني حديث (React Track + Node.js)</h2>
+        <p class="slide-subtitle">اختيار أدوات خفيفة وسريعة مناسبة للتطبيقات التجارية وتكامل الـ APIs.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon" style="background:#E3F2FD;color:#1565C0;">
+              <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="card-title">الواجهة الأمامية (Frontend)</h3>
+            <p class="card-text">
+              • <strong>HTML5 / CSS3 / JavaScript (ES2022+)</strong><br/>
+              • <strong>React 18</strong> + <strong>Vite 7</strong> (Lazy Routes)<br/>
+              • <strong>Tailwind CSS 3</strong> (RTL + Custom Animations)<br/>
+              • <strong>React Router v6</strong> (Role Guards)<br/>
+              • <strong>Zustand 5</strong> لإدارة الحالة (9 مخازن)<br/>
+              • <strong>Axios</strong> + <strong>Fetch API</strong> + <strong>Canvas WebP</strong><br/>
+              • <strong>React Hook Form</strong> + <strong>Zod</strong> + <strong>Lucide</strong>
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon" style="background:#E8F5E9;color:#2E7D32;">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <h3 class="card-title">الخادم الخلفي (Backend)</h3>
+            <p class="card-text">
+              • <strong>Node.js (ES Modules)</strong><br/>
+              • <strong>Express.js 4</strong> (REST API)<br/>
+              • <strong>JSON Web Token (JWT)</strong><br/>
+              • <strong>bcryptjs</strong> لتشفير كلمات المرور<br/>
+              • <strong>Multer</strong> لاستقبال الصور<br/>
+              • <strong>Swagger UI Express</strong> (OpenAPI 3.0)<br/>
+              • <strong>CORS</strong> + <strong>dotenv</strong> + <strong>Zod</strong>
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon" style="background:#FFF3E0;color:#E65100;">
+              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3 class="card-title">قاعدة البيانات والاستضافة</h3>
+            <p class="card-text">
+              • <strong>Neon PostgreSQL</strong> (الإنتاج السحابي)<br/>
+              • <strong>SQLite (<span class="latin">node:sqlite</span>)</strong> للتطوير المحلي<br/>
+              • <strong>Vercel</strong> لاستضافة الواجهة الأمامية<br/>
+              • <strong>Vercel Serverless</strong> للباك إند<br/>
+              • <strong>GitHub CI/CD</strong> للنشر التلقائي
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>تراك React — مبادرة رواد مصر الرقمية</span>
+        <span>06 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE: WHAT WE BUILT (JOURNEY) -->
+    <section class="slide" data-title="كل ما تم إنجازه">
+      <div class="slide-top">
+        <span class="eyebrow">رحلة التنفيذ والإطلاق</span>
+        <span class="brand-pill">What We Built</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">كل ما تم إنجازه لإخراج المنصة بصورتها الكاملة</h2>
+        <p class="slide-subtitle">خطوات متكاملة من الفكرة والتصميم وحتى النشر الفعلي على السحابة واختبار كل ميزة.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
+            <h3 class="card-title">التصميم والهوية البصرية</h3>
+            <p class="card-text">
+              تأسيس هوية مصرية دافئة بألوان الطين المحروق والبيج، توحيد الخطوط العربية (<code>Alexandria</code> و<code>IBM Plex</code>)، وتصميم نظام مكونات متجاوب بالكامل (<span class="latin">RTL</span>).
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <h3 class="card-title">تطوير 37+ صفحة و9 مخازن</h3>
+            <p class="card-text">
+              بناء متجر العملاء، بوابة الصنّاع، ولوحات البائع والمندوب والأدمن مع تحميل كسول، شريط تقدم، <code>Skeletons</code>، وحركات دخول متدرجة.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <h3 class="card-title">بناء 50+ API وتوثيق Swagger</h3>
+            <p class="card-text">
+              تنفيذ مسارات المصادقة، الكتالوج، السلة، الطلبات، التقييمات، الشكاوى، الإشعارات، والتسويات المالية مع توثيق <span class="latin">OpenAPI 3.0</span>.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3 class="card-title">قاعدة البيانات والوسائط</h3>
+            <p class="card-text">
+              تصميم 22+ جدول علائقي، بناء محول مزدوج (<span class="latin">PostgreSQL + SQLite</span>)، وحل تخزين الصور ثنائيًا (<code>BYTEA</code>) مع ضغط تلقائي في المتصفح.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="card-title">الأمان وحماية البوابات</h3>
+            <p class="card-text">
+              تشفير كلمات المرور، توثيق <code>JWT</code>، حماية المسارات في الواجهة والسيرفر حسب الدور (<code>RBAC</code>)، ومنع الشاشة البيضاء عبر <code>RouteErrorBoundary</code>.
+            </p>
+          </div>
+          <div class="card" style="border-color: var(--primary); background: var(--primary-light);">
+            <div class="card-icon" style="background: var(--primary); color:#fff;">
+              <svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+            </div>
+            <h3 class="card-title">النشر والاختبار الحقيقي</h3>
+            <p class="card-text">
+              نشر المنصة كاملة على <strong>Vercel</strong> وربطها بـ <strong>Neon PostgreSQL</strong>، وإعداد بيانات حقيقية تركز على <strong>أسيوط والقاهرة والإسكندرية</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>إنجاز متكامل من التصميم حتى النشر السحابي (Production)</span>
+        <span>07 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ARCHITECTURE -->
+    <section class="slide" data-title="المعمارية الهندسية">
+      <div class="slide-top">
+        <span class="eyebrow">المعمارية</span>
+        <span class="brand-pill">System Architecture</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">تدفق الطبقات من المتصفح إلى قاعدة البيانات</h2>
+        <p class="slide-subtitle">فصل واضح للمسؤوليات (<span class="latin">Separation of Concerns</span>) لسهولة الصيانة والتطوير.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="arch-flow">
+          <div class="arch-node">
+            <div class="arch-step">1</div>
+            <h4 class="card-title" style="font-size:14px;">Pages & UI</h4>
+            <p class="card-text" style="font-size:12px;">صفحات React كسولة + قوالب محمية + مكونات قابلة لإعادة الاستخدام</p>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">2</div>
+            <h4 class="card-title" style="font-size:14px;">Zustand Stores</h4>
+            <p class="card-text" style="font-size:12px;">إدارة الحالة التفاعلية (السلة، المصادقة، الإشعارات، البوابات)</p>
+          </div>
+          <div class="arch-node highlight">
+            <div class="arch-step">3</div>
+            <h4 class="card-title" style="font-size:14px;">Services Layer</h4>
+            <p class="card-text" style="font-size:12px;">Axios Interceptors + توحيد البيانات (Normalization) + Fallback</p>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">4</div>
+            <h4 class="card-title" style="font-size:14px;">Express API</h4>
+            <p class="card-text" style="font-size:12px;">JWT Auth + RBAC + Transactions + Multer + Swagger</p>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">5</div>
+            <h4 class="card-title" style="font-size:14px;">PostgreSQL / SQLite</h4>
+            <p class="card-text" style="font-size:12px;">22+ جدول علائقي + تخزين الصور الثنائية BYTEA</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4 class="card-title">محول قاعدة البيانات المزدوج (Dual DB Adapter)</h4>
+            <p class="card-text">ملف <code>backend/src/config/db.js</code> يوفّر <code>query()</code> و<code>withTransaction()</code> موحّدتين؛ تعمل تلقائيًا على <strong>Neon PostgreSQL</strong> عند توفر <code>DATABASE_URL</code>، وعلى <strong>SQLite</strong> محليًا أثناء التطوير.</p>
+          </div>
+          <div class="card">
+            <h4 class="card-title">حماية التحديثات المستمرة (Zero-Blank Deploy)</h4>
+            <p class="card-text">مكوّن <code>RouteErrorBoundary</code> يلتقط أي خطأ في تحميل ملفات الـ Lazy Chunks بعد النشر الجديد ويعيد تحميل أحدث نسخة تلقائيًا بدون شاشة بيضاء.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>التفاصيل الكاملة موثّقة في ARCHITECTURE.md</span>
+        <span>06 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: DATABASE -->
+    <section class="slide" data-title="قاعدة البيانات">
+      <div class="slide-top">
+        <span class="eyebrow">تصميم البيانات</span>
+        <span class="brand-pill">PostgreSQL Schema</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">قاعدة بيانات علائقية متكاملة (22+ جدول)</h2>
+        <p class="slide-subtitle">مصممة بقيود سلامة البيانات (<span class="latin">Foreign Keys & Constraints</span>) وفهارس محسّنة.</p>
+      </div>
+
+      <div class="slide-body">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>المجموعة</th>
+              <th>الجداول الأساسية</th>
+              <th>الدور في المنصة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>المستخدمون والصلاحيات</strong></td>
+              <td><code>users</code> · <code>admin_profiles</code> · <code>user_addresses</code></td>
+              <td>حسابات العملاء والبائعين والمناديب والأدمن وHead Admin</td>
+            </tr>
+            <tr>
+              <td><strong>الورش والمناديب</strong></td>
+              <td><code>sellers</code> · <code>seller_sample_images</code> · <code>couriers</code></td>
+              <td>ملفات الورش المعتمدة وقيد المراجعة وبيانات المناديب</td>
+            </tr>
+            <tr>
+              <td><strong>الكتالوج والتقييمات</strong></td>
+              <td><code>categories</code> · <code>products</code> · <code>product_images</code> · <code>reviews</code></td>
+              <td>الحرف، المنتجات، الصور المتعددة، وتقييمات العملاء</td>
+            </tr>
+            <tr>
+              <td><strong>التسوق والطلبات</strong></td>
+              <td><code>cart_items</code> · <code>wishlist_items</code> · <code>orders</code> · <code>order_items</code></td>
+              <td>السلة، المفضلة، تفاصيل الطلبات متعددة البائعين وتاريخ الحالات</td>
+            </tr>
+            <tr>
+              <td><strong>المالية والدعم</strong></td>
+              <td><code>offers</code> · <code>seller_settlements</code> · <code>courier_settlements</code> · <code>complaints</code></td>
+              <td>أكواد الخصم، العمولات والتسويات، شكاوى العملاء وردود الإدارة</td>
+            </tr>
+            <tr>
+              <td><strong>الإشعارات والوسائط</strong></td>
+              <td><code>notifications</code> · <code>admin_broadcasts</code> · <code>media_files</code></td>
+              <td>الإشعارات الموجهة لكل بوابة وتخزين الصور ثنائيًا (<code>BYTEA</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="slide-footer">
+        <span>موثّق بالكامل في database/DATABASE_SCHEMA.md و database/schema.sql</span>
+        <span>07 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: ORDER & COMPLAINTS FLOW -->
+    <section class="slide" data-title="تدفق الطلب والشكاوى">
+      <div class="slide-top">
+        <span class="eyebrow">آلية العمل الفعلية</span>
+        <span class="brand-pill">End-to-End Flows</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">دورة حياة الطلب والشكاوى والإشعارات</h2>
+        <p class="slide-subtitle">ترابط كامل بين جميع الأطراف عبر المعاملات الذرية (<span class="latin">Transactions</span>).</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">١. رحلة الطلب (Order Lifecycle)</h3>
+            <p class="card-text">
+              <strong>1. العميل:</strong> يضيف من عدة ورش، يطبّق كوبون، ويؤكد الطلب (<code>POST /api/orders</code>).<br/>
+              <strong>2. السيرفر (Transaction):</strong> يتحقق من المخزون، يخصم الكميات، يحسب عمولة المنصة (10%)، يفرّغ السلة، ويرسل 3 إشعارات (للعميل + الأدمن + كل ورشة).<br/>
+              <strong>3. البائع:</strong> يجهّز القطع ويحدّث الحالة إلى <code>ready_for_pickup</code>.<br/>
+              <strong>4. المندوب:</strong> يقبل الطلب ويوصل الشحنة (<code>shipping</code> ◀ <code>delivered</code>).
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">٢. دورة الشكاوى والرد بالإشعارات</h3>
+            <p class="card-text">
+              <strong>1. العميل:</strong> يرفع شكوى من <code>/complaints</code> مع رقم طلب اختياري (<code>POST /api/complaints</code>).<br/>
+              <strong>2. السيرفر:</strong> يحفظ الشكوى بحالة <code>open</code> ويرسل إشعارًا فوريًا لبوابة <strong>الأدمن</strong>.<br/>
+              <strong>3. الأدمن:</strong> يقرأ الشكوى في <code>/admin/complaints</code> ويكتب الرد.<br/>
+              <strong>4. السيرفر:</strong> يحدّث الحالة إلى <code>resolved</code> ويرسل <strong>إشعارًا مباشرًا للعميل</strong> بنص رد الإدارة.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>جميع العمليات محمية بصلاحيات الدور (Role Middleware)</span>
+        <span>08 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PAGES INVENTORY -->
+    <section class="slide" data-title="صفحات المشروع">
+      <div class="slide-top">
+        <span class="eyebrow">خريطة الواجهات</span>
+        <span class="brand-pill">Pages & Routes</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">جرد شامل لصفحات الواجهة الأمامية</h2>
+        <p class="slide-subtitle">تغطية كاملة لكل احتياجات المستخدمين في المتجر ولوحات الإدارة.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card">
+            <h3 class="card-title">متجر العملاء (16 صفحة)</h3>
+            <p class="card-text">
+              الرئيسية · المنتجات · تفاصيل المنتج · الأقسام · الصنّاع والورش · صفحة الورشة · العروض · السلة · إتمام الطلب · المفضلة · المقارنة · طلباتي · شكاواي · تواصل معنا · الدخول/التسجيل · Swagger
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">بوابة البائع (6 صفحات)</h3>
+            <p class="card-text">
+              نظرة عامة · منتجاتي والعروض (مع رفع صور متعددة) · الطلبات الواردة · الأرباح والعمولات · العملاء · ملف الورشة وشعارها
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">بوابة المندوب (4 صفحات)</h3>
+            <p class="card-text">
+              الرئيسية وطلبات التوصيل · الشحنات وتتبعها · الأرباح والتسويات · ملف المندوب وصورته الشخصية
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">لوحة الأدمن (11 صفحة)</h3>
+            <p class="card-text">
+              نظرة عامة · الأرباح والسجلات · طلبات التسجيل · العملاء · البائعين · المناديب · إدارة الطلبات · الكوبونات · الشكاوى والردود · إرسال إشعارات · ملف الأدمن وفريقه
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>كافة الصفحات تدعم الموبايل والتابلت والديسكتوب (Responsive RTL)</span>
+        <span>09 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE: BUSINESS MODEL & REVENUE -->
+    <section class="slide" data-title="نموذج العمل ومصادر الدخل">
+      <div class="slide-top">
+        <span class="eyebrow">خطة العمل (Business Plan)</span>
+        <span class="brand-pill">Business Model &amp; Revenue</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">نموذج العمل ومصادر الإيرادات المستدامة</h2>
+        <p class="slide-subtitle">نموذج ربحي مرن يحقق عائدًا للمنصة مع الحفاظ على هامش ربح عادل للحرفي وسعر مناسب للعميل.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card" style="border-color: var(--primary); background: var(--primary-light);">
+            <div class="stat-num">10%</div>
+            <h3 class="card-title" style="margin-top:6px;">عمولة المبيعات (Marketplace Fee)</h3>
+            <p class="card-text">تحصل المنصة على نسبة <strong>10%</strong> فقط من قيمة كل طلب مكتمل، مع حساب تلقائي لصافي ربح الورشة داخل النظام.</p>
+          </div>
+          <div class="card">
+            <div class="stat-num">60 ج.م</div>
+            <h3 class="card-title" style="margin-top:6px;">منظومة الشحن والتوصيل</h3>
+            <p class="card-text">رسوم توصيل ثابتة <strong>60 ج.م</strong> (وشحن مجاني للطلبات فوق <strong>1,500 ج.م</strong> لتحفيز زيادة متوسط السلة) مع تسوية عادلة للمناديب.</p>
+          </div>
+          <div class="card">
+            <div class="stat-num">B2B / Ads</div>
+            <h3 class="card-title" style="margin-top:6px;">توسعات الإيرادات المستقبلية</h3>
+            <p class="card-text">باقات تمييز للورش في الصفحة الرئيسية، وطلبات الهدايا المؤسسية للشركات والفنادق (<span class="latin">Corporate Gifts</span>).</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4 class="card-title">القيمة المقدمة للورش والحرفيين</h4>
+            <p class="card-text">متجر جاهز بدون تكاليف تأسيس، تسويق مستمر، نظام إدارة طلبات ومخزون، وتحصيل مالي منظم بدون وسطاء.</p>
+          </div>
+          <div class="card">
+            <h4 class="card-title">القيمة المقدمة للعملاء</h4>
+            <p class="card-text">قطع يدوية أصلية وموثّقة من أسيوط والقاهرة والإسكندرية، مقارنة ومفضلة، تتبع لحظي، وضمان جودة ودعم فني.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>نموذج اقتصادي قابل للتوسع (Scalable Commission Model)</span>
+        <span>12 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE: TARGET MARKET & ROADMAP -->
+    <section class="slide" data-title="السوق وخطة التوسع">
+      <div class="slide-top">
+        <span class="eyebrow">السوق والنمو (Go-to-Market)</span>
+        <span class="brand-pill">Market &amp; Roadmap</span>
+      </div>
+
+      <div>
+        <h2 class="slide-title">السوق المستهدف، الميزة التنافسية، وخطة التوسع</h2>
+        <p class="slide-subtitle">انطلاقة مركزة في 3 محافظات رئيسية ثم التوسع الجغرافي والتقني على ثلاث مراحل.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <h3 class="card-title">الشرائح المستهدفة والميزة التنافسية</h3>
+            <p class="card-text">
+              • <strong>العرض:</strong> الورش الحرفية المستقلة في أسيوط والقاهرة والإسكندرية.<br/>
+              • <strong>الطلب:</strong> الباحثون عن الهدايا المميزة، الديكور التراثي، والمنتجات اليدوية الأصيلة.<br/>
+              • <strong>الميزة التنافسية:</strong> سلة متعددة الورش + قصص الحرفيين + مناديب توصيل مدمجين + دعم شكاوى مباشر.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            </div>
+            <h3 class="card-title">خارطة الطريق (Product Roadmap)</h3>
+            <p class="card-text">
+              • <strong>المرحلة ١ (مكتملة):</strong> إطلاق المنصة كاملةً (Web + REST API + 4 بوابات) في أسيوط والقاهرة والإسكندرية.<br/>
+              • <strong>المرحلة ٢:</strong> ربط بوابات الدفع الإلكتروني (Paymob / Fawry) والتوسع لباقي محافظات مصر.<br/>
+              • <strong>المرحلة ٣:</strong> تطبيق موبايل (<span class="latin">React Native</span>) وفتح باب التصدير للحرف المصرية عالميًا.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>خطة عمل متكاملة للنمو من MVP إلى منصة إقليمية</span>
+        <span>13 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: THANK YOU -->
+    <section class="slide dark-slide" data-title="الختام والشكر">
+      <div class="slide-top">
+        <span class="eyebrow">الختام</span>
+        <span class="brand-pill">شكراً لحسن استماعكم</span>
+      </div>
+
+      <div class="slide-body" style="text-align:center; align-items:center;">
+        <div class="hero-badge-row" style="justify-content:center;">
+          <span class="hero-chip">مبادرة رواد مصر الرقمية — الدورة الخامسة</span>
+          <span class="hero-chip">React Web Development</span>
+        </div>
+        <h2 class="hero-h1" style="margin-bottom:14px;">
+          شكراً لكم · <span style="display:inline;color:var(--accent)">صُنعة | SON'AA</span>
+        </h2>
+        <p class="slide-subtitle" style="margin:0 auto 26px; text-align:center;">
+          مشروع تخرج متكامل يجمع بين جمال الحرف اليدوية المصرية وقوة هندسة الويب الحديثة بـ React وNode.js وPostgreSQL.
+          يسعدني استقبال أسئلتكم ومناقشتكم.
+        </p>
+        <div class="tags" style="justify-content:center;">
+          <span class="tag primary">مراد عياده (Team Leader)</span>
+          <span class="tag primary">ملك فرغلي (UI/UX &amp; Frontend)</span>
+          <span class="tag primary">أمنية محمد (Backend)</span>
+          <span class="tag primary">يوسف عصام (Database)</span>
+        </div>
+        <div class="tags" style="justify-content:center; margin-top: 8px;">
+          <span class="tag latin">morad3ayada@gmail.com</span>
+          <span class="tag latin">01062239334</span>
+          <span class="tag">أسيوط، مصر</span>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>صُنعة | SON'AA — Q&amp;A</span>
+        <span>11 / 11</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Navigation Controls -->
+  <nav class="controls" aria-label="التحكم في العرض">
+    <button id="prevBtn" class="ctrl-btn" type="button">السابق</button>
+    <div id="dots" class="dots"></div>
+    <span id="counter" class="slide-counter">1 / 11</span>
+    <button id="nextBtn" class="ctrl-btn" type="button">التالي</button>
+    <button id="gridBtn" class="ctrl-btn" type="button" title="عرض جميع الشرائح (G)">الشرائح</button>
+    <button id="fsBtn" class="ctrl-btn" type="button" title="ملء الشاشة (F)">ملء الشاشة</button>
+  </nav>
+
+  <script>
+    const deck = document.getElementById('deck');
+    const slides = Array.from(deck.querySelectorAll('.slide'));
+    const dotsWrap = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    const progressFill = document.getElementById('progressFill');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const gridBtn = document.getElementById('gridBtn');
+    const fsBtn = document.getElementById('fsBtn');
+
+    let current = 0;
+
+    // Build indicator dots & auto-number slide footers
+    slides.forEach((s, idx) => {
+      const footerNum = s.querySelector('.slide-footer span:last-child');
+      if (footerNum) {
+        footerNum.textContent = `${String(idx + 1).padStart(2, '0')} / ${slides.length}`;
+      }
+      const btn = document.createElement('button');
+      btn.className = 'dot' + (idx === 0 ? ' active' : '');
+      btn.title = s.dataset.title || `شريحة ${idx + 1}`;
+      btn.addEventListener('click', () => goTo(idx));
+      dotsWrap.appendChild(btn);
+
+      s.addEventListener('click', () => {
+        if (deck.classList.contains('overview')) {
+          deck.classList.remove('overview');
+          goTo(idx);
+        }
+      });
+    });
+
+    function goTo(index) {
+      const nextIndex = Math.max(0, Math.min(slides.length - 1, index));
+      const goingBack = nextIndex < current;
+      current = nextIndex;
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === current);
+        s.classList.toggle('prev-out', goingBack ? i > current : i < current);
+      });
+      Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      if (progressFill) {
+        progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      }
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    gridBtn.addEventListener('click', () => {
+      deck.classList.toggle('overview');
+    });
+
+    fsBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === 'ArrowRight' || e.key === 'PageUp') {
+        e.preventDefault();
+        goTo(current - 1);
+      } else if (e.key.toLowerCase() === 'g') {
+        deck.classList.toggle('overview');
+      } else if (e.key.toLowerCase() === 'f') {
+        fsBtn.click();
+      } else if (e.key === 'Escape' && deck.classList.contains('overview')) {
+        deck.classList.remove('overview');
+      }
+    });
+
+    goTo(0);
+  </script>
+</body>
+</html>

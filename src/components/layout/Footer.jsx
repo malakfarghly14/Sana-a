@@ -5,6 +5,7 @@ import { Logo } from '../../assets/logo/Logo.jsx';
 import { brand } from '../../config/brand.js';
 import { footerColumns } from '../../config/navigation.js';
 import { ar } from '../../content/ar.js';
+import { DeveloperBadge } from '../ui/DeveloperBadge.jsx';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -93,6 +94,7 @@ export function Footer() {
           <p>
             © {brand.copyrightYear} {brand.nameAr}. {ar.footer.rightsReserved}
           </p>
+          <DeveloperBadge compact />
           <p>{ar.footer.madeInEgypt}</p>
         </div>
       </div>

@@ -23,6 +23,7 @@ import { cn } from '../utils/cn.js';
 import { IconButton } from '../components/ui/IconButton.jsx';
 import { PageTransition } from '../components/ui/PageTransition.jsx';
 import { NotificationsBell } from '../components/sections/seller/NotificationsBell.jsx';
+import { DeveloperBadge } from '../components/ui/DeveloperBadge.jsx';
 
 const SELLER_NAV = [
   { id: 'overview', label: 'نظرة عامة', to: '/seller', end: true, icon: LayoutDashboard },
@@ -127,13 +128,16 @@ export function SellerLayout() {
             {renderNavLinks()}
           </nav>
 
-          <div className="p-4 m-4 rounded-lg bg-brand-cream border border-brand-border text-xs">
-            <p className="font-extrabold text-brand-dark mb-1">
-              نسبة عمولة المنصة
-            </p>
-            <p className="text-brand-muted">
-              {formatNumber(site.commissionRate)}٪ ثابتة على كل طلب مكتمل
-            </p>
+          <div className="p-4 m-4 space-y-3">
+            <div className="p-4 rounded-lg bg-brand-cream border border-brand-border text-xs">
+              <p className="font-extrabold text-brand-dark mb-1">
+                نسبة عمولة المنصة
+              </p>
+              <p className="text-brand-muted">
+                {formatNumber(site.commissionRate)}٪ ثابتة على كل طلب مكتمل
+              </p>
+            </div>
+            <DeveloperBadge compact className="w-full justify-center" />
           </div>
         </aside>
 
