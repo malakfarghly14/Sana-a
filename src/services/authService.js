@@ -9,10 +9,9 @@ export async function getCurrentUser() {
 }
 
 export async function login(credentials) {
-  return requestWithFallback(
-    () => api.post('/auth/login', credentials),
-    () => ({ user: mockUsers[0], token: 'mock_token_123' })
-  );
+  const res = await api.post('/auth/login', credentials);
+  const payload = res?.data;
+  return payload?.data !== undefined ? payload.data : payload;
 }
 
 export async function register(payload) {
