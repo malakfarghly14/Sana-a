@@ -8,10 +8,11 @@ const router = Router();
 router.get('/categories', async (_req, res, next) => {
   try {
     const { rows } = await query(
-      `SELECT id, name, slug, description, image_file_id, product_count, display_order
-       FROM categories
-       WHERE is_active = TRUE
-       ORDER BY display_order ASC`
+      `SELECT c.id, c.name, c.slug, c.description, c.image_file_id, c.display_order,
+              (SELECT COUNT(*)::int FROM products p WHERE p.category_id = c.id AND p.status = 'active' AND p.approval_status = 'approved') AS product_count
+       FROM categories c
+       WHERE c.is_active = TRUE
+       ORDER BY c.display_order ASC`
     );
     return res.json({ success: true, data: rows });
   } catch (err) {
@@ -23,13 +24,16 @@ router.get('/products', async (req, res, next) => {
   try {
     const {
       category,
+      categoryIds,
       sellerId,
+      governorate,
       search,
       minPrice,
       maxPrice,
+      inStockOnly,
       sortBy,
       page = 1,
-      limit = 12,
+      limit = 50,
     } = req.query;
     const conditions = ["p.status = 'active'", "p.approval_status = 'approved'"];
     const params = [];
@@ -38,13 +42,29 @@ router.get('/products', async (req, res, next) => {
       params.push(category);
       conditions.push(`(c.slug = $${params.length} OR c.id = $${params.length})`);
     }
+    if (categoryIds) {
+      const ids = String(categoryIds).split(',').map((s) => s.trim()).filter(Boolean);
+      if (ids.length > 0) {
+        const placeholders = ids.map((id) => {
+          params.push(id);
+          return `$${params.length}`;
+        });
+        conditions.push(`p.category_id IN (${placeholders.join(', ')})`);
+      }
+    }
     if (sellerId) {
       params.push(sellerId);
       conditions.push(`p.seller_id = $${params.length}`);
     }
+    if (governorate && governorate !== 'all') {
+      params.push(`%${governorate}%`);
+      conditions.push(`s.city ILIKE $${params.length}`);
+    }
     if (search) {
       params.push(`%${search}%`);
-      conditions.push(`(p.name ILIKE $${params.length} OR p.description ILIKE $${params.length})`);
+      conditions.push(
+        `(p.name ILIKE $${params.length} OR p.description ILIKE $${params.length} OR s.city ILIKE $${params.length} OR s.store_name ILIKE $${params.length})`
+      );
     }
     if (minPrice) {
       params.push(Number(minPrice));
@@ -54,13 +74,18 @@ router.get('/products', async (req, res, next) => {
       params.push(Number(maxPrice));
       conditions.push(`p.price <= $${params.length}`);
     }
+    if (inStockOnly === 'true') {
+      conditions.push('p.stock > 0');
+    }
 
     const orderBy =
       sortBy === 'popular'
         ? 'p.rating DESC NULLS LAST, p.units_sold DESC NULLS LAST, p.created_at DESC'
-        : sortBy === 'price_asc'
+        : sortBy === 'rating'
+        ? 'p.rating DESC NULLS LAST, p.reviews_count DESC NULLS LAST'
+        : sortBy === 'priceAsc' || sortBy === 'price_asc'
         ? 'p.price ASC'
-        : sortBy === 'price_desc'
+        : sortBy === 'priceDesc' || sortBy === 'price_desc'
         ? 'p.price DESC'
         : 'p.created_at DESC';
 
@@ -68,7 +93,7 @@ router.get('/products', async (req, res, next) => {
     params.push(Number(limit), offset);
 
     const { rows } = await query(
-      `SELECT p.*, s.store_name, c.name AS category_name, c.slug AS category_slug,
+      `SELECT p.*, s.store_name, s.city AS seller_city, c.name AS category_name, c.slug AS category_slug,
               (SELECT image_file_id FROM product_images pi WHERE pi.product_id = p.id ORDER BY is_primary DESC, sort_order ASC LIMIT 1) AS primary_image_file_id
        FROM products p
        JOIN sellers s ON s.id = p.seller_id

@@ -6,6 +6,9 @@ export function ProductsFilterSidebar({
   categories = [],
   selectedCategories = [],
   onToggleCategory,
+  governorates = [],
+  selectedGovernorate = 'all',
+  onGovernorateChange,
   minPrice,
   maxPrice,
   onMinPriceChange,
@@ -61,6 +64,34 @@ export function ProductsFilterSidebar({
           })}
         </ul>
       </div>
+
+      {/* Governorate Filter */}
+      {governorates.length > 0 && (
+        <div className="pb-5 mb-5 border-b border-brand-border">
+          <h3 className="text-xs font-extrabold text-brand-dark mb-3">
+            المحافظة
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {governorates.map((gov) => {
+              const active = selectedGovernorate === gov;
+              return (
+                <button
+                  key={gov}
+                  type="button"
+                  onClick={() => onGovernorateChange?.(gov)}
+                  className={`px-3 py-1 rounded-pill text-xs font-bold transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-brand-primary text-brand-textLight shadow-sm'
+                      : 'bg-brand-cream border border-brand-border text-brand-dark hover:border-brand-primary'
+                  }`}
+                >
+                  {gov === 'all' ? 'الكل' : gov}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Price Filter */}
       <div className="pb-5 mb-5 border-b border-brand-border">

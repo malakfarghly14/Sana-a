@@ -49,7 +49,8 @@ export function Artisans() {
       !q ||
       seller.storeName.toLowerCase().includes(q) ||
       seller.description.toLowerCase().includes(q) ||
-      seller.contactInfo?.city?.toLowerCase().includes(q);
+      seller.contactInfo?.city?.toLowerCase().includes(q) ||
+      seller.contactInfo?.governorate?.toLowerCase().includes(q);
     return matchesGov && matchesQuery;
   });
 

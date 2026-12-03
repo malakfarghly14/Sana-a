@@ -22,6 +22,7 @@ export function Products() {
 
   const [categories, setCategories] = useState([]);
   const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedGovernorate, setSelectedGovernorate] = useState('all');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
   const [inStockOnly, setInStockOnly] = useState(false);
@@ -40,7 +41,7 @@ export function Products() {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [query, selectedCategories, minPrice, maxPrice, inStockOnly, sortBy]);
+  }, [query, selectedCategories, selectedGovernorate, minPrice, maxPrice, inStockOnly, sortBy]);
 
   useEffect(() => {
     let active = true;
@@ -48,6 +49,7 @@ export function Products() {
     getProducts({
       query,
       categoryIds: selectedCategories,
+      governorate: selectedGovernorate,
       minPrice: minPrice !== '' ? Number(minPrice) : undefined,
       maxPrice: maxPrice !== '' ? Number(maxPrice) : undefined,
       inStockOnly,
@@ -62,7 +64,7 @@ export function Products() {
     return () => {
       active = false;
     };
-  }, [query, selectedCategories, minPrice, maxPrice, inStockOnly, sortBy]);
+  }, [query, selectedCategories, selectedGovernorate, minPrice, maxPrice, inStockOnly, sortBy]);
 
   const toggleCategory = (catId) => {
     setSelectedCategories((prev) =>
@@ -72,6 +74,7 @@ export function Products() {
 
   const clearAllFilters = () => {
     setSelectedCategories([]);
+    setSelectedGovernorate('all');
     setMinPrice('');
     setMaxPrice('');
     setInStockOnly(false);
@@ -82,6 +85,9 @@ export function Products() {
       const found = categories.find((c) => c.id === id);
       return { id: `cat_${id}`, type: 'category', value: id, label: found?.name || id };
     }),
+    ...(selectedGovernorate !== 'all'
+      ? [{ id: `gov_${selectedGovernorate}`, type: 'governorate', value: selectedGovernorate, label: `محافظة: ${selectedGovernorate}` }]
+      : []),
     ...(inStockOnly
       ? [{ id: 'stock', type: 'stock', label: ar.pages.products.inStockOnly }]
       : []),
@@ -89,6 +95,7 @@ export function Products() {
 
   const handleRemoveChip = (chip) => {
     if (chip.type === 'category') toggleCategory(chip.value);
+    if (chip.type === 'governorate') setSelectedGovernorate('all');
     if (chip.type === 'stock') setInStockOnly(false);
   };
 
@@ -96,6 +103,9 @@ export function Products() {
     categories,
     selectedCategories,
     onToggleCategory: toggleCategory,
+    governorates: ['all', 'أسيوط', 'القاهرة', 'الإسكندرية', 'الفيوم', 'أسوان', 'الجيزة'],
+    selectedGovernorate,
+    onGovernorateChange: setSelectedGovernorate,
     minPrice,
     maxPrice,
     onMinPriceChange: setMinPrice,

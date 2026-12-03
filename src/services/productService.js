@@ -71,10 +71,19 @@ export async function getProducts(filters = {}) {
       api.get('/products', {
         params: {
           category: filters.categorySlug,
+          categoryIds:
+            filters.categoryIds && filters.categoryIds.length > 0
+              ? filters.categoryIds.join(',')
+              : undefined,
           sellerId: filters.sellerId,
+          governorate:
+            filters.governorate && filters.governorate !== 'all'
+              ? filters.governorate
+              : undefined,
           search: filters.query,
           minPrice: filters.minPrice,
           maxPrice: filters.maxPrice,
+          inStockOnly: filters.inStockOnly ? 'true' : undefined,
           sortBy: filters.sortBy,
           limit: filters.limit,
         },
