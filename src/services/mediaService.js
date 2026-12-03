@@ -66,7 +66,7 @@ export function getMediaUrl(fileId) {
   if (fileId.startsWith('http') || fileId.startsWith('/') || fileId.startsWith('data:')) {
     return fileId;
   }
-  return `${site.apiBaseUrl}/media/${fileId}?v=3`;
+  return `${site.apiBaseUrl}/media/${fileId}?v=4`;
 }
 
 export function extractMediaFileId(urlOrId) {
