@@ -61,13 +61,13 @@ export function SellerLoginCard() {
   };
 
   const handleDemoSellerLogin = () =>
-    performLogin('morad.helmy@sonaa.eg', '123456');
+    performLogin('morad.seller@sonaa.eg', '123456');
 
   const handleDemoSeller2Login = () =>
     performLogin('omnia@sonaa.eg', '123456');
 
   const handleDemoCourierLogin = () =>
-    performLogin('mohamed.courier@sonaa.eg', '123456');
+    performLogin('youssef.courier@sonaa.eg', '123456');
 
   const handleDemoAdminLogin = () =>
     performLogin('malak.admin@sonaa.eg', '123456');
