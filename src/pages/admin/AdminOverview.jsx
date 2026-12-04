@@ -25,7 +25,7 @@ export function AdminOverview() {
     { id: 'gross', icon: TrendingUp, label: 'إجمالي مبيعات المنصة', value: formatPrice(totalGross) },
     { id: 'comm', icon: Percent, label: 'أرباح عمولات المنصة', value: formatPrice(totalCommission) },
     { id: 'cust', icon: Users, label: 'إجمالي العملاء', value: formatNumber(customers.length) },
-    { id: 'sell', icon: Store, label: 'البائعون والورش', value: formatNumber(sellers.length) },
+    { id: 'sell', icon: Store, label: 'الحرفيون والورش', value: formatNumber(sellers.length) },
     { id: 'cour', icon: Truck, label: 'المندوبون', value: formatNumber(couriers.length) },
     { id: 'ord', icon: ShoppingBag, label: 'إجمالي الطلبات', value: formatNumber(orders.length) },
   ];

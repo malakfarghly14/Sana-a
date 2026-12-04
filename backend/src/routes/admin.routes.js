@@ -381,7 +381,7 @@ router.post('/broadcasts', async (req, res, next) => {
     const audiencePortals =
       targetAudience === 'العملاء'
         ? ['customer']
-        : targetAudience === 'البائعون'
+        : targetAudience === 'الحرفيون' || targetAudience === 'الحرفيين'
         ? ['seller']
         : targetAudience === 'المندوبون'
         ? ['courier']

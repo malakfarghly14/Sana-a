@@ -33,7 +33,7 @@ export function AdminSellers() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <SectionHeading
-          title="إدارة البائعين والورش"
+          title="إدارة الحرفيين والورش"
           subtitle="تفعيل الورش الجديدة، استعراض تفاصيلها وصورها، أو حظر المتاجر المخالفة."
           className="mb-0"
         />

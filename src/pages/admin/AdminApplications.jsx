@@ -62,7 +62,7 @@ export function AdminApplications() {
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-brand-border">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={isSeller ? 'accent' : 'primary'}>
-                      {isSeller ? 'طلب ورشة / بائع' : 'طلب مندوب توصيل'}
+                      {isSeller ? 'طلب ورشة / حرفي' : 'طلب مندوب توصيل'}
                     </Badge>
                     <Badge variant="warning" dot>
                       قيد المراجعة

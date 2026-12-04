@@ -502,7 +502,7 @@ export function initAndSeedSqlite(db) {
 
   // 10. Complaints, Broadcasts, Notifications
   db.prepare('INSERT INTO complaints (id, sender_id, sender_name, sender_role, type, order_id, order_number, message, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').run('cmp_1', 'usr_1', 'نور أحمد', 'عميل', 'شكوى بخصوص طلب', 'ord_1048', '#SNA-1048', 'تأخر تأكيد الطلب من الورشة لأكثر من ٢٤ ساعة.', 'open');
-  db.prepare('INSERT INTO complaints (id, sender_id, sender_name, sender_role, type, order_id, order_number, message, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').run('cmp_2', 'usr_2', 'ورشة طين تونس', 'بائع', 'استفسار مالي', 'ord_1041', '#SNA-1041', 'متى يتم تحويل مستحقات الطلب المكتمل؟', 'resolved');
+  db.prepare('INSERT INTO complaints (id, sender_id, sender_name, sender_role, type, order_id, order_number, message, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').run('cmp_2', 'usr_2', 'ورشة طين تونس', 'حرفي', 'استفسار مالي', 'ord_1041', '#SNA-1041', 'متى يتم تحويل مستحقات الطلب المكتمل؟', 'resolved');
   db.prepare('INSERT INTO admin_broadcasts (id, target_audience, title, message, sent_by) VALUES (?, ?, ?, ?, ?)').run('snt_1', 'الجميع', 'تحديث رسوم الشحن المجاني', 'الشحن المجاني متاح الآن للطلبات فوق ١٥٠٠ ج.م.', 'usr_5');
   db.prepare('INSERT INTO notifications (id, user_id, portal, title, message, type) VALUES (?, ?, ?, ?, ?, ?)').run('ntf_1', 'usr_1', 'customer', 'تم تحديث حالة طلبك', 'طلبك #SNA-1047 قيد الشحن حالياً مع المندوب أحمد سعيد.', 'order');
   db.prepare('INSERT INTO notifications (id, user_id, portal, title, message, type) VALUES (?, ?, ?, ?, ?, ?)').run('ntf_2', 'usr_2', 'seller', 'طلب جديد لورشتك', 'وصلك طلب جديد #SNA-1048 بقيمة ٧٨٠ ج.م.', 'order');

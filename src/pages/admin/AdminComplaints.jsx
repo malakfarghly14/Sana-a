@@ -108,7 +108,7 @@ export function AdminComplaints() {
     <div className="space-y-6">
       <SectionHeading
         title="الشكاوى والدعم الفني"
-        subtitle="مراجعة شكاوى العملاء والبائعين والرد عليهم مباشرة كإشعار."
+        subtitle="مراجعة شكاوى العملاء والحرفيين والرد عليهم مباشرة كإشعار."
       />
 
       {complaints.length === 0 ? (

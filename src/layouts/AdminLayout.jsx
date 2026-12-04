@@ -57,7 +57,7 @@ export function AdminLayout() {
     { id: 'earnings', label: 'الأرباح والسجلات', to: '/admin/earnings', icon: Wallet },
     { id: 'applications', label: 'طلبات التسجيل', to: '/admin/applications', icon: UserCheck, badge: pendingApps },
     { id: 'customers', label: 'العملاء', to: '/admin/customers', icon: Users },
-    { id: 'sellers', label: 'البائعون والورش', to: '/admin/sellers', icon: Store },
+    { id: 'sellers', label: 'الحرفيون والورش', to: '/admin/sellers', icon: Store },
     { id: 'products', label: 'صور المنتجات', to: '/admin/products', icon: Images },
     { id: 'couriers', label: 'المندوبون', to: '/admin/couriers', icon: Truck },
     { id: 'orders', label: 'إدارة الطلبات', to: '/admin/orders', icon: ShoppingBag },

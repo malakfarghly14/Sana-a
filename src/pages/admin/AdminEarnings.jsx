@@ -140,7 +140,7 @@ export function AdminEarnings() {
     <div className="space-y-8">
       <SectionHeading
         title="الأرباح والسجلات المالية"
-        subtitle="متابعة دقيقة للأكثر مبيعاً في المنتجات والورش، وسجلات تحصيل نسبة المنصة من البائعين والمندوبين."
+        subtitle="متابعة دقيقة للأكثر مبيعاً في المنتجات والورش، وسجلات تحصيل نسبة المنصة من الحرفيين والمندوبين."
       />
 
       {/* KPIs */}
@@ -219,7 +219,7 @@ export function AdminEarnings() {
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-extrabold text-brand-dark flex items-center gap-2">
               <Award className="w-4 h-4 text-brand-primary" />
-              <span>الأكثر مبيعاً في الورش والبائعين</span>
+              <span>الأكثر مبيعاً في الورش والحرفيين</span>
             </h2>
             <Badge variant="neutral">أعلى {formatNumber(topWorkshops.length)} ورش</Badge>
           </div>
@@ -279,7 +279,7 @@ export function AdminEarnings() {
 
           <div className="flex flex-wrap items-center gap-2">
             {[
-              { id: 'sellers', label: 'الورش والبائعون', icon: Store },
+              { id: 'sellers', label: 'الورش والحرفيون', icon: Store },
               { id: 'couriers', label: 'المندوبون', icon: Truck },
               { id: 'logs', label: 'سجل العمليات الكامل', icon: Receipt },
             ].map((tab) => {
@@ -438,7 +438,7 @@ export function AdminEarnings() {
                   <table className="w-full text-right text-sm">
                     <thead className="bg-brand-cream/70 text-xs font-extrabold text-brand-muted">
                       <tr>
-                        <th className="p-3 rounded-r-lg">الورشة / البائع</th>
+                        <th className="p-3 rounded-r-lg">الورشة / الحرفي</th>
                         <th className="p-3">الفترة</th>
                         <th className="p-3">إجمالي المبيعات</th>
                         <th className="p-3">نسبة المنصة</th>

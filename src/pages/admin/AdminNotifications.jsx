@@ -11,7 +11,7 @@ import { Badge } from '../../components/ui/Badge.jsx';
 const TARGET_OPTIONS = [
   { value: 'الجميع', label: 'جميع المستخدمين' },
   { value: 'العملاء', label: 'العملاء فقط' },
-  { value: 'البائعين', label: 'البائعين والورش' },
+  { value: 'الحرفيين', label: 'الحرفيين والورش' },
   { value: 'المندوبين', label: 'مندوبي التوصيل' },
 ];
 

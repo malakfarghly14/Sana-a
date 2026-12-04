@@ -525,7 +525,7 @@
           <h2>المقدمة، المشكلة، الرؤية، وفريق العمل</h2>
         </div>
         <p>
-          <strong>صُنعة (SON'AA)</strong> هي منصة تجارة إلكترونية مصرية متعددة البائعين (<strong>Multi-Vendor Marketplace</strong>)
+          <strong>صُنعة (SON'AA)</strong> هي منصة تجارة إلكترونية مصرية متعددة الحرفيين (<strong>Multi-Vendor Marketplace</strong>)
           مخصصة للحرف اليدوية الأصيلة مثل الفخار والخزف، النسيج والكروشيه، الحلي والفضة، والخوص والمكرمية.
           تربط المنصة الحرفيين المستقلين في <strong>أسيوط والقاهرة والإسكندرية</strong> بالعملاء مباشرةً بدون وسطاء.
         </p>
@@ -648,15 +648,15 @@
           </div>
           <div class="info-box">
             <h4>بوابة الصنّاع (3 صفحات) — <code>ArtisansLayout</code></h4>
-            <p>صفحة الانضمام والتعريف (<code>/</code> و<code>/artisans</code>) تشمل العمولات وقصص النجاح ونموذج التقديم كبائع أو مندوب · دخول الشركاء (<code>/partner-login</code>) · عن صُنعة (<code>/about</code>).</p>
+            <p>صفحة الانضمام والتعريف (<code>/</code> و<code>/artisans</code>) تشمل العمولات وقصص النجاح ونموذج التقديم كحرفي أو مندوب · دخول الشركاء (<code>/partner-login</code>) · عن صُنعة (<code>/about</code>).</p>
           </div>
           <div class="info-box">
-            <h4>لوحة البائع (6 صفحات) — <code>SellerLayout</code></h4>
+            <h4>لوحة الحرفي (6 صفحات) — <code>SellerLayout</code></h4>
             <p>محمية بشرط <code>role === 'seller'</code>: نظرة عامة · منتجاتي والعروض (إضافة/تعديل/صور/خصم) · الطلبات الواردة · الأرباح والعمولات · العملاء · ملف الورشة والشعار.</p>
           </div>
           <div class="info-box">
             <h4>لوحة المندوب (4) والأدمن (11 صفحة)</h4>
-            <p><strong>المندوب (<code>role === 'courier'</code>):</strong> الرئيسية وطلبات التوصيل · الشحنات · الأرباح · الملف الشخصي.<br/><strong>الأدمن (<code>role === 'admin'</code>):</strong> نظرة عامة · الأرباح والتسويات · طلبات التسجيل · العملاء · البائعين · المناديب · الطلبات · الكوبونات · الشكاوى والردود · الإشعارات الجماعية · ملف الأدمن وفريقه (<code>Head Admin</code>).</p>
+            <p><strong>المندوب (<code>role === 'courier'</code>):</strong> الرئيسية وطلبات التوصيل · الشحنات · الأرباح · الملف الشخصي.<br/><strong>الأدمن (<code>role === 'admin'</code>):</strong> نظرة عامة · الأرباح والتسويات · طلبات التسجيل · العملاء · الحرفيين · المناديب · الطلبات · الكوبونات · الشكاوى والردود · الإشعارات الجماعية · ملف الأدمن وفريقه (<code>Head Admin</code>).</p>
           </div>
         </div>
       </article>
@@ -678,7 +678,7 @@
             <tr><td><strong>الكتالوج</strong></td><td><code>GET /categories</code> · <code>GET /products</code> · <code>GET /products/:id</code> · <code>POST /products/:id/reviews</code> · <code>GET /sellers</code> · <code>GET /offers</code></td><td>عام / عميل</td></tr>
             <tr><td><strong>العميل</strong></td><td><code>/cart</code> (GET, POST, PATCH, DELETE) · <code>/wishlist</code> · <code>/compare</code> · <code>/coupons/validate</code> · <code>/orders</code> · <code>PATCH /profile</code> · <code>/complaints</code> · <code>/contact</code></td><td>عميل</td></tr>
             <tr><td><strong>الإشعارات</strong></td><td><code>GET /notifications</code> · <code>PATCH /notifications/:id/read</code> · <code>PATCH /notifications/read-all</code></td><td>حسب البوابة</td></tr>
-            <tr><td><strong>البائع</strong></td><td><code>/seller/overview</code> · <code>/seller/products</code> · <code>/seller/orders</code> · <code>/seller/earnings</code> · <code>/seller/customers</code> · <code>/seller/profile</code></td><td><code>seller</code></td></tr>
+            <tr><td><strong>الحرفي</strong></td><td><code>/seller/overview</code> · <code>/seller/products</code> · <code>/seller/orders</code> · <code>/seller/earnings</code> · <code>/seller/customers</code> · <code>/seller/profile</code></td><td><code>seller</code></td></tr>
             <tr><td><strong>المندوب</strong></td><td><code>/courier/overview</code> · <code>/courier/requests</code> · <code>/courier/shipments</code> · <code>/courier/earnings</code> · <code>/courier/profile</code></td><td><code>courier</code></td></tr>
             <tr><td><strong>الأدمن</strong></td><td><code>/admin/overview</code> · <code>/admin/applications</code> · <code>/admin/customers</code> · <code>/admin/sellers</code> · <code>/admin/couriers</code> · <code>/admin/orders</code> · <code>/admin/offers</code> · <code>/admin/earnings</code> · <code>/admin/complaints</code> · <code>/admin/broadcasts</code> · <code>/admin/team</code></td><td><code>admin</code> / <code>head</code></td></tr>
           </tbody>
@@ -714,7 +714,7 @@
         <div class="grid-2">
           <div class="info-box">
             <h4>دورة الطلب الذرية (Order Transaction)</h4>
-            <p>عند تأكيد الطلب يتم فتح Transaction: التحقق من المخزون ◀ تطبيق الكوبون ◀ حساب الشحن والعمولة (10%) ◀ إنشاء <code>orders</code> و<code>order_items</code> ◀ خصم المخزون ◀ تفريغ السلة ◀ إرسال إشعارات للعميل والأدمن وكل بائع مشارك.</p>
+            <p>عند تأكيد الطلب يتم فتح Transaction: التحقق من المخزون ◀ تطبيق الكوبون ◀ حساب الشحن والعمولة (10%) ◀ إنشاء <code>orders</code> و<code>order_items</code> ◀ خصم المخزون ◀ تفريغ السلة ◀ إرسال إشعارات للعميل والأدمن وكل حرفي مشارك.</p>
           </div>
           <div class="info-box">
             <h4>منظومة الأمان والحماية</h4>
@@ -816,11 +816,11 @@
 
           <div class="qa-item" data-cat="backend">
             <button class="qa-q" type="button">
-              <span>٨. كيف يعمل نظام السلة متعددة البائعين (Multi-Vendor Cart)؟</span>
+              <span>٨. كيف يعمل نظام السلة متعددة الحرفيين (Multi-Vendor Cart)؟</span>
               <span class="qa-tag">Backend</span>
             </button>
             <div class="qa-a">
-              العميل يضيف منتجات من ورش مختلفة في سلة واحدة؛ في الواجهة يتم تجميع العناصر حسب <code>sellerId</code> ليرى العميل إجمالي كل ورشة، وعند الشراء ينشئ الخادم طلبًا واحدًا في <code>orders</code> وتفاصيل لكل منتج مرتبطة ببائعه في <code>order_items</code>، ويرسل إشعارًا مستقلاً لكل ورشة تشارك في الطلب.
+              العميل يضيف منتجات من ورش مختلفة في سلة واحدة؛ في الواجهة يتم تجميع العناصر حسب <code>sellerId</code> ليرى العميل إجمالي كل ورشة، وعند الشراء ينشئ الخادم طلبًا واحدًا في <code>orders</code> وتفاصيل لكل منتج مرتبطة بحرفيّه في <code>order_items</code>، ويرسل إشعارًا مستقلاً لكل ورشة تشارك في الطلب.
             </div>
           </div>
 
